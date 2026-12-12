@@ -15,13 +15,16 @@ The function count includes C with inline assembly. It excludes the SDK, compile
 
 ## Build US Rev 1
 
-Follow the [Linux setup guide](docs/BUILD.md) to install the compilers and SDK. For a complete BIN/CUE dump, put the CUE and its BIN files together in `disc/`, then run these commands from the repository root.
+Check the [Linux prerequisites and PsyQ versions](docs/BUILD.md#install-the-tools). Put your CUE and BIN files in `disc/` and your PsyQ files or archives in `sdk/`. From the repository root, run
 
 ```sh
+make setup
 make extract
 make split
 make -j8 check
 ```
+
+`make setup` installs the open-source tools and finds the required PsyQ files by checksum. To keep your SDK collection elsewhere, use `make setup SDK="/path/to/SDKs"`. PsyQ files stay local.
 
 `make extract` verifies the disc revision and imports the executable and 74 files used by the build and tests. To leave the image where it is, use `make extract DISC="/path/to/game.cue"` instead.
 

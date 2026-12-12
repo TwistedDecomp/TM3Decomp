@@ -11,8 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def private_hashes():
     with (ROOT / "docs/campaign_assets.csv").open(newline="") as f:
         hashes = {row["sha256"] for row in csv.DictReader(f)}
-    for line in (ROOT / "docs/rev1_build_inputs.sha256").read_text().splitlines():
-        hashes.add(line.split()[0])
+    for manifest in ("rev1", "extra"):
+        for line in (ROOT / f"docs/{manifest}_build_inputs.sha256").read_text().splitlines():
+            hashes.add(line.split()[0])
     return hashes
 
 

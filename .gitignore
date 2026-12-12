@@ -10,6 +10,7 @@
 /assets
 /disc
 /sdk
+/[pP][sS][yY][qQ]
 *.[mM][oO][dD]
 *.[lL][iI][bB]
 *.[tT][iI][mM]
@@ -35,6 +36,10 @@
 *.[zZ][iI][pP]
 *.[rR][aA][rR]
 *.[gG][zZ]
+*.[tT][aA][rR]
+*.[tT][gG][zZ]
+*.[bB][zZ]2
+*.[xX][zZ]
 *.7[zZ]
 *.[mM][pP]4
 *.[wW][aA][vV]
@@ -62,6 +67,7 @@ __pycache__/
 # External tools
 /tools/.venv
 /tools/asm-differ
+/tools/cross
 /tools/gas-2.8.1
 /tools/maspsx*
 /tools/old-gcc

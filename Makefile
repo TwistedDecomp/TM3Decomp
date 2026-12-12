@@ -8,6 +8,9 @@ ORIGINAL := SCUS_942.49
 .DEFAULT_GOAL := all
 .DELETE_ON_ERROR:
 
+ifneq ($(wildcard tools/cross/bin/mipsel-linux-gnu-as),)
+export PATH := $(CURDIR)/tools/cross/bin:$(PATH)
+endif
 CROSS    := mipsel-linux-gnu-
 AS       := $(CROSS)as
 LD       := $(CROSS)ld
@@ -136,6 +139,19 @@ dashboard:
 
 all: check
 
+.PHONY: setup setup-tools setup-sdk
+SDK ?= sdk
+export SDK
+setup: setup-tools
+	python3 tools/import_sdk.py "$$SDK"
+	$(MAKE) --no-print-directory tools-check
+
+setup-tools:
+	bash tools/setup_tools.sh
+
+setup-sdk:
+	python3 tools/import_sdk.py "$$SDK"
+
 # Pass paths through the environment so spaces in disc names survive the shell.
 .PHONY: extract disc check-assets
 export DISC
@@ -157,7 +173,7 @@ verify: check-us10
 	python3 tools/audit_campaign_relocations.py
 	python3 tools/audit_mixed_source.py > build/mixed_source_audit.csv
 	cmp build/mixed_source_audit.csv docs/mixed_source_audit.csv
-	python3 -m unittest discover -s tools
+	$(if $(wildcard tools/.venv/lib/python*/site-packages/clang/cindex.py),tools/.venv/bin/python,python3) -m unittest discover -s tools
 
 check: $(BIN)
 	@cmp $(BIN) $(ORIGINAL) && \
@@ -176,7 +192,7 @@ check-us10: us10 check
 	python3 tools/verify_us10.py $(if $(US10_ORIGINAL),--original "$(US10_ORIGINAL)")
 
 # The separately loaded movie player links against three PsyQ 4.2 archives.
-MOVIE_SDK_DIR ?= build/tmp/rtl42src/LIB
+MOVIE_SDK_DIR ?= $(if $(wildcard tools/psyq_lib/rtl42src/LIB/LIBPRESS.LIB),tools/psyq_lib/rtl42src/LIB,build/tmp/rtl42src/LIB)
 
 .PHONY: movie-overlay check-movie-overlay
 movie-overlay:

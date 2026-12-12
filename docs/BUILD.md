@@ -28,29 +28,38 @@ If you have multiple dumps in `disc/`, specify the CUE explicitly. Keep the orig
 
 ## Install the tools
 
-Keep the `tools/` directory from the checkout. Make uses its scripts to import the disc, compile source files, read SDK archives and check the linked executable. The external tools you install below go in Git-ignored subdirectories.
+Install Git, GNU Make, GNU awk as `awk`, Bash, curl, tar, gzip, xz, Python 3 with venv and pip, and a native build environment. GCC must be able to compile and link with `-m32`. On a 64-bit system this usually requires multilib GCC and 32-bit development libraries.
 
-Install Git, GNU Make, GNU awk as `awk`, Bash, curl, Python 3 with venv and pip, and the `mipsel-linux-gnu-` binutils. The verified host used binutils 2.45. Building the historical assembler also requires a native C build environment.
+Put your PsyQ files or archives in the ignored `sdk/` directory and run `make setup`. You can also point it at an existing directory or a single archive.
 
 ```sh
-python3 -m venv tools/.venv
-tools/.venv/bin/pip install 'splat64[mips]==0.40.0' 'spimdisasm==1.40.3'
-git clone https://github.com/mkst/maspsx.git tools/maspsx-upstream
-git -C tools/maspsx-upstream checkout --detach 42b862c988fe7a13fe4e7ac0ebec90ed6b9fb763
-bash tools/build_gas_281.sh
+make setup SDK="/path/to/PlayStation SDKs"
 ```
 
-The last step builds GNU assembler 2.8.1 under `tools/gas-2.8.1/`. The script accepts a local GNU binutils 2.8.1 tarball as its first argument and verifies the archive digest.
+Setup installs the public tools under `tools/` without administrator privileges. It uses [old-gcc 0.17](https://github.com/decompals/old-gcc/releases/tag/0.17), [wibo 1.1.0](https://github.com/decompals/wibo/releases/tag/1.1.0), [maspsx](https://github.com/mkst/maspsx/tree/42b862c988fe7a13fe4e7ac0ebec90ed6b9fb763), splat, spimdisasm, libclang and GNU assembler 2.8.1. It uses installed `mipsel-linux-gnu-` binutils when available and builds GNU binutils 2.45 locally otherwise.
+
+- `make setup-tools` installs only the public tools. It needs Internet access.
+- `make setup-sdk SDK="/path/to/more/files"` runs only the offline importer. You can repeat it with different directories. It keeps verified files between runs and reports the missing versions, paths and SHA-256 hashes.
+- A result of **Retail: 27/27 present** is enough for both US executables. Missing movie or demo inputs do not block the retail build.
 
 ## Supply the compilers and SDK
 
-Use the [input manifest](rev1_build_inputs.sha256) for exact filenames, capitalization and SHA-256 digests.
+The SDK is separate from the game disc. Supply your own copies. Setup never downloads PsyQ files. It scans subdirectories, ZIP and tar archives. Install `bsdtar` for 7z, RAR and ISO support. If a package contains another disc image or an unsupported archive, unpack it first. Keep `J421PD.ZIP` intact for the demo.
 
-| Path | Required input |
+The importer uses the [retail](rev1_build_inputs.sha256) and [optional](extra_build_inputs.sha256) checksums. It copies only matching files to Git-ignored paths under `tools/psyq_real/` and `tools/psyq_lib/`. Original names and capitalization can vary. If a destination already contains a different file, move it aside and retry.
+
+| PsyQ release | Files to look for |
 | --- | --- |
-| `tools/old-gcc/` | Linux [decompals GCC 2.7.2-psx](https://github.com/decompals/old-gcc/releases) preprocessor as `cpp` and stock compiler as `cc1.original`. |
-| `tools/psyq_real/` | Executable [wibo](https://github.com/decompals/wibo), stock PsyQ 4.1, 4.3, 4.4 and 4.6 compilers, and the 4.3 ASPSX.EXE assembler. |
-| `tools/psyq_lib/` | The manifest's SDK archives at the root and under 4.1, 4.2, 4.3.1, 4.4 and 4.5. |
+| 4.1 (DTL-S2330) | `CC1PSX.EXE`, `LIBCD.LIB` |
+| 4.2 | LIBAPI, LIBC2, LIBCARD, LIBCD, LIBCOMB, LIBETC, LIBGPU and LIBSPU archives |
+| 4.3 (DTL-S2340) | `CC1PSX.EXE` and `ASPSX.EXE` |
+| 4.3.1 controller fix | `PSX/LIB/PATCHES/LIBPAD.LIB` on Programmer Tools CD 2.2E. The base 4.3 file has a different digest. |
+| 4.4 (DTL-S2350) | `CC1PSX.EXE`, LIBCD, LIBGTE and LIBPAD |
+| 4.5 | `LIBSN.LIB` |
+| 4.6 | `CC1PSX.EXE` (also found in the 4.7 distribution) |
+| 4.7 | LIBAPI, LIBC2, LIBCARD, LIBCD, LIBCOMB, LIBETC, LIBGPU and LIBGTE archives |
+
+Release labels are search hints. Different packages can carry different files under the same name. The [movie player and demo](#other-builds) need additional 4.2 inputs.
 
 The game units use PsyQ 4.4. Other versions reproduce particular SDK routines. No compiler patch is required. The build uses a local SDK archive for SNMAIN, imports selected SDK members and compiles the three game save icon frames from local Rev 1 data. [Startup conversion](../tools/extract_startup.py) · [SDK data sections](sdk_data_sections.csv) · [Save icon extraction](../tools/extract_card_icon.py)
 
@@ -87,10 +96,10 @@ Run these after building Rev 1. The original US and demo outputs are checked aga
 | Target | Command |
 | --- | --- |
 | Original US executable | `make check-us10` |
-| OPM 17 demo executable | `make check-opm17 MOVIE_SDK_DIR=/path/to/rtl42src/LIB` |
-| Retail movie player | `make check-movie-overlay MOVIE_SDK_DIR=/path/to/rtl42src/LIB` |
+| OPM 17 demo executable | `make check-opm17` |
+| Retail movie player | `make check-movie-overlay` |
 
-For the movie and demo, point `MOVIE_SDK_DIR` at the PsyQ 4.2 library directory. The movie needs LIBCD, LIBDS and LIBPRESS archives and a local Rev 1 `MOVIE_R.MOD` for comparison. The demo also needs LIBGTE, LIBAPI and `42PATCH/J421PD.ZIP`.
+Setup detects the movie and demo files automatically. To use a separate PsyQ 4.2 library directory, append `MOVIE_SDK_DIR="/path/to/rtl42src/LIB"` to either command. The movie needs LIBCD, LIBDS and LIBPRESS archives and a local Rev 1 `MOVIE_R.MOD` for comparison. The demo also needs LIBGTE, LIBAPI and `42PATCH/J421PD.ZIP`.
 
 | Build | SHA-256 |
 | --- | --- |
@@ -101,13 +110,20 @@ For the movie and demo, point `MOVIE_SDK_DIR` at the PsyQ 4.2 library directory.
 
 ## Verification
 
-Run `make -j8 verify` after splitting. Install Python's `clang.cindex` bindings and a compatible libclang for `python3` first. This checks both US builds, SDK object hashes, source categories, data ranges, relocations and mixed functions, then runs the test suite. To include the disc and demo tests, first run `make extract` and build the demo. Tests can skip when optional inputs are missing. One assembler comparison also needs the optional checkout below.
+Run `make -j8 verify` after splitting. Setup includes the Clang bindings for these tests. This checks both US builds, SDK object hashes, source categories, data ranges, relocations and mixed functions, then runs the test suite. To include the disc and demo tests, first run `make extract` and build the demo. Tests can skip when optional inputs are missing. One assembler comparison also needs the optional checkout below.
 
 For a short menu-to-battle comparison, run `python3 tools/compare_campaign_replay.py`. Add `--campaign` to replay Warthog's eight stages using the [controller inputs](../tools/fixtures/warthog-campaign.pad.csv).
 
 **Before pushing**, stage only your source changes and run `make check-assets`. It checks Git's index for ignored paths, binary files and known input hashes, including files added with `git add -f`. Review `git diff --cached` as well. The check cannot identify every form of encoded game data.
 
 ### Independent compiler comparisons
+
+For direct Python commands, activate the local tools in the current shell.
+
+```sh
+source tools/.venv/bin/activate
+export PATH="$PWD/tools/cross/bin:$PATH"
+```
 
 Use the pinned secondary assembler checkout below to reproduce the independent compiler ledger. This optional patch is separate from the normal build.
 
