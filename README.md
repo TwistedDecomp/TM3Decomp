@@ -27,9 +27,12 @@ make -j8 check
 
 A successful build prints `MATCH` and writes the 655,360-byte executable to `build/scus_942.49`.
 
-## Run the matching build in an emulator
+## Playing in an emulator
 
-With the complete disc in `disc/`, run `make disc` and open the CUE in `build/disc/`. If your image is elsewhere, pass the same `DISC=` path again. This creates a separate copy with the verified executable and preserves all 36 CD audio tracks. The original files stay untouched.
+1. Once the build prints `MATCH`, run `make disc` with your CUE and BIN files in `disc/`. If they're elsewhere, run `make disc DISC="/path/to/game.cue"`.
+2. Open the **.cue file** in `build/disc/` with a PlayStation emulator such as DuckStation.
+
+This creates a playable copy with the rebuilt executable and leaves your original disc image untouched.
 
 [Other input formats](docs/BUILD.md#choose-your-input) · [Other releases and movie player](docs/BUILD.md#other-builds) · [Tests and verification](docs/BUILD.md#verification)
 
