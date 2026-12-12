@@ -27,10 +27,10 @@ make -j8 check
 
 `make -j8 check` builds the game executable at `build/scus_942.49` and prints `MATCH` if all 655,360 bytes match the original.
 
-## Playing in an emulator
+## Creating a playable disc image
 
-1. **Create a playable disc image.** Run `make disc` to put the rebuilt executable into a copy of your disc image. Your original files stay untouched. If your CUE and BIN files are outside `disc/`, use `make disc DISC="/path/to/game.cue"`.
-2. **Start the game.** Open the new `.cue` file in `build/disc/` with a PlayStation emulator such as DuckStation.
+1. Run `make disc` to put the rebuilt executable into a copy of your disc image. Your original files stay untouched. If your CUE and BIN files are outside `disc/`, use `make disc DISC="/path/to/game.cue"`.
+2. Open the new `.cue` file in `build/disc/` with a PlayStation emulator such as DuckStation.
 
 [Other input formats](docs/BUILD.md#choose-your-input) · [Other releases and movie player](docs/BUILD.md#other-builds) · [Tests and verification](docs/BUILD.md#verification)
 
