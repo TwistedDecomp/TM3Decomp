@@ -1,0 +1,362 @@
+rom_start,rom_end,vram_start,vram_end,bytes,retail_region,map_section,origin_class,build_source,object,notes
+0x00000,0x00800,,,2048,header,.data,retail_derived_split,asm/header.s,build/asm/header.o,PS-X EXE header from splat
+0x46D58,0x46D5C,0x80056558,0x8005655C,4,.text,.text,retail_derived_split,asm/46D58.s,build/asm/46D58.o,inter-object zero-word nop alignment pad
+0x46D68,0x46D6C,0x80056568,0x8005656C,4,.text,.text,retail_derived_split,asm/46D68.s,build/asm/46D68.o,inter-object zero-word nop alignment pad
+0x46D78,0x46D7C,0x80056578,0x8005657C,4,.text,.text,retail_derived_split,asm/46D78.s,build/asm/46D78.o,inter-object zero-word nop alignment pad
+0x46D88,0x46D8C,0x80056588,0x8005658C,4,.text,.text,retail_derived_split,asm/46D88.s,build/asm/46D88.o,inter-object zero-word nop alignment pad
+0x46D98,0x46D9C,0x80056598,0x8005659C,4,.text,.text,retail_derived_split,asm/46D98.s,build/asm/46D98.o,inter-object zero-word nop alignment pad
+0x46E34,0x46E3C,0x80056634,0x8005663C,8,.text,.text,retail_derived_split,asm/46E34.s,build/asm/46E34.o,inter-object zero-word nop alignment pad
+0x46ED8,0x46EDC,0x800566D8,0x800566DC,4,.text,.text,retail_derived_split,asm/46ED8.s,build/asm/46ED8.o,inter-object zero-word nop alignment pad
+0x46F10,0x46F1C,0x80056710,0x8005671C,12,.text,.text,retail_derived_split,asm/46F10.s,build/asm/46F10.o,inter-object zero-word nop alignment pad
+0x46F88,0x46F8C,0x80056788,0x8005678C,4,.text,.text,retail_derived_split,asm/46F88.s,build/asm/46F88.o,inter-object zero-word nop alignment pad
+0x47060,0x4706C,0x80056860,0x8005686C,12,.text,.text,retail_derived_split,asm/47060.s,build/asm/47060.o,inter-object zero-word nop alignment pad
+0x470D0,0x470DC,0x800568D0,0x800568DC,12,.text,.text,retail_derived_split,asm/470D0.s,build/asm/470D0.o,inter-object zero-word nop alignment pad
+0x47120,0x4712C,0x80056920,0x8005692C,12,.text,.text,retail_derived_split,asm/47120.s,build/asm/47120.o,inter-object zero-word nop alignment pad
+0x47160,0x4716C,0x80056960,0x8005696C,12,.text,.text,retail_derived_split,asm/47160.s,build/asm/47160.o,inter-object zero-word nop alignment pad
+0x471F8,0x471FC,0x800569F8,0x800569FC,4,.text,.text,retail_derived_split,asm/471F8.s,build/asm/471F8.o,inter-object zero-word nop alignment pad
+0x47218,0x4721C,0x80056A18,0x80056A1C,4,.text,.text,retail_derived_split,asm/47218.s,build/asm/47218.o,inter-object zero-word nop alignment pad
+0x472F8,0x472FC,0x80056AF8,0x80056AFC,4,.text,.text,retail_derived_split,asm/472F8.s,build/asm/472F8.o,inter-object zero-word nop alignment pad
+0x47328,0x4732C,0x80056B28,0x80056B2C,4,.text,.text,retail_derived_split,asm/47328.s,build/asm/47328.o,inter-object zero-word nop alignment pad
+0x47628,0x4762C,0x80056E28,0x80056E2C,4,.text,.text,retail_derived_split,asm/47628.s,build/asm/47628.o,inter-object zero-word nop alignment pad
+0x47638,0x4763C,0x80056E38,0x80056E3C,4,.text,.text,retail_derived_split,asm/47638.s,build/asm/47638.o,inter-object zero-word nop alignment pad
+0x47648,0x4764C,0x80056E48,0x80056E4C,4,.text,.text,retail_derived_split,asm/47648.s,build/asm/47648.o,inter-object zero-word nop alignment pad
+0x47658,0x4765C,0x80056E58,0x80056E5C,4,.text,.text,retail_derived_split,asm/47658.s,build/asm/47658.o,inter-object zero-word nop alignment pad
+0x47668,0x4766C,0x80056E68,0x80056E6C,4,.text,.text,retail_derived_split,asm/47668.s,build/asm/47668.o,inter-object zero-word nop alignment pad
+0x47678,0x4767C,0x80056E78,0x80056E7C,4,.text,.text,retail_derived_split,asm/47678.s,build/asm/47678.o,inter-object zero-word nop alignment pad
+0x47688,0x4768C,0x80056E88,0x80056E8C,4,.text,.text,retail_derived_split,asm/47688.s,build/asm/47688.o,inter-object zero-word nop alignment pad
+0x47724,0x4772C,0x80056F24,0x80056F2C,8,.text,.text,retail_derived_split,asm/47724.s,build/asm/47724.o,inter-object zero-word nop alignment pad
+0x47738,0x4773C,0x80056F38,0x80056F3C,4,.text,.text,retail_derived_split,asm/47738.s,build/asm/47738.o,inter-object zero-word nop alignment pad
+0x477A4,0x477AC,0x80056FA4,0x80056FAC,8,.text,.text,retail_derived_split,asm/477A4.s,build/asm/477A4.o,inter-object zero-word nop alignment pad
+0x477B8,0x477BC,0x80056FB8,0x80056FBC,4,.text,.text,retail_derived_split,asm/477B8.s,build/asm/477B8.o,inter-object zero-word nop alignment pad
+0x477C8,0x477CC,0x80056FC8,0x80056FCC,4,.text,.text,retail_derived_split,asm/477C8.s,build/asm/477C8.o,inter-object zero-word nop alignment pad
+0x477D8,0x477DC,0x80056FD8,0x80056FDC,4,.text,.text,retail_derived_split,asm/477D8.s,build/asm/477D8.o,inter-object zero-word nop alignment pad
+0x47A28,0x47A2C,0x80057228,0x8005722C,4,.text,.text,retail_derived_split,asm/47A28.s,build/asm/47A28.o,inter-object zero-word nop alignment pad
+0x4ACD4,0x4ACDC,0x8005A4D4,0x8005A4DC,8,.text,.text,retail_derived_split,asm/4ACD4.s,build/asm/4ACD4.o,inter-object zero-word nop alignment pad
+0x4ACE8,0x4ACEC,0x8005A4E8,0x8005A4EC,4,.text,.text,retail_derived_split,asm/4ACE8.s,build/asm/4ACE8.o,inter-object zero-word nop alignment pad
+0x4AD28,0x4AD2C,0x8005A528,0x8005A52C,4,.text,.text,retail_derived_split,asm/4AD28.s,build/asm/4AD28.o,inter-object zero-word nop alignment pad
+0x4B668,0x4B66C,0x8005AE68,0x8005AE6C,4,.text,.text,retail_derived_split,asm/4B668.s,build/asm/4B668.o,inter-object zero-word nop alignment pad
+0x4B684,0x4B68C,0x8005AE84,0x8005AE8C,8,.text,.text,retail_derived_split,asm/4B684.s,build/asm/4B684.o,inter-object zero-word nop alignment pad
+0x4B6B4,0x4B6BC,0x8005AEB4,0x8005AEBC,8,.text,.text,retail_derived_split,asm/4B6B4.s,build/asm/4B6B4.o,inter-object zero-word nop alignment pad
+0x4B6E4,0x4B6EC,0x8005AEE4,0x8005AEEC,8,.text,.text,retail_derived_split,asm/4B6E4.s,build/asm/4B6E4.o,inter-object zero-word nop alignment pad
+0x4B700,0x4B70C,0x8005AF00,0x8005AF0C,12,.text,.text,retail_derived_split,asm/4B700.s,build/asm/4B700.o,inter-object zero-word nop alignment pad
+0x4B720,0x4B72C,0x8005AF20,0x8005AF2C,12,.text,.text,retail_derived_split,asm/4B720.s,build/asm/4B720.o,inter-object zero-word nop alignment pad
+0x4B740,0x4B74C,0x8005AF40,0x8005AF4C,12,.text,.text,retail_derived_split,asm/4B740.s,build/asm/4B740.o,inter-object zero-word nop alignment pad
+0x4B760,0x4B76C,0x8005AF60,0x8005AF6C,12,.text,.text,retail_derived_split,asm/4B760.s,build/asm/4B760.o,inter-object zero-word nop alignment pad
+0x4B780,0x4B78C,0x8005AF80,0x8005AF8C,12,.text,.text,retail_derived_split,asm/4B780.s,build/asm/4B780.o,inter-object zero-word nop alignment pad
+0x4B7A0,0x4B7AC,0x8005AFA0,0x8005AFAC,12,.text,.text,retail_derived_split,asm/4B7A0.s,build/asm/4B7A0.o,inter-object zero-word nop alignment pad
+0x4B7C0,0x4B7CC,0x8005AFC0,0x8005AFCC,12,.text,.text,retail_derived_split,asm/4B7C0.s,build/asm/4B7C0.o,inter-object zero-word nop alignment pad
+0x4B7E0,0x4B7EC,0x8005AFE0,0x8005AFEC,12,.text,.text,retail_derived_split,asm/4B7E0.s,build/asm/4B7E0.o,inter-object zero-word nop alignment pad
+0x4B818,0x4B81C,0x8005B018,0x8005B01C,4,.text,.text,retail_derived_split,asm/4B818.s,build/asm/4B818.o,inter-object zero-word nop alignment pad
+0x4B8E8,0x4B8EC,0x8005B0E8,0x8005B0EC,4,.text,.text,retail_derived_split,asm/4B8E8.s,build/asm/4B8E8.o,inter-object zero-word nop alignment pad
+0x4B98C,0x4B994,0x8005B18C,0x8005B194,8,.text,.text,retail_derived_split,asm/4B98C.s,build/asm/4B98C.o,Sony library 8-byte marker pad
+0x4BA14,0x4BA1C,0x8005B214,0x8005B21C,8,.text,.text,retail_derived_split,asm/4BA14.s,build/asm/4BA14.o,inter-object zero-word nop alignment pad
+0x4C474,0x4C47C,0x8005BC74,0x8005BC7C,8,.text,.text,retail_derived_split,asm/4C474.s,build/asm/4C474.o,inter-object zero-word nop alignment pad
+0x4C488,0x4C48C,0x8005BC88,0x8005BC8C,4,.text,.text,retail_derived_split,asm/4C488.s,build/asm/4C488.o,inter-object zero-word nop alignment pad
+0x4D608,0x4D60C,0x8005CE08,0x8005CE0C,4,.text,.text,retail_derived_split,asm/4D608.s,build/asm/4D608.o,inter-object zero-word nop alignment pad
+0x4D854,0x4D85C,0x8005D054,0x8005D05C,8,.text,.text,retail_derived_split,asm/4D854.s,build/asm/4D854.o,inter-object zero-word nop alignment pad
+0x4D958,0x4D95C,0x8005D158,0x8005D15C,4,.text,.text,retail_derived_split,asm/4D958.s,build/asm/4D958.o,inter-object zero-word nop alignment pad
+0x4D968,0x4D96C,0x8005D168,0x8005D16C,4,.text,.text,retail_derived_split,asm/4D968.s,build/asm/4D968.o,inter-object zero-word nop alignment pad
+0x4F8B0,0x4F8BC,0x8005F0B0,0x8005F0BC,12,.text,.text,retail_derived_split,asm/4F8B0.s,build/asm/4F8B0.o,inter-object zero-word nop alignment pad
+0x50060,0x5006C,0x8005F860,0x8005F86C,12,.text,.text,retail_derived_split,asm/50060.s,build/asm/50060.o,inter-object zero-word nop alignment pad
+0x50288,0x5028C,0x8005FA88,0x8005FA8C,4,.text,.text,retail_derived_split,asm/50288.s,build/asm/50288.o,inter-object zero-word nop alignment pad
+0x5094C,0x50954,0x8006014C,0x80060154,8,.text,.text,retail_derived_split,asm/5094C.s,build/asm/5094C.o,Sony library 8-byte marker pad
+0x50960,0x5096C,0x80060160,0x8006016C,12,.text,.text,retail_derived_split,asm/50960.s,build/asm/50960.o,inter-object zero-word nop alignment pad
+0x50978,0x5097C,0x80060178,0x8006017C,4,.text,.text,retail_derived_split,asm/50978.s,build/asm/50978.o,inter-object zero-word nop alignment pad
+0x50988,0x5098C,0x80060188,0x8006018C,4,.text,.text,retail_derived_split,asm/50988.s,build/asm/50988.o,inter-object zero-word nop alignment pad
+0x50998,0x5099C,0x80060198,0x8006019C,4,.text,.text,retail_derived_split,asm/50998.s,build/asm/50998.o,inter-object zero-word nop alignment pad
+0x50B30,0x50B3C,0x80060330,0x8006033C,12,.text,.text,retail_derived_split,asm/50B30.s,build/asm/50B30.o,inter-object zero-word nop alignment pad
+0x50DD8,0x50DDC,0x800605D8,0x800605DC,4,.text,.text,retail_derived_split,asm/50DD8.s,build/asm/50DD8.o,inter-object zero-word nop alignment pad
+0x50E00,0x50E0C,0x80060600,0x8006060C,12,.text,.text,retail_derived_split,asm/50E00.s,build/asm/50E00.o,inter-object zero-word nop alignment pad
+0x50F84,0x50F8C,0x80060784,0x8006078C,8,.text,.text,retail_derived_split,asm/50F84.s,build/asm/50F84.o,inter-object zero-word nop alignment pad
+0x50F98,0x50F9C,0x80060798,0x8006079C,4,.text,.text,retail_derived_split,asm/50F98.s,build/asm/50F98.o,inter-object zero-word nop alignment pad
+0x50FA8,0x50FAC,0x800607A8,0x800607AC,4,.text,.text,retail_derived_split,asm/50FA8.s,build/asm/50FA8.o,inter-object zero-word nop alignment pad
+0x51AE0,0x51AEC,0x800612E0,0x800612EC,12,.text,.text,retail_derived_split,asm/51AE0.s,build/asm/51AE0.o,inter-object zero-word nop alignment pad
+0x51B10,0x51B1C,0x80061310,0x8006131C,12,.text,.text,retail_derived_split,asm/51B10.s,build/asm/51B10.o,inter-object zero-word nop alignment pad
+0x51B90,0x51B9C,0x80061390,0x8006139C,12,.text,.text,retail_derived_split,asm/51B90.s,build/asm/51B90.o,inter-object zero-word nop alignment pad
+0x51BA8,0x51BAC,0x800613A8,0x800613AC,4,.text,.text,retail_derived_split,asm/51BA8.s,build/asm/51BA8.o,inter-object zero-word nop alignment pad
+0x51BB8,0x51BBC,0x800613B8,0x800613BC,4,.text,.text,retail_derived_split,asm/51BB8.s,build/asm/51BB8.o,inter-object zero-word nop alignment pad
+0x51D78,0x51D7C,0x80061578,0x8006157C,4,.text,.text,retail_derived_split,asm/51D78.s,build/asm/51D78.o,inter-object zero-word nop alignment pad
+0x51E08,0x51E0C,0x80061608,0x8006160C,4,.text,.text,retail_derived_split,asm/51E08.s,build/asm/51E08.o,inter-object zero-word nop alignment pad
+0x51E68,0x51E6C,0x80061668,0x8006166C,4,.text,.text,retail_derived_split,asm/51E68.s,build/asm/51E68.o,inter-object zero-word nop alignment pad
+0x51F40,0x51F4C,0x80061740,0x8006174C,12,.text,.text,retail_derived_split,asm/51F40.s,build/asm/51F40.o,inter-object zero-word nop alignment pad
+0x51F58,0x51F5C,0x80061758,0x8006175C,4,.text,.text,retail_derived_split,asm/51F58.s,build/asm/51F58.o,inter-object zero-word nop alignment pad
+0x520B8,0x520BC,0x800618B8,0x800618BC,4,.text,.text,retail_derived_split,asm/520B8.s,build/asm/520B8.o,inter-object zero-word nop alignment pad
+0x52138,0x5213C,0x80061938,0x8006193C,4,.text,.text,retail_derived_split,asm/52138.s,build/asm/52138.o,inter-object zero-word nop alignment pad
+0x527A4,0x527AC,0x80061FA4,0x80061FAC,8,.text,.text,retail_derived_split,asm/527A4.s,build/asm/527A4.o,inter-object zero-word nop alignment pad
+0x52A98,0x52A9C,0x80062298,0x8006229C,4,.text,.text,retail_derived_split,asm/52A98.s,build/asm/52A98.o,inter-object zero-word nop alignment pad
+0x52AB8,0x52ABC,0x800622B8,0x800622BC,4,.text,.text,retail_derived_split,asm/52AB8.s,build/asm/52AB8.o,inter-object zero-word nop alignment pad
+0x52AD4,0x52ADC,0x800622D4,0x800622DC,8,.text,.text,retail_derived_split,asm/52AD4.s,build/asm/52AD4.o,inter-object zero-word nop alignment pad
+0x52CA8,0x52CAC,0x800624A8,0x800624AC,4,.text,.text,retail_derived_split,asm/52CA8.s,build/asm/52CA8.o,inter-object zero-word nop alignment pad
+0x5447C,0x54484,0x80063C7C,0x80063C84,8,.text,.text,retail_derived_split,asm/5447C.s,build/asm/5447C.o,inter-object zero-word nop alignment pad
+0x54958,0x54964,0x80064158,0x80064164,12,.text,.text,retail_derived_split,asm/54958.s,build/asm/54958.o,inter-object zero-word nop alignment pad
+0x55728,0x55734,0x80064F28,0x80064F34,12,.text,.text,retail_derived_split,asm/55728.s,build/asm/55728.o,inter-object zero-word nop alignment pad
+0x56330,0x56334,0x80065B30,0x80065B34,4,.text,.text,retail_derived_split,asm/56330.s,build/asm/56330.o,inter-object zero-word nop alignment pad
+0x5693C,0x56944,0x8006613C,0x80066144,8,.text,.text,retail_derived_split,asm/5693C.s,build/asm/5693C.o,inter-object zero-word nop alignment pad
+0x57C48,0x57C54,0x80067448,0x80067454,12,.text,.text,retail_derived_split,asm/57C48.s,build/asm/57C48.o,inter-object zero-word nop alignment pad
+0x57D14,0x57F15,0x80067514,0x80067715,513,.data,.rodata,maintained_c,src/terrain_yaw_angles.c,build/src/terrain_yaw_angles.o,compiled from src/terrain_yaw_angles.c
+0x57F15,0x57F18,0x80067715,0x80067718,3,.data,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x57F18,0x6C118,0x80067718,0x8007B918,82432,.data,.rodata,maintained_c,src/terrain_tile_visit_orders.c,build/src/terrain_tile_visit_orders.o,compiled from src/terrain_tile_visit_orders.c
+0x6C118,0x6C24C,0x8007B918,0x8007BA4C,308,.data,.data,maintained_c,src/terrain_settings_data.c,build/src/terrain_settings_data.o,compiled from src/terrain_settings_data.c
+0x6C24C,0x6C33C,0x8007BA4C,0x8007BB3C,240,.data,.rodata,maintained_c,src/terrain_settings_data.c,build/src/terrain_settings_data.o,compiled from src/terrain_settings_data.c
+0x6C33C,0x6E33E,0x8007BB3C,0x8007DB3E,8194,.data,.rodata,maintained_c,src/navigation_asin_table.c,build/src/navigation_asin_table.o,compiled from src/navigation_asin_table.c
+0x6E33E,0x6E340,0x8007DB3E,0x8007DB40,2,.data,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x6E340,0x6E558,0x8007DB40,0x8007DD58,536,.data,.data,maintained_c,src/vehicle_drive_settings.c,build/src/vehicle_drive_settings.o,compiled from src/vehicle_drive_settings.c
+0x6E558,0x6E6D8,0x8007DD58,0x8007DED8,384,.data,.data,maintained_c,src/vector_norm_table.c,build/src/vector_norm_table.o,compiled from src/vector_norm_table.c
+0x6E6D8,0x6E750,0x8007DED8,0x8007DF50,120,.data,.data,maintained_c,src/vehicle_contact_tables.c,build/src/vehicle_contact_tables.o,compiled from src/vehicle_contact_tables.c
+0x6E750,0x6E780,0x8007DF50,0x8007DF80,48,.data,.rodata,maintained_c,src/vehicle_contact_tables.c,build/src/vehicle_contact_tables.o,compiled from src/vehicle_contact_tables.c
+0x6E780,0x6E870,0x8007DF80,0x8007E070,240,.data,.data,maintained_c,src/burst_particle_tables.c,build/src/burst_particle_tables.o,compiled from src/burst_particle_tables.c
+0x6E870,0x6E8F8,0x8007E070,0x8007E0F8,136,.data,.data,maintained_c,src/pickup_actions.c,build/src/pickup_actions.o,compiled from src/pickup_actions.c
+0x6E8F8,0x6EA38,0x8007E0F8,0x8007E238,320,.data,.data,maintained_c,src/weapon_definitions.c,build/src/weapon_definitions.o,compiled from src/weapon_definitions.c
+0x6EA38,0x6ECD8,0x8007E238,0x8007E4D8,672,.data,.data,maintained_c,src/projectile_definitions.c,build/src/projectile_definitions.o,compiled from src/projectile_definitions.c
+0x6ECD8,0x6ED18,0x8007E4D8,0x8007E518,64,.data,.data,maintained_c,src/vehicle_special_handlers.c,build/src/vehicle_special_handlers.o,compiled from src/vehicle_special_handlers.c
+0x6ED18,0x6ED38,0x8007E518,0x8007E538,32,.data,.data.debris,maintained_c,src/frame_render_data.c,build/src/frame_render_data.o,compiled from src/frame_render_data.c
+0x6ED38,0x6ED79,0x8007E538,0x8007E579,65,.data,.data,maintained_c,src/pause_menu_data.c,build/src/pause_menu_data.o,compiled from src/pause_menu_data.c
+0x6ED79,0x6ED7C,0x8007E579,0x8007E57C,3,.data,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x6ED7C,0x6F06C,0x8007E57C,0x8007E86C,752,.data,.data,maintained_c,src/viewport_layout_data.c,build/src/viewport_layout_data.o,compiled from src/viewport_layout_data.c
+0x6F06C,0x6F19C,0x8007E86C,0x8007E99C,304,.data,.rodata,maintained_c,src/controller_rumble_presets.c,build/src/controller_rumble_presets.o,compiled from src/controller_rumble_presets.c
+0x6F19C,0x6F1B4,0x8007E99C,0x8007E9B4,24,.data,.data,maintained_c,src/camera_view_tables.c,build/src/camera_view_tables.o,compiled from src/camera_view_tables.c
+0x6F1B4,0x6F1E0,0x8007E9B4,0x8007E9E0,44,.data,.data,maintained_c,src/frame_render_data.c,build/src/frame_render_data.o,compiled from src/frame_render_data.c
+0x6F1E0,0x6F220,0x8007E9E0,0x8007EA20,64,.data,.data,maintained_c,src/campaign_levels.c,build/src/campaign_levels.o,compiled from src/campaign_levels.c
+0x6F220,0x6F478,0x8007EA20,0x8007EC78,600,.data,.data,maintained_c,src/cheat_codes.c,build/src/cheat_codes.o,compiled from src/cheat_codes.c
+0x6F478,0x6F7CC,0x8007EC78,0x8007EFCC,852,.data,.data,maintained_c,src/asset_load_data.c,build/src/asset_load_data.o,compiled from src/asset_load_data.c
+0x6F7CC,0x6FA5C,0x8007EFCC,0x8007F25C,656,.data,.data,maintained_c,src/font_data.c,build/src/font_data.o,compiled from src/font_data.c
+0x6FA5C,0x6FA68,0x8007F25C,0x8007F268,12,.data,.data,maintained_c,src/format_defaults.c,build/src/format_defaults.o,compiled from src/format_defaults.c
+0x6FA68,0x6FCD4,0x8007F268,0x8007F4D4,620,.data,.data,maintained_c,src/entity_types.c,build/src/entity_types.o,compiled from src/entity_types.c
+0x6FCD4,0x70494,0x8007F4D4,0x8007FC94,1984,.data,.data,maintained_c,src/entity_collision_handlers.c,build/src/entity_collision_handlers.o,compiled from src/entity_collision_handlers.c
+0x70494,0x70634,0x8007FC94,0x8007FE34,416,.data,.rodata,retail_derived_split,build/save_card_pixels.inc,build/src/save_card_icon.o,palette and frames from Rev 1
+0x70634,0x70654,0x8007FE34,0x8007FE54,32,.data,.data,maintained_c,src/campaign_level_names.c,build/src/campaign_level_names.o,compiled from src/campaign_level_names.c
+0x70654,0x70694,0x8007FE54,0x8007FE94,64,.data,.data,maintained_c,src/vehicle_roster_names.c,build/src/vehicle_roster_names.o,compiled from src/vehicle_roster_names.c
+0x70694,0x713E4,0x8007FE94,0x80080BE4,3408,.data,.data,maintained_c,src/front_end_menus.c,build/src/front_end_menus.o,compiled from src/front_end_menus.c
+0x713E4,0x714BC,0x80080BE4,0x80080CBC,216,.data,.data,maintained_c,src/controller_button_labels.c,build/src/controller_button_labels.o,compiled from src/controller_button_labels.c
+0x714BC,0x714FD,0x80080CBC,0x80080CFD,65,.data,.data,maintained_c,src/card_title_cache.c,build/src/card_title_cache.o,compiled from src/card_title_cache.c
+0x714FD,0x71500,0x80080CFD,0x80080D00,3,.data,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x71500,0x71550,0x80080D00,0x80080D50,80,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libgpu_kt02_data.o,build/sdkobj/libgpu_kt02_data.o,verified Sony SDK archive object
+0x71550,0x715E0,0x80080D50,0x80080DE0,144,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libc242_ctype_data.o,build/sdkobj/libc242_ctype_data.o,verified Sony SDK archive object
+0x715E0,0x715F0,0x80080DE0,0x80080DF0,16,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libcard42_init_data.o,build/sdkobj/libcard42_init_data.o,verified Sony SDK archive object
+0x715F0,0x71600,0x80080DF0,0x80080E00,16,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libapi42_pad_data.o,build/sdkobj/libapi42_pad_data.o,verified Sony SDK archive object
+0x71600,0x717A0,0x80080E00,0x80080FA0,416,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libgpu42_sys_data.o,build/sdkobj/libgpu42_sys_data.o,verified Sony SDK archive object
+0x717A0,0x717B0,0x80080FA0,0x80080FB0,16,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libc242_putchar_data.o,build/sdkobj/libc242_putchar_data.o,verified Sony SDK archive object
+0x717B0,0x71FC0,0x80080FB0,0x800817C0,2064,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libgte44_sincos_data.o,build/sdkobj/libgte44_sincos_data.o,verified Sony SDK archive object
+0x71FC0,0x71FD0,0x800817C0,0x800817D0,16,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libgte44_msc00_data.o,build/sdkobj/libgte44_msc00_data.o,verified Sony SDK archive object
+0x71FD0,0x72150,0x800817D0,0x80081950,384,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libgte44_sqrtbl_data.o,build/sdkobj/libgte44_sqrtbl_data.o,verified Sony SDK archive object
+0x72150,0x72460,0x80081950,0x80081C60,784,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libgte44_mtx_006.o,build/sdkobj/libgte44_mtx_006.o,verified Sony SDK archive object
+0x72460,0x76460,0x80081C60,0x80085C60,16384,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libgte44_cstbl_data.o,build/sdkobj/libgte44_cstbl_data.o,verified Sony SDK archive object
+0x76460,0x76C70,0x80085C60,0x80086470,2064,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libgte44_ratan.o,build/sdkobj/libgte44_ratan.o,verified Sony SDK archive object
+0x76C70,0x76CF0,0x80086470,0x800864F0,128,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libcd42_sys_data.o,build/sdkobj/libcd42_sys_data.o,verified Sony SDK archive object
+0x76CF0,0x77010,0x800864F0,0x80086810,800,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libcd42_bios_data.o,build/sdkobj/libcd42_bios_data.o,verified Sony SDK archive object
+0x77010,0x77020,0x80086810,0x80086820,16,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libc242_puts_data.o,build/sdkobj/libc242_puts_data.o,verified Sony SDK archive object
+0x77020,0x77060,0x80086820,0x80086860,64,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libcd42_cdread_data.o,build/sdkobj/libcd42_cdread_data.o,verified Sony SDK archive object
+0x77060,0x77080,0x80086860,0x80086880,32,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libetc42_vsync_data.o,build/sdkobj/libetc42_vsync_data.o,verified Sony SDK archive object
+0x77080,0x78180,0x80086880,0x80087980,4352,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libetc_intr_data.o,build/sdkobj/libetc_intr_data.o,verified Sony SDK archive object
+0x78180,0x781B0,0x80087980,0x800879B0,48,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libetc_intr_vb_data.o,build/sdkobj/libetc_intr_vb_data.o,verified Sony SDK archive object
+0x781B0,0x781E0,0x800879B0,0x800879E0,48,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libetc_intr_dma_data.o,build/sdkobj/libetc_intr_dma_data.o,verified Sony SDK archive object
+0x781E0,0x781F0,0x800879E0,0x800879F0,16,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libetc_vmode_data.o,build/sdkobj/libetc_vmode_data.o,verified Sony SDK archive object
+0x781F0,0x78270,0x800879F0,0x80087A70,128,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libspu42_s_ini_data.o,build/sdkobj/libspu42_s_ini_data.o,verified Sony SDK archive object
+0x78270,0x782D0,0x80087A70,0x80087AD0,96,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libspu42_spu_data.o,build/sdkobj/libspu42_spu_data.o,verified Sony SDK archive object
+0x782D0,0x782E0,0x80087AD0,0x80087AE0,16,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libspu42_s_m_data.o,build/sdkobj/libspu42_s_m_data.o,verified Sony SDK archive object
+0x782E0,0x78310,0x80087AE0,0x80087B10,48,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libspu42_s_rmp0_data.o,build/sdkobj/libspu42_s_rmp0_data.o,verified Sony SDK archive object
+0x78310,0x78334,0x80087B10,0x80087B34,36,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libsn45_snmain_data.o,build/sdkobj/libsn45_snmain_data.o,verified Sony SDK archive object
+0x78334,0x7833C,0x80087B34,0x80087B3C,8,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libsn45_sndef_data.o,build/sdkobj/libsn45_sndef_data.o,verified Sony SDK archive object
+0x7833C,0x783CC,0x80087B3C,0x80087BCC,144,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libcomb42_comb_data.o,build/sdkobj/libcomb42_comb_data.o,verified Sony SDK archive object
+0x783CC,0x7844C,0x80087BCC,0x80087C4C,128,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libpad431_padmain_data.o,build/sdkobj/libpad431_padmain_data.o,verified Sony SDK archive object
+0x7844C,0x7846C,0x80087C4C,0x80087C6C,32,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libpad431_padif_data.o,build/sdkobj/libpad431_padif_data.o,verified Sony SDK archive object
+0x7846C,0x7847C,0x80087C6C,0x80087C7C,16,.data,.data,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libpad44_padportm_data.o,build/sdkobj/libpad44_padportm_data.o,verified Sony SDK archive object
+0x7847C,0x7854C,0x80087C7C,0x80087D4C,208,.rdata,.rodata.vehicle,maintained_c,src/gameplay_messages.c,build/src/gameplay_messages.o,compiled from src/gameplay_messages.c
+0x7854C,0x7857C,0x80087D4C,0x80087D7C,48,.rdata,.rodata,maintained_c,src/vehicle_frame.c,build/src/vehicle_frame.o,compiled from src/vehicle_frame.c
+0x7857C,0x785BC,0x80087D7C,0x80087DBC,64,.rdata,.rodata,maintained_c,src/actor_action_select.c,build/src/actor_action_select.o,compiled from src/actor_action_select.c
+0x785BC,0x785DC,0x80087DBC,0x80087DDC,32,.rdata,.rodata,maintained_c,src/actor_state_sequence.c,build/src/actor_state_sequence.o,compiled from src/actor_state_sequence.c
+0x785DC,0x78648,0x80087DDC,0x80087E48,108,.rdata,.rodata.wheels,maintained_c,src/gameplay_messages.c,build/src/gameplay_messages.o,compiled from src/gameplay_messages.c
+0x78648,0x78654,0x80087E48,0x80087E54,12,.rdata,.rodata,maintained_c,src/vehicle_box_face.c,build/src/vehicle_box_face.o,compiled from src/vehicle_box_face.c
+0x78654,0x78694,0x80087E54,0x80087E94,64,.rdata,.rodata.contact,maintained_c,src/gameplay_messages.c,build/src/gameplay_messages.o,compiled from src/gameplay_messages.c
+0x78694,0x786AC,0x80087E94,0x80087EAC,24,.rdata,.rodata,maintained_c,src/vehicle_contact_setup.c,build/src/vehicle_contact_setup.o,compiled from src/vehicle_contact_setup.c
+0x786AC,0x786E8,0x80087EAC,0x80087EE8,60,.rdata,.rodata,maintained_c,src/vehicle_model.c,build/src/vehicle_model.o,compiled from src/vehicle_model.c
+0x786E8,0x787C4,0x80087EE8,0x80087FC4,220,.rdata,.rodata.projectile,maintained_c,src/gameplay_messages.c,build/src/gameplay_messages.o,compiled from src/gameplay_messages.c
+0x787C4,0x787E8,0x80087FC4,0x80087FE8,36,.rdata,.rodata,maintained_c,src/update_delayed_callback.c,build/src/update_delayed_callback.o,compiled from src/update_delayed_callback.c
+0x787E8,0x7881C,0x80087FE8,0x8008801C,52,.rdata,.rodata.link,maintained_c,src/gameplay_messages.c,build/src/gameplay_messages.o,compiled from src/gameplay_messages.c
+0x7881C,0x78838,0x8008801C,0x80088038,28,.rdata,.rodata,maintained_c,src/controller_packet_decode.c,build/src/controller_packet_decode.o,compiled from src/controller_packet_decode.c
+0x78838,0x78AB5,0x80088038,0x800882B5,637,.rdata,.rodata,maintained_c,src/battle_literals.c,build/src/battle_literals.o,compiled from src/battle_literals.c
+0x78AB5,0x78AB8,0x800882B5,0x800882B8,3,.rdata,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x78AB8,0x78B6C,0x800882B8,0x8008836C,180,.rdata,.rodata,maintained_c,src/format_string.c,build/src/format_string.o,compiled from src/format_string.c
+0x78B6C,0x79219,0x8008836C,0x80088A19,1709,.rdata,.rodata,maintained_c,src/menu_strings.c,build/src/menu_strings.o,compiled from src/menu_strings.c
+0x79219,0x7921C,0x80088A19,0x80088A1C,3,.rdata,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x7921C,0x792A0,0x80088A1C,0x80088AA0,132,.rdata,.rodata,maintained_c,src/card_state.c,build/src/card_state.o,compiled from src/card_state.c
+0x792A0,0x794C0,0x80088AA0,0x80088CC0,544,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libgpu42_sys_rdata.o,build/sdkobj/libgpu42_sys_rdata.o,verified Sony SDK archive object
+0x794C0,0x796E0,0x80088CC0,0x80088EE0,544,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libc2_prnt.o,build/sdkobj/libc2_prnt.o,verified Sony SDK archive object
+0x796E0,0x79720,0x80088EE0,0x80088F20,64,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libcd42_toc_rdata.o,build/sdkobj/libcd42_toc_rdata.o,verified Sony SDK archive object
+0x79720,0x79740,0x80088F20,0x80088F40,32,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libcd42_event_rdata.o,build/sdkobj/libcd42_event_rdata.o,verified Sony SDK archive object
+0x79740,0x79750,0x80088F40,0x80088F50,16,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libcd42_sys_rdata.o,build/sdkobj/libcd42_sys_rdata.o,verified Sony SDK archive object
+0x79750,0x79900,0x80088F50,0x80089100,432,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libcd42_bios_messages.o,build/sdkobj/libcd42_bios_messages.o,verified Sony SDK archive object
+0x79900,0x79914,0x80089100,0x80089114,20,.rdata,.rodata,maintained_c,src/func_8005D8FC.c,build/src/func_8005D8FC.o,compiled from src/func_8005D8FC.c
+0x79914,0x799A0,0x80089114,0x800891A0,140,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libcd42_bios_diagnostics.o,build/sdkobj/libcd42_bios_diagnostics.o,verified Sony SDK archive object
+0x799A0,0x799B0,0x800891A0,0x800891B0,16,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libc242_puts_rdata.o,build/sdkobj/libc242_puts_rdata.o,verified Sony SDK archive object
+0x799B0,0x79A00,0x800891B0,0x80089200,80,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libcd42_cdread_rdata.o,build/sdkobj/libcd42_cdread_rdata.o,verified Sony SDK archive object
+0x79A00,0x79A10,0x80089200,0x80089210,16,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libetc_vsync_rdata.o,build/sdkobj/libetc_vsync_rdata.o,verified Sony SDK archive object
+0x79A10,0x79A80,0x80089210,0x80089280,112,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libetc42_intr_rdata.o,build/sdkobj/libetc42_intr_rdata.o,verified Sony SDK archive object
+0x79A80,0x79AB0,0x80089280,0x800892B0,48,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libetc_intr_dma_rdata.o,build/sdkobj/libetc_intr_dma_rdata.o,verified Sony SDK archive object
+0x79AB0,0x79B00,0x800892B0,0x80089300,80,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libspu42_spu_rdata.o,build/sdkobj/libspu42_spu_rdata.o,verified Sony SDK archive object
+0x79B00,0x79B3C,0x80089300,0x8008933C,60,.rdata,.rodata,maintained_c,src/spu_set_voice_attr.c,build/src/spu_set_voice_attr.o,compiled from src/spu_set_voice_attr.c
+0x79B3C,0x79B40,0x8008933C,0x80089340,4,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libspu42_s_sva_padding.o,build/sdkobj/libspu42_s_sva_padding.o,verified Sony SDK archive object
+0x79B40,0x79C40,0x80089340,0x80089440,256,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libsn45_udivmoddi4.o,build/sdkobj/libsn45_udivmoddi4.o,verified Sony SDK archive object
+0x79C40,0x79C50,0x80089440,0x80089450,16,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libcomb42_device_names.o,build/sdkobj/libcomb42_device_names.o,verified Sony SDK archive object
+0x79C50,0x79C9C,0x80089450,0x8008949C,76,.rdata,.rodata,maintained_c,src/comb_control.c,build/src/comb_control.o,compiled from src/comb_control.c
+0x79C9C,0x79CA0,0x8008949C,0x800894A0,4,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libcomb42_control_padding.o,build/sdkobj/libcomb42_control_padding.o,verified Sony SDK archive object
+0x79CA0,0x79CB4,0x800894A0,0x800894B4,20,.rdata,.rodata,maintained_c,src/func_80063F14.c,build/src/func_80063F14.o,compiled from src/func_80063F14.c
+0x79CB4,0x79CC0,0x800894B4,0x800894C0,12,.rdata,.rodata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libpad44_padentry_padding.o,build/sdkobj/libpad44_padentry_padding.o,verified Sony SDK archive object
+0x79CC0,0x79CC8,0x800894C0,0x800894C8,8,.sdata,.sdata,maintained_c,src/map_rebase.c,build/src/map_rebase.o,compiled from src/map_rebase.c
+0x79CC8,0x79CD4,0x800894C8,0x800894D4,12,.sdata,.sdata,maintained_c,src/navigation_bindings.c,build/src/navigation_bindings.o,compiled from src/navigation_bindings.c
+0x79CD4,0x79CDC,0x800894D4,0x800894DC,8,.sdata,.sdata.nav,maintained_c,src/navigation_defaults.c,build/src/navigation_defaults.o,compiled from src/navigation_defaults.c
+0x79CDC,0x79CDE,0x800894DC,0x800894DE,2,.sdata,.sdata,maintained_c,src/navigation_target_search.c,build/src/navigation_target_search.o,compiled from src/navigation_target_search.c
+0x79CDE,0x79CE0,0x800894DE,0x800894E0,2,.sdata,.sdata,maintained_c,src/navigation_roaming_search.c,build/src/navigation_roaming_search.o,compiled from src/navigation_roaming_search.c
+0x79CE0,0x79CE2,0x800894E0,0x800894E2,2,.sdata,.sdata,maintained_c,src/navigation_pickup_search.c,build/src/navigation_pickup_search.o,compiled from src/navigation_pickup_search.c
+0x79CE2,0x79CE4,0x800894E2,0x800894E4,2,.sdata,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x79CE4,0x79CF1,0x800894E4,0x800894F1,13,.sdata,.sdata.actions,maintained_c,src/vehicle_action_labels.c,build/src/vehicle_action_labels.o,compiled from src/vehicle_action_labels.c
+0x79CF1,0x79CF4,0x800894F1,0x800894F4,3,.sdata,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x79CF4,0x79CF8,0x800894F4,0x800894F8,4,.sdata,.sdata,maintained_c,src/vehicle_entity_init.c,build/src/vehicle_entity_init.o,compiled from src/vehicle_entity_init.c
+0x79CF8,0x79D04,0x800894F8,0x80089504,12,.sdata,.sdata.vehiclecontact,maintained_c,src/vehicle_contact_defaults.c,build/src/vehicle_contact_defaults.o,compiled from src/vehicle_contact_defaults.c
+0x79D04,0x79D08,0x80089504,0x80089508,4,.sdata,.sdata,maintained_c,src/vehicle_physics_init.c,build/src/vehicle_physics_init.o,compiled from src/vehicle_physics_init.c
+0x79D08,0x79D17,0x80089508,0x80089517,15,.sdata,.sdata.bulletlabels,maintained_c,src/vehicle_contact_defaults.c,build/src/vehicle_contact_defaults.o,compiled from src/vehicle_contact_defaults.c
+0x79D17,0x79D18,0x80089517,0x80089518,1,.sdata,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x79D18,0x79D1C,0x80089518,0x8008951C,4,.sdata,.sdata,maintained_c,src/weapon_tables_init.c,build/src/weapon_tables_init.o,compiled from src/weapon_tables_init.c
+0x79D1C,0x79D98,0x8008951C,0x80089598,124,.sdata,.sdata.weaponlabels,maintained_c,src/weapon_labels.c,build/src/weapon_labels.o,compiled from src/weapon_labels.c
+0x79D98,0x79D9C,0x80089598,0x8008959C,4,.sdata,.sdata,maintained_c,src/grid_entity.c,build/src/grid_entity.o,compiled from src/grid_entity.c
+0x79D9C,0x79DA4,0x8008959C,0x800895A4,8,.sdata,.sdata.mapstrip,maintained_c,src/weapon_labels.c,build/src/weapon_labels.o,compiled from src/weapon_labels.c
+0x79DA4,0x79DA8,0x800895A4,0x800895A8,4,.sdata,.sdata,maintained_c,src/strip_subdivision.c,build/src/strip_subdivision.o,compiled from src/strip_subdivision.c
+0x79DA8,0x79DAC,0x800895A8,0x800895AC,4,.sdata,.sdata,maintained_c,src/get_battle_frame_number.c,build/src/get_battle_frame_number.o,compiled from src/get_battle_frame_number.c
+0x79DAC,0x79DB0,0x800895AC,0x800895B0,4,.sdata,.sdata,retail_derived_split,asm/data/79DAC.sdata.s,build/asm/data/79DAC.sdata.o,retail-derived splat data listing
+0x79DB0,0x79DBC,0x800895B0,0x800895BC,12,.sdata,.sdata.inputstate,maintained_c,src/render_input_defaults.c,build/src/render_input_defaults.o,compiled from src/render_input_defaults.c
+0x79DBC,0x79DC0,0x800895BC,0x800895C0,4,.sdata,.sdata,maintained_c,src/upload_next_texture_frame.c,build/src/upload_next_texture_frame.o,compiled from src/upload_next_texture_frame.c
+0x79DC0,0x79E32,0x800895C0,0x80089632,114,.sdata,.sdata.pause,maintained_c,src/pause_menu_data.c,build/src/pause_menu_data.o,compiled from src/pause_menu_data.c
+0x79E32,0x79E34,0x80089632,0x80089634,2,.sdata,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x79E34,0x79E42,0x80089634,0x80089642,14,.sdata,.sdata.background,maintained_c,src/render_input_defaults.c,build/src/render_input_defaults.o,compiled from src/render_input_defaults.c
+0x79E42,0x79E44,0x80089642,0x80089644,2,.sdata,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x79E44,0x79E4A,0x80089644,0x8008964A,6,.sdata,.sdata,maintained_c,src/nearest_spawn.c,build/src/nearest_spawn.o,compiled from src/nearest_spawn.c
+0x79E4A,0x79E4C,0x8008964A,0x8008964C,2,.sdata,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x79E4C,0x79E50,0x8008964C,0x80089650,4,.sdata,.sdata,retail_derived_split,asm/data/79E4C.sdata.s,build/asm/data/79E4C.sdata.o,retail-derived splat data listing
+0x79E50,0x79E54,0x80089650,0x80089654,4,.sdata,.sdata.drawingplayer,maintained_c,src/render_input_defaults.c,build/src/render_input_defaults.o,compiled from src/render_input_defaults.c
+0x79E54,0x79E60,0x80089654,0x80089660,12,.sdata,.sdata,maintained_c,src/sound_bank.c,build/src/sound_bank.o,compiled from src/sound_bank.c
+0x79E60,0x79E64,0x80089660,0x80089664,4,.sdata,.sdata,maintained_c,src/frame_overlays.c,build/src/frame_overlays.o,compiled from src/frame_overlays.c
+0x79E64,0x79E7E,0x80089664,0x8008967E,26,.sdata,.sdata.hudlabels,maintained_c,src/hud_small_labels.c,build/src/hud_small_labels.o,compiled from src/hud_small_labels.c
+0x79E7E,0x79E80,0x8008967E,0x80089680,2,.sdata,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x79E80,0x79E84,0x80089680,0x80089684,4,.sdata,.sdata,maintained_c,src/cd_audio_track_table.c,build/src/cd_audio_track_table.o,compiled from src/cd_audio_track_table.c
+0x79E84,0x79E9F,0x80089684,0x8008969F,27,.sdata,.sdata.summary,maintained_c,src/hud_small_labels.c,build/src/hud_small_labels.o,compiled from src/hud_small_labels.c
+0x79E9F,0x79EA0,0x8008969F,0x800896A0,1,.sdata,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x79EA0,0x79EA4,0x800896A0,0x800896A4,4,.sdata,.sdata,maintained_c,src/link_port.c,build/src/link_port.o,compiled from src/link_port.c
+0x79EA4,0x79EB0,0x800896A4,0x800896B0,12,.sdata,.sdata,maintained_c,src/link_device_data.c,build/src/link_device_data.o,compiled from src/link_device_data.c
+0x79EB0,0x79EB8,0x800896B0,0x800896B8,8,.sdata,.sdata,maintained_c,src/battle_asset_load.c,build/src/battle_asset_load.o,compiled from src/battle_asset_load.c
+0x79EB8,0x79EBC,0x800896B8,0x800896BC,4,.sdata,.sdata,maintained_c,src/heap_allocation.c,build/src/heap_allocation.o,compiled from src/heap_allocation.c
+0x79EBC,0x79EC4,0x800896BC,0x800896C4,8,.sdata,.sdata,maintained_c,src/entity_storage.c,build/src/entity_storage.o,compiled from src/entity_storage.c
+0x79EC4,0x79EC8,0x800896C4,0x800896C8,4,.sdata,.sdata,maintained_c,src/collision_cells.c,build/src/collision_cells.o,compiled from src/collision_cells.c
+0x79EC8,0x7A20A,0x800896C8,0x80089A0A,834,.sdata,.sdata.legends,maintained_c,src/menu_legends.c,build/src/menu_legends.o,compiled from src/menu_legends.c
+0x7A20A,0x7A20C,0x80089A0A,0x80089A0C,2,.sdata,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x7A20C,0x7A244,0x80089A0C,0x80089A44,56,.sdata,.sdata,maintained_c,src/player_menu.c,build/src/player_menu.o,compiled from src/player_menu.c
+0x7A244,0x7A27E,0x80089A44,0x80089A7E,58,.sdata,.sdata.glyphs,maintained_c,src/controller_button_labels.c,build/src/controller_button_labels.o,compiled from src/controller_button_labels.c
+0x7A27E,0x7A280,0x80089A7E,0x80089A80,2,.sdata,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x7A280,0x7A294,0x80089A80,0x80089A94,20,.sdata,.sdata,maintained_c,src/card_save_step.c,build/src/card_save_step.o,compiled from src/card_save_step.c
+0x7A294,0x7A2A0,0x80089A94,0x80089AA0,12,.sdata,.sdata,maintained_c,src/step_card_format.c,build/src/step_card_format.o,compiled from src/step_card_format.c
+0x7A2A0,0x7A2A8,0x80089AA0,0x80089AA8,8,.sdata,.sdata,maintained_c,src/password_entry_state.c,build/src/password_entry_state.o,compiled from src/password_entry_state.c
+0x7A2A8,0x7A2AB,0x80089AA8,0x80089AAB,3,.sdata,.sdata.menuFormat,maintained_c,src/password_entry_state.c,build/src/password_entry_state.o,compiled from src/password_entry_state.c
+0x7A2AB,0x7A2AC,0x80089AAB,0x80089AAC,1,.sdata,*fill*,maintained_linker,linker_fill,*fill*,linker alignment fill
+0x7A2AC,0x7A2B0,0x80089AAC,0x80089AB0,4,.sdata,.sdata,maintained_c,src/draw_level_preview.c,build/src/draw_level_preview.o,compiled from src/draw_level_preview.c
+0x7A2B0,0x7A2B4,0x80089AB0,0x80089AB4,4,.sdata,.sdata,maintained_c,src/card_contents_poll.c,build/src/card_contents_poll.o,compiled from src/card_contents_poll.c
+0x7A2B4,0x7A2B8,0x80089AB4,0x80089AB8,4,.sdata,.sdata,maintained_c,src/card_slot_grid.c,build/src/card_slot_grid.o,compiled from src/card_slot_grid.c
+0x7A2B8,0x7A2EC,0x80089AB8,0x80089AEC,52,.sbss_file_zeros,.sdata,maintained_c,src/tile_map.c,build/src/tile_map.o,compiled from src/tile_map.c
+0x7A2EC,0x7A2F0,0x80089AEC,0x80089AF0,4,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A2EC.sdata.s,build/asm/data/7A2EC.sdata.o,retail-derived splat data listing
+0x7A2F0,0x7A310,0x80089AF0,0x80089B10,32,.sbss_file_zeros,.sdata,maintained_c,src/vehicle_pair_collision.c,build/src/vehicle_pair_collision.o,compiled from src/vehicle_pair_collision.c
+0x7A310,0x7A314,0x80089B10,0x80089B14,4,.sbss_file_zeros,.sdata,maintained_c,src/burst_particle.c,build/src/burst_particle.o,compiled from src/burst_particle.c
+0x7A314,0x7A318,0x80089B14,0x80089B18,4,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A314.sdata.s,build/asm/data/7A314.sdata.o,retail-derived splat data listing
+0x7A318,0x7A31C,0x80089B18,0x80089B1C,4,.sbss_file_zeros,.sdata,maintained_c,src/sprite_effect.c,build/src/sprite_effect.o,compiled from src/sprite_effect.c
+0x7A31C,0x7A320,0x80089B1C,0x80089B20,4,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A31C.sdata.s,build/asm/data/7A31C.sdata.o,retail-derived splat data listing
+0x7A320,0x7A324,0x80089B20,0x80089B24,4,.sbss_file_zeros,.sdata.geometry,maintained_c,src/map_render_state.c,build/src/map_render_state.o,compiled from src/map_render_state.c
+0x7A324,0x7A328,0x80089B24,0x80089B28,4,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A324.sdata.s,build/asm/data/7A324.sdata.o,retail-derived splat data listing
+0x7A328,0x7A3B8,0x80089B28,0x80089BB8,144,.sbss_file_zeros,.sdata,maintained_c,src/entity_render.c,build/src/entity_render.o,compiled from src/entity_render.c
+0x7A3B8,0x7A3C8,0x80089BB8,0x80089BC8,16,.sbss_file_zeros,.sdata.strip,maintained_c,src/map_render_state.c,build/src/map_render_state.o,compiled from src/map_render_state.c
+0x7A3C8,0x7A3CC,0x80089BC8,0x80089BCC,4,.sbss_file_zeros,.sdata,maintained_c,src/game_random.c,build/src/game_random.o,compiled from src/game_random.c
+0x7A3CC,0x7A3D4,0x80089BCC,0x80089BD4,8,.sbss_file_zeros,.sdata.animation,maintained_c,src/map_render_state.c,build/src/map_render_state.o,compiled from src/map_render_state.c
+0x7A3D4,0x7A3D8,0x80089BD4,0x80089BD8,4,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A3D4.sdata.s,build/asm/data/7A3D4.sdata.o,retail-derived splat data listing
+0x7A3D8,0x7A3FC,0x80089BD8,0x80089BFC,36,.sbss_file_zeros,.sdata,maintained_c,src/frame_sync.c,build/src/frame_sync.o,compiled from src/frame_sync.c
+0x7A3FC,0x7A400,0x80089BFC,0x80089C00,4,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A3FC.sdata.s,build/asm/data/7A3FC.sdata.o,retail-derived splat data listing
+0x7A400,0x7A414,0x80089C00,0x80089C14,20,.sbss_file_zeros,.sdata,maintained_c,src/terrain_background.c,build/src/terrain_background.o,compiled from src/terrain_background.c
+0x7A414,0x7A420,0x80089C14,0x80089C20,12,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A414.sdata.s,build/asm/data/7A414.sdata.o,retail-derived splat data listing
+0x7A420,0x7A428,0x80089C20,0x80089C28,8,.sbss_file_zeros,.sdata,maintained_c,src/timer_reset.c,build/src/timer_reset.o,compiled from src/timer_reset.c
+0x7A428,0x7A42C,0x80089C28,0x80089C2C,4,.sbss_file_zeros,.sdata,maintained_c,src/hud_message_panel.c,build/src/hud_message_panel.o,compiled from src/hud_message_panel.c
+0x7A42C,0x7A430,0x80089C2C,0x80089C30,4,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A42C.sdata.s,build/asm/data/7A42C.sdata.o,retail-derived splat data listing
+0x7A430,0x7A444,0x80089C30,0x80089C44,20,.sbss_file_zeros,.sdata,maintained_c,src/cd_audio.c,build/src/cd_audio.o,compiled from src/cd_audio.c
+0x7A444,0x7A448,0x80089C44,0x80089C48,4,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A444.sdata.s,build/asm/data/7A444.sdata.o,retail-derived splat data listing
+0x7A448,0x7A44C,0x80089C48,0x80089C4C,4,.sbss_file_zeros,.sdata,maintained_c,src/text_lines.c,build/src/text_lines.o,compiled from src/text_lines.c
+0x7A44C,0x7A450,0x80089C4C,0x80089C50,4,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A44C.sdata.s,build/asm/data/7A44C.sdata.o,retail-derived splat data listing
+0x7A450,0x7A45C,0x80089C50,0x80089C5C,12,.sbss_file_zeros,.sdata,maintained_c,src/loading_progress.c,build/src/loading_progress.o,compiled from src/loading_progress.c
+0x7A45C,0x7A460,0x80089C5C,0x80089C60,4,.sbss_file_zeros,.sdata,maintained_c,src/prepare_car_asset.c,build/src/prepare_car_asset.o,compiled from src/prepare_car_asset.c
+0x7A460,0x7A464,0x80089C60,0x80089C64,4,.sbss_file_zeros,.sdata,maintained_c,src/heap_cursor.c,build/src/heap_cursor.o,compiled from src/heap_cursor.c
+0x7A464,0x7A468,0x80089C64,0x80089C68,4,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A464.sdata.s,build/asm/data/7A464.sdata.o,retail-derived splat data listing
+0x7A468,0x7A46C,0x80089C68,0x80089C6C,4,.sbss_file_zeros,.sdata,maintained_c,src/scratchpad_entity_update.c,build/src/scratchpad_entity_update.o,compiled from src/scratchpad_entity_update.c
+0x7A46C,0x7A470,0x80089C6C,0x80089C70,4,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A46C.sdata.s,build/asm/data/7A46C.sdata.o,retail-derived splat data listing
+0x7A470,0x7A474,0x80089C70,0x80089C74,4,.sbss_file_zeros,.sdata,maintained_c,src/binding_list_draw.c,build/src/binding_list_draw.o,compiled from src/binding_list_draw.c
+0x7A474,0x7A47C,0x80089C74,0x80089C7C,8,.sbss_file_zeros,.sdata,maintained_c,src/card_menu.c,build/src/card_menu.o,compiled from src/card_menu.c
+0x7A47C,0x7A480,0x80089C7C,0x80089C80,4,.sbss_file_zeros,.sdata,maintained_c,src/card_timeout.c,build/src/card_timeout.o,compiled from src/card_timeout.c
+0x7A480,0x7A4C0,0x80089C80,0x80089CC0,64,.sbss_file_zeros,.sdata,maintained_c,src/level_preview_lighting.c,build/src/level_preview_lighting.o,compiled from src/level_preview_lighting.c
+0x7A4C0,0x7A4FC,0x80089CC0,0x80089CFC,60,.sbss_file_zeros,.sdata,maintained_c,src/card_state.c,build/src/card_state.o,compiled from src/card_state.c
+0x7A4FC,0x7A500,0x80089CFC,0x80089D00,4,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A4FC.sdata.s,build/asm/data/7A4FC.sdata.o,retail-derived splat data listing
+0x7A500,0x7A504,0x80089D00,0x80089D04,4,.sbss_file_zeros,.sdata,maintained_sdkobj,tools/psyq_lib/ -> build/sdkobj/libsn45_snmain_saved_ra.o,build/sdkobj/libsn45_snmain_saved_ra.o,verified Sony SDK archive object
+0x7A504,0x7A508,0x80089D04,0x80089D08,4,.sbss_file_zeros,.sdata,retail_derived_split,asm/data/7A504.sdata.s,build/asm/data/7A504.sdata.o,retail-derived splat data listing
+0x7A508,0x7A518,0x80089D08,0x80089D18,16,loaded_zero_pad,.sdata.mapCollisionTable,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A518,0x7A534,0x80089D18,0x80089D34,28,loaded_zero_pad,.sdata.navigationMap,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A534,0x7A7E8,0x80089D34,0x80089FE8,692,loaded_zero_pad,.sdata,retail_derived_split,asm/data/7A534.sdata.s,build/asm/data/7A534.sdata.o,retail-derived splat data listing
+0x7A7E8,0x7A7F8,0x80089FE8,0x80089FF8,16,loaded_zero_pad,.sdata.contactNormalQ12,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A7F8,0x7A800,0x80089FF8,0x8008A000,8,loaded_zero_pad,.sdata.relativeContactVelocity,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A800,0x7A804,0x8008A000,0x8008A004,4,post_tsize_zero_pad,.sdata.relativeContactVelocity,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A804,0x7A808,0x8008A004,0x8008A008,4,post_tsize_zero_pad,.sdata,retail_derived_split,asm/data/7A804.sdata.s,build/asm/data/7A804.sdata.o,retail-derived splat data listing
+0x7A808,0x7A814,0x8008A008,0x8008A014,12,post_tsize_zero_pad,.sdata.normalImpulse,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A814,0x7A818,0x8008A014,0x8008A018,4,post_tsize_zero_pad,.sdata,retail_derived_split,asm/data/7A814.sdata.s,build/asm/data/7A814.sdata.o,retail-derived splat data listing
+0x7A818,0x7A824,0x8008A018,0x8008A024,12,post_tsize_zero_pad,.sdata.localCornerFromFaceCenter,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A824,0x7A828,0x8008A024,0x8008A028,4,post_tsize_zero_pad,.sdata,retail_derived_split,asm/data/7A824.sdata.s,build/asm/data/7A824.sdata.o,retail-derived splat data listing
+0x7A828,0x7A8E8,0x8008A028,0x8008A0E8,192,post_tsize_zero_pad,.sdata.stagedCornerImpulse,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A8E8,0x7A8F8,0x8008A0E8,0x8008A0F8,16,post_tsize_zero_pad,.sdata.frameTravel,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A8F8,0x7A91C,0x8008A0F8,0x8008A11C,36,post_tsize_zero_pad,.sdata.fixedWheelStaticFriction,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A91C,0x7A920,0x8008A11C,0x8008A120,4,post_tsize_zero_pad,.sdata,retail_derived_split,asm/data/7A91C.sdata.s,build/asm/data/7A91C.sdata.o,retail-derived splat data listing
+0x7A920,0x7A944,0x8008A120,0x8008A144,36,post_tsize_zero_pad,.sdata.bodyStaticFriction,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A944,0x7A948,0x8008A144,0x8008A148,4,post_tsize_zero_pad,.sdata,retail_derived_split,asm/data/7A944.sdata.s,build/asm/data/7A944.sdata.o,retail-derived splat data listing
+0x7A948,0x7A96C,0x8008A148,0x8008A16C,36,post_tsize_zero_pad,.sdata.fixedWheelSlidingFriction,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A96C,0x7A970,0x8008A16C,0x8008A170,4,post_tsize_zero_pad,.sdata,retail_derived_split,asm/data/7A96C.sdata.s,build/asm/data/7A96C.sdata.o,retail-derived splat data listing
+0x7A970,0x7A994,0x8008A170,0x8008A194,36,post_tsize_zero_pad,.sdata.bodySlidingFriction,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A994,0x7A998,0x8008A194,0x8008A198,4,post_tsize_zero_pad,.sdata,retail_derived_split,asm/data/7A994.sdata.s,build/asm/data/7A994.sdata.o,retail-derived splat data listing
+0x7A998,0x7A9BC,0x8008A198,0x8008A1BC,36,post_tsize_zero_pad,.sdata.steeredWheelStaticFriction,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A9BC,0x7A9C0,0x8008A1BC,0x8008A1C0,4,post_tsize_zero_pad,.sdata,retail_derived_split,asm/data/7A9BC.sdata.s,build/asm/data/7A9BC.sdata.o,retail-derived splat data listing
+0x7A9C0,0x7A9E4,0x8008A1C0,0x8008A1E4,36,post_tsize_zero_pad,.sdata.steeredWheelSlidingFriction,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7A9E4,0x7A9E8,0x8008A1E4,0x8008A1E8,4,post_tsize_zero_pad,.sdata,retail_derived_split,asm/data/7A9E4.sdata.s,build/asm/data/7A9E4.sdata.o,retail-derived splat data listing
+0x7A9E8,0x7AA0C,0x8008A1E8,0x8008A20C,36,post_tsize_zero_pad,.sdata.contactVelocityDrag,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7AA0C,0x7AA10,0x8008A20C,0x8008A210,4,post_tsize_zero_pad,.sdata,retail_derived_split,asm/data/7AA0C.sdata.s,build/asm/data/7AA0C.sdata.o,retail-derived splat data listing
+0x7AA10,0x7AA90,0x8008A210,0x8008A290,128,post_tsize_zero_pad,.sdata.carAssetSlots,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7AA90,0x7AAB8,0x8008A290,0x8008A2B8,40,post_tsize_zero_pad,.sdata,retail_derived_split,asm/data/7AA90.sdata.s,build/asm/data/7AA90.sdata.o,retail-derived splat data listing
+0x7AAB8,0x7AB78,0x8008A2B8,0x8008A378,192,post_tsize_zero_pad,.sdata.bandImpulseMagnitudes,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7AB78,0x7ACB8,0x8008A378,0x8008A4B8,320,post_tsize_zero_pad,.sdata.groundRayEnds,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7ACB8,0x7ACD0,0x8008A4B8,0x8008A4D0,24,post_tsize_zero_pad,.sdata.weaponImpulseThresholds,maintained_c,src/collision_runtime_storage.c,build/src/collision_runtime_storage.o,compiled from src/collision_runtime_storage.c
+0x7ACD0,0x7AD30,0x8008A4D0,0x8008A530,96,post_tsize_zero_pad,.sdata.projectileImpactImpulse,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7AD30,0x7AD70,0x8008A530,0x8008A570,64,post_tsize_zero_pad,.sdata.vehicleSpecialCooldowns,maintained_c,src/vehicle_special_tables.c,build/src/vehicle_special_tables.o,compiled from src/vehicle_special_tables.c
+0x7AD70,0x7AD88,0x8008A570,0x8008A588,24,post_tsize_zero_pad,.sdata.projectileTrailMode,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7AD88,0x7ADB8,0x8008A588,0x8008A5B8,48,post_tsize_zero_pad,.sdata.projectileContactRadius,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7ADB8,0x7ADE8,0x8008A5B8,0x8008A5E8,48,post_tsize_zero_pad,.sdata.projectileTrailInterval,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7ADE8,0x7AE00,0x8008A5E8,0x8008A600,24,post_tsize_zero_pad,.sdata.projectileTrailGreen,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7AE00,0x7AE30,0x8008A600,0x8008A630,48,post_tsize_zero_pad,.sdata.projectileImpactBurstSize,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7AE30,0x7AE48,0x8008A630,0x8008A648,24,post_tsize_zero_pad,.sdata.projectileShadowFrontWidth,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7AE48,0x7AE78,0x8008A648,0x8008A678,48,post_tsize_zero_pad,.sdata.projectileTrailRadius,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7AE78,0x7AED8,0x8008A678,0x8008A6D8,96,post_tsize_zero_pad,.sdata.projectileImpactLift,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7AED8,0x7AF18,0x8008A6D8,0x8008A718,64,post_tsize_zero_pad,.sdata.vehicleSpecialStartingAmmo,maintained_c,src/vehicle_special_tables.c,build/src/vehicle_special_tables.o,compiled from src/vehicle_special_tables.c
+0x7AF18,0x7AF48,0x8008A718,0x8008A748,48,post_tsize_zero_pad,.sdata.projectileTrailCount,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7AF48,0x7AFA8,0x8008A748,0x8008A7A8,96,post_tsize_zero_pad,.sdata.projectileLaunchRecoil,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7AFA8,0x7AFD8,0x8008A7A8,0x8008A7D8,48,post_tsize_zero_pad,.sdata.projectileBaseDamage,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7AFD8,0x7B008,0x8008A7D8,0x8008A808,48,post_tsize_zero_pad,.sdata.projectileTurnLimit,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7B008,0x7B020,0x8008A808,0x8008A820,24,post_tsize_zero_pad,.sdata.projectileShadowRearWidth,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7B020,0x7B050,0x8008A820,0x8008A850,48,post_tsize_zero_pad,.sdata.projectileShadowLength,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7B050,0x7B090,0x8008A850,0x8008A890,64,post_tsize_zero_pad,.sdata.vehicleSpecialMaxAmmo,maintained_c,src/vehicle_special_tables.c,build/src/vehicle_special_tables.o,compiled from src/vehicle_special_tables.c
+0x7B090,0x7B0C0,0x8008A890,0x8008A8C0,48,post_tsize_zero_pad,.sdata.projectileFullTurnStrength,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7B0C0,0x7B100,0x8008A8C0,0x8008A900,64,post_tsize_zero_pad,.sdata.vehicleSpecialRegenIntervals,maintained_c,src/vehicle_special_tables.c,build/src/vehicle_special_tables.o,compiled from src/vehicle_special_tables.c
+0x7B100,0x7B130,0x8008A900,0x8008A930,48,post_tsize_zero_pad,.sdata.projectileAimOffsetX,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7B130,0x7B160,0x8008A930,0x8008A960,48,post_tsize_zero_pad,.sdata.projectileAimOffsetY,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7B160,0x7B190,0x8008A960,0x8008A990,48,post_tsize_zero_pad,.sdata.projectileAimOffsetZ,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7B190,0x7B1A8,0x8008A990,0x8008A9A8,24,post_tsize_zero_pad,.sdata.projectileTrailRed,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7B1A8,0x7B1D8,0x8008A9A8,0x8008A9D8,48,post_tsize_zero_pad,.sdata.projectileInitialSpread,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7B1D8,0x7B218,0x8008A9D8,0x8008AA18,64,post_tsize_zero_pad,.sdata.weaponSlotCooldowns,maintained_c,src/vehicle_special_tables.c,build/src/vehicle_special_tables.o,compiled from src/vehicle_special_tables.c
+0x7B218,0x7B278,0x8008AA18,0x8008AA78,96,post_tsize_zero_pad,.sdata.projectileLifetimeQ12,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7B278,0x7B2D8,0x8008AA78,0x8008AAD8,96,post_tsize_zero_pad,.sdata.projectileLaunchSpeed,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7B2D8,0x7B2F0,0x8008AAD8,0x8008AAF0,24,post_tsize_zero_pad,.sdata.projectileTrailBlue,maintained_c,src/projectile_runtime_storage.c,build/src/projectile_runtime_storage.o,compiled from src/projectile_runtime_storage.c
+0x7B2F0,0xA0000,0x8008AAF0,0x800AF800,150800,post_tsize_zero_pad,.sdata,retail_derived_split,asm/data/7B2F0.sdata.s,build/asm/data/7B2F0.sdata.o,retail-derived splat data listing

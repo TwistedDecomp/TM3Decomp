@@ -1,0 +1,21 @@
+#!/bin/sh
+# The REAL PsyQ 4.4 compiler — GNU C 2.8.1 SN32 BUILD 4.0.0010 (PSX) — run via
+# wibo, wrapped to be drop-in cc1-compatible with the Makefile pipeline:
+# preprocessed C on stdin, `-quiet <flags> -o out.s`. See docs/BUILD.md.
+# Gotchas baked in: cc1psx needs a writable TMP base (else `\/cta<N>` fails),
+# CRLF input; output is CRLF-stripped for maspsx.
+DIR="$(cd "$(dirname "$0")" && pwd)/psyq_real"
+in=$(mktemp /tmp/cc1psx44_XXXXXX.i)
+outtmp=$(mktemp /tmp/cc1psx44_XXXXXX.s)
+out=""
+args=""
+while [ $# -gt 0 ]; do
+  if [ "$1" = "-o" ]; then out="$2"; shift 2; continue; fi
+  args="$args $1"; shift
+done
+sed 's/$/\r/' > "$in"
+TMP=/tmp TEMP=/tmp TMPDIR=/tmp "$DIR/wibo" "$DIR/4.4/cc1psx.exe" $args "$in" -o "$outtmp" 1>&2
+rc=$?
+if [ -n "$out" ] && [ -s "$outtmp" ]; then tr -d '\r' < "$outtmp" > "$out"; fi
+rm -f "$in" "$outtmp" "${in%.i}.bb" "${in%.i}.bbg"
+exit $rc

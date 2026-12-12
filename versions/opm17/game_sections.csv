@@ -1,0 +1,16 @@
+unit,section,address,emit
+asset_load_data,.data,0x8008a17c,1
+battle_literals,.rdata,0x800a4b50,1
+hud_small_labels,.sdata.hudlabels,0x800a60d8,1
+main,.text,0x80043b90,1
+battle_settings,.text,0x8004df6c,1
+campaign_round,.text,0x8004f2c0,1
+cd_audio,.sdata,0x800a66c0,0
+cd_audio,.playCdAudioFromSector,0x8004d884,1
+cd_audio,.handleCdAudioInterrupt,0x8004d904,1
+cd_audio,.startCdAudioRange,0x8004dac8,1
+cd_audio,.playCdTrackList,0x8004d554,1
+player_menu,.sdata,0x800a6488,0
+player_menu,.showMenuImagePages,0x80059138,1
+player_menu,.showCharacterImage,0x800592f4,1
+wait,.text,0x80044b14,1

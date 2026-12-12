@@ -1,0 +1,117 @@
+#include "combined_rotation.h"
+
+Matrix *buildThreeAngleRotation(s32 xAngle, s32 yAngle, s32 zAngle, Matrix *matrix) {
+    register EffectMatrix *out __asm__("$2");
+    register const TrigSample *table __asm__("$3");
+    register u32 cx __asm__("$4");
+    register u32 cy __asm__("$5");
+    register u32 cz __asm__("$6");
+    register u32 sy __asm__("$7");
+    register u32 sx __asm__("$24");
+    register u32 sz __asm__("$25");
+    register u32 signX __asm__("$9");
+    register u32 signY __asm__("$10");
+    register u32 signZ __asm__("$11");
+    register u32 cxsy __asm__("$8");
+    register u32 cxsz __asm__("$9");
+    register u32 cxcz __asm__("$10");
+    register u32 sxsy __asm__("$11");
+    register u32 sxsz __asm__("$12");
+    register u32 sxcz __asm__("$13");
+    register u32 czcy __asm__("$4");
+    register u32 czsxsy __asm__("$5");
+    register u32 czcxsy __asm__("$6");
+    register u32 szsxsy __asm__("$14");
+    register u32 szcxsy __asm__("$15");
+    register u32 product __asm__("$1");
+
+    __asm__(".set noat\n\tmove %0,%1" : "=r"(out) : "r"(matrix));
+    table = rcossin_tbl;
+    cz = zAngle;
+    cy = yAngle;
+    cx = xAngle;
+    TRIG_PAIR(cz, signZ);
+    TRIG_PAIR(cy, signY);
+    TRIG_PAIR(cx, signX);
+    sz = cz << 16;
+    cz = (s32)cz >> 16;
+    sz = (s32)sz >> 16;
+    RESTORE_SINE(sz, signZ);
+    sy = cy << 16;
+    cy = (s32)cy >> 16;
+    sy = (s32)sy >> 16;
+    RESTORE_SINE(sy, signY);
+    sx = cx << 16;
+    cx = (s32)cx >> 16;
+    sx = (s32)sx >> 16;
+
+    gte_ldir0(cx);
+    gte_ldir1(sy);
+    gte_ldir2(sz);
+    gte_ldir3(cz);
+    RESTORE_SINE(sx, signX);
+    gte_gpf12();
+    __asm__ volatile("mult %0,%1" : : "r"(cy), "r"(cx) : "hi", "lo");
+    gte_stir1(cxsy);
+    gte_stir2(cxsz);
+    gte_stir3(cxcz);
+
+    gte_ldir0(sx);
+    gte_ldir1(sy);
+    gte_ldir2(sz);
+    gte_ldir3(cz);
+    gte_gpf12();
+    __asm__ volatile("mflo %0" : "=r"(product));
+    product = (s32)product >> 12;
+    out->rotation.last = product;
+    gte_stir1(sxsy);
+    gte_stir2(sxsz);
+    gte_stir3(sxcz);
+
+    gte_ldir0(cz);
+    gte_ldir1(cy);
+    gte_ldir2(sxsy);
+    gte_ldir3(cxsy);
+    __asm__ volatile("mult %0,%1" : : "r"(cy), "r"(sx) : "hi", "lo");
+    __asm__ volatile("nop");
+    gte_gpf12();
+    gte_stir1(czcy);
+    gte_stir2(czsxsy);
+    gte_stir3(czcxsy);
+
+    /* Retail reuses the third batch result in place of cosY here. */
+    gte_ldir0(sz);
+    gte_ldir1(czsxsy);
+    gte_ldir2(sxsy);
+    gte_ldir3(cxsy);
+    __asm__ volatile("add %0,%1,%0" : "+r"(cxsz) : "r"(czsxsy));
+    cxsz <<= 16;
+    gte_gpf12();
+    sy &= 0xffff;
+    cxsz |= sy;
+    out->rotation.pairs[1] = cxsz;
+    gte_stir1(product);
+    czcy &= 0xffff;
+    __asm__ volatile("neg %0,%0" : "+r"(product));
+    product <<= 16;
+    product |= czcy;
+    out->rotation.pairs[0] = product;
+    gte_stir2(szsxsy);
+    gte_stir3(szcxsy);
+    __asm__ volatile("mflo %0" : "=r"(product));
+    __asm__ volatile("sub %0,%0,%1" : "+r"(cxcz) : "r"(szsxsy));
+    product = (s32)product >> 12;
+    __asm__ volatile("neg %0,%0" : "+r"(product));
+    cxcz &= 0xffff;
+    product <<= 16;
+    product |= cxcz;
+    out->rotation.pairs[2] = product;
+    __asm__ volatile("sub %0,%0,%1" : "+r"(sxsz) : "r"(czcxsy));
+    sxsz &= 0xffff;
+    __asm__ volatile("add %0,%0,%1" : "+r"(sxcz) : "r"(szcxsy));
+    sxcz <<= 16;
+    sxsz |= sxcz;
+    __asm__ volatile(".set at");
+    out->rotation.pairs[3] = sxsz;
+    return &out->transform;
+}

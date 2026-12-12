@@ -1,0 +1,8 @@
+function,address,bytes,LIBC2_member,text_offset,releases,link_addresses,text_sha256,strict_credit_from_object
+puts,0x8005f05c,84,PUTS,0x0,4.3 4.4 4.5,.rdata=0x800891a0 _putchar=0x8005abcc _putchar_flash=0x8005acc8,c2df8494018f709ee8c0494b4c10b858f180a636f7dbf033e22942032f2e7263,0
+_putchar,0x8005abcc,252,PUTCHAR,0x0,4.3 4.4 4.5,.data=0x80080fa0 .bss=0x800d81d8 _ctype_=0x80080d50 write=0x8005656c,cc2d0b2ad3186ab292855157b97c79b4c3c7a58a389b900be4effc5cb63daf8e,0
+_putchar_flash,0x8005acc8,60,PUTCHAR,0xfc,4.3 4.4 4.5,.data=0x80080fa0 .bss=0x800d81d8 _ctype_=0x80080d50 write=0x8005656c,abd5517aa744b50860d1aaff8e8d2675a94b11c78c94d699042a085677bef259,0
+putchar,0x8005ad04,296,PUTCHAR,0x138,4.3 4.4 4.5,.data=0x80080fa0 .bss=0x800d81d8 _ctype_=0x80080d50 write=0x8005656c,dba0af9272eda38537f1fbd068a35f2509106a294284895827e4de2e91b4836e,0
+setjmp,0x8006019c,60,SETJMP,0x0,4.3 4.4 4.5,,278fbe40af5ab27be7a1302914ac62558cb96e3323353cc94c5b916af6ca7aa4,0
+longjmp,0x800601d8,60,SETJMP,0x3c,4.3 4.4 4.5,,462aefcefbdfb2be0b9b3f695de3a11dc6af6f48163c792ceea2d1ec9334800c,0
+prnt,0x8005a52c,1684,PRNT,0x0,4.3 4.4 4.5,.rdata=0x80088cc0 _ctype_=0x80080d50 memchr=0x8005663c strlen=0x8005692c _putchar=0x8005abcc _putchar_flash=0x8005acc8,4d58caee041e8cbdfd3293f6ed7e9919f6c642be84d5a26ed96edb752b1ce5f4,0

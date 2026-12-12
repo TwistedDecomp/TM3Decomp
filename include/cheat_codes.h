@@ -1,0 +1,55 @@
+#ifndef TM3_CHEAT_CODES_H
+#define TM3_CHEAT_CODES_H
+
+#include "common.h"
+
+enum {
+    CHEAT_MENU_ARENA = 0,
+    CHEAT_CLUB_KID_ARENA = 1,
+    CHEAT_WAREHOUSE_ARENA = 2,
+    CHEAT_SELECT_SWEET_TOOTH = 3,
+    CHEAT_SELECT_MINION = 4,
+    CHEAT_MULTIPLAYER_CPU_ALLY = 5,
+    CHEAT_LARGE_BATTLE_LOGO = 6,
+    CHEAT_UNLIMITED_AMMO = 7,
+    CHEAT_FULL_TURN_STRENGTH = 8,
+    CHEAT_FAST_SPECIAL_REGEN = 9,
+    CHEAT_DOUBLE_PROJECTILE_SPEED = 10,
+    CHEAT_EIGHT_PURSUERS = 11,
+    CHEAT_STRONG_VORTEX = 12,
+    CHEAT_HOMING_RAIN = 13,
+    CHEAT_DOUBLE_PROJECTILE_RADIUS = 14,
+    CHEAT_DOUBLE_IMPULSE = 15,
+    CHEAT_FREEZE_AMMO = 16,
+    CHEAT_NAPALM_PICKUPS = 17,
+    CHEAT_POWER_PICKUPS = 18,
+    CHEAT_HOMING_PICKUPS = 19,
+    CHEAT_REMOTE_PICKUPS = 20,
+    CHEAT_ALLOW_ZERO_CPU_CARS = 21,
+    CHEAT_MATERIAL_SIX_FRICTION = 22,
+    CHEAT_ALTERNATE_FLOWER_POWER_IMAGE = 23,
+    CHEAT_IGNORE_SUBLETHAL_DAMAGE = 24,
+    CHEAT_ELIMINATION_HEALTH_DELAY = 25,
+    CHEAT_NO_HEALTH_PICKUPS = 26,
+    CHEAT_OMIT_HEALTH_NAVIGATION = 27,
+    CHEAT_NO_PICKUPS = 28,
+    CHEAT_SAVE_SETTINGS = 29,
+    CHEAT_CODE_COUNT = 30
+};
+
+typedef struct {
+    volatile u16 *buttons;
+    s32 enabled;
+} CheatCode;
+
+extern CheatCode cheatCodes[CHEAT_CODE_COUNT];
+
+
+s32 isCheatEnabled(s32 index);
+void clearCheat(s32 index);
+s32 enableCheat(s32 index);
+s32 matchesEncodedCheat(u16 *buttons, volatile u16 *entry);
+s32 activatePasswordCheat(u16 *buttons);
+s32 isReservedCheatPassword(u16 *buttons);
+
+#endif

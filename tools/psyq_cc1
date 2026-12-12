@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Invoke an installed PsyQ cc1psx on preprocessed C from stdin."""
+import sys
+import tempfile
+from pathlib import Path
+
+import aspsx_oracle as oracle
+
+version = sys.argv[1]
+flags = sys.argv[2:]
+output_arg = flags.index('-o')
+output = Path(flags[output_arg + 1])
+del flags[output_arg:output_arg + 2]
+# run_cc1psx supplies -quiet and handles the compiler's CRLF / temp requirements.
+if '-quiet' in flags:
+    flags.remove('-quiet')
+oracle.CC1PSX = oracle.compiler_path(version)
+with tempfile.TemporaryDirectory() as tmp:
+    unit = Path(tmp, 'unit.i')
+    unit.write_bytes(sys.stdin.buffer.read())
+    assembly = oracle.run_cc1psx(unit, flags, Path(tmp))
+    output.write_bytes(assembly.read_bytes().replace(b'\r\n', b'\n'))

@@ -1,0 +1,10 @@
+# TM3 func == GCC libgcc runtime support routine (compiler-emitted, NOT game source
+# and NOT Sony PsyQ SDK). Linked from libgcc.a (the gcc-2.7.2 runtime). Excluded
+# from the GAME-code count exactly like PsyQ -- decompiling it is fine (and the body
+# is recovered), but it must NOT inflate game-code progress.
+# Format:  func_<vram>\t<libgcc symbol>\tlibgcc.a   (one per line)
+#
+# Identification: a libgcc soft routine is recognizable by the gcc-2.7.2 runtime
+# idioms -- the __clz_tab (D_80089340) count-leading-zeros table, the udiv_qrnnd /
+# umul_ppmm / sub_ddmmss macro expansions, and multiple divu;break div-by-zero traps.
+func_80062544	__udivmoddi4	libgcc.a

@@ -1,0 +1,25 @@
+#ifndef TM3_PAD_REPLY_H
+#define TM3_PAD_REPLY_H
+
+/* Byte offsets in the configuration commands' receive buffer. */
+enum {
+    PAD_REPLY_STATUS = 2,
+    PAD_REPLY_PART = 3,
+    PAD_CAP_MODE_COUNT = 3,
+    PAD_CAP_CURRENT_MODE = 4,
+    PAD_CAP_ACTUATOR_COUNT = 5,
+    PAD_CAP_COMBINATION_COUNT = 6,
+    PAD_CAP_STATUS = 7,
+    PAD_MODE_ID_HIGH = 4,
+    PAD_MODE_ID_LOW = 5,
+    PAD_ACT_FUNCTION = 4,
+    PAD_ACT_SUBTYPE_AND_SIGN = 5,
+    PAD_ACT_SIZE = 6,
+    PAD_ACT_CURRENT = 7,
+    PAD_COMBINATION_COUNT = 4,
+    PAD_COMBINATION_INDICES = 5,
+    PAD_COMBINATION_CONTINUATION = 3,
+    PAD_REPLY_BYTES = 8
+};
+
+#endif

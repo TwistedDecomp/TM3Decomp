@@ -1,0 +1,26 @@
+name,address,kind,sites
+pollControllerInputs,0x8003eeb8,resident function,00f8
+allocateHeapBlock,0x8004a0f8,resident function,02ac 02d0 02f8 031c 033c
+freeHeapBlock,0x8004a1f0,resident function,01b4 01c4 01d4 01e4 01f4
+memset,0x8005678c,resident function,02c4 02ec 0314 0334 0354
+EnterCriticalSection,0x80056afc,resident function,1310
+ExitCriticalSection,0x80056b0c,resident function,1370
+SetDefDispEnv,0x80057490,resident function,00a8
+SetDispMask,0x800577b0,resident function,00e4
+ClearImage,0x800579cc,resident function,0618
+LoadImage,0x80057af4,resident function,053c
+PutDispEnv,0x80058078,resident function,00dc
+printf,0x8005a4ec,resident function,0b30 0db8 20d0
+CdReady,0x8005d2d0,resident function,175c
+CdReadyCallback,0x8005d304,resident function,1254 134c
+CdControl,0x8005d318,resident function,03c0 03d8 1214 1264
+CdDataCallback,0x8005d734,resident function,1248 1344
+CdIntToPos,0x8005d778,resident function,1440
+CdPosToInt,0x8005d87c,resident function,1434
+VSync,0x8005f86c,resident function,0180 03e8 0568 0588 0704 071c
+ResetCallback,0x8005fa8c,resident function,07ac
+DMACallback,0x8005faec,resident function,0a1c 0a40 2210
+discFiles,0x8007ecfc,resident data,0018 001c
+DS_active,0x8008651c,resident data,1318 131c
+controllerInputSlots,0x800d1b28,resident data,0078 007c
+StMode,0x800d8238,resident data,1230 1238 123c 1240 1414 1418 186c 1870

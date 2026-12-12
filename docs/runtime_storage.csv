@@ -1,0 +1,108 @@
+address,symbol,source_name,disposition,new_runtime_bytes,input_object,input_section,evidence,alias_target
+0x80080D00,cardTitleCharacterRanges,cardTitleCharacterRanges,SDK data,0,build/sdkobj/libgpu_kt02_data.o,.data,docs/sdk_data_sections.csv,
+0x80080D0C,cardTitlePunctuation,cardTitlePunctuation,SDK data,0,build/sdkobj/libgpu_kt02_data.o,.data,docs/sdk_data_sections.csv,
+0x80080D50,_ctype_,_ctype_,SDK data,0,build/sdkobj/libc242_ctype_data.o,.data,docs/sdk_data_sections.csv,
+0x80081C60,rcossin_tbl,rcossin_tbl,SDK data,0,build/sdkobj/libgte44_cstbl_data.o,.data,docs/sdk_data_sections.csv,
+0x800879A0,Vcount,Vcount,SDK data,0,build/sdkobj/libetc_intr_vb_data.o,.data,docs/sdk_data_sections.csv,
+0x80089788,legendSelect,legendSelect,alias,0,,,src/menu_legends.c,legendSelectData
+0x800897A0,legendContinue,legendContinue,alias,0,,,src/menu_legends.c,legendContinueData
+0x800897AC,legendQuit,legendQuit,alias,0,,,src/menu_legends.c,legendQuitData
+0x800897C4,legendRoundContinue,legendRoundContinue,alias,0,,,src/menu_legends.c,legendRoundContinueData
+0x800897D0,legendGameOver,legendGameOver,alias,0,,,src/menu_legends.c,legendGameOverData
+0x800897E4,legendBack,legendBack,alias,0,,,src/menu_legends.c,legendBackData
+0x800897F8,legendSelectBack,legendSelectBack,alias,0,,,src/menu_legends.c,legendSelectBackData
+0x8008980C,legendNextBack,legendNextBack,alias,0,,,src/menu_legends.c,legendNextBackData
+0x80089828,legendSelectCancelChanges,legendSelectCancelChanges,alias,0,,,src/menu_legends.c,legendSelectCancelChangesData
+0x8008983C,legendAcceptCancelChanges,legendAcceptCancelChanges,alias,0,,,src/menu_legends.c,legendAcceptCancelChangesData
+0x80089850,legendChooseSlot,legendChooseSlot,alias,0,,,src/menu_legends.c,legendChooseSlotData
+0x800898AC,legendAdjustCancelChanges,legendAdjustCancelChanges,alias,0,,,src/menu_legends.c,legendAdjustCancelChangesData
+0x800898C0,legendChange,legendChange,alias,0,,,src/menu_legends.c,legendChangeData
+0x800898D4,legendChangeBack,legendChangeBack,alias,0,,,src/menu_legends.c,legendChangeBackData
+0x800898E8,legendChangeBackDone,legendChangeBackDone,alias,0,,,src/menu_legends.c,legendChangeBackDoneData
+0x8008990C,legendDoneBack,legendDoneBack,alias,0,,,src/menu_legends.c,legendDoneBackData
+0x80089920,legendChangeCancelChanges,legendChangeCancelChanges,alias,0,,,src/menu_legends.c,legendChangeCancelChangesData
+0x80089934,legendEditBindings,legendEditBindings,alias,0,,,src/menu_legends.c,legendEditBindingsData
+0x80089974,legendHitButtonToAdd,legendHitButtonToAdd,alias,0,,,src/menu_legends.c,legendHitButtonToAddData
+0x800899A4,legendEnterPassword,legendEnterPassword,alias,0,,,src/menu_legends.c,legendEnterPasswordData
+0x800899B0,legendCenterScreenBack,legendCenterScreenBack,alias,0,,,src/menu_legends.c,legendCenterScreenBackData
+0x80089B48,overlayTintRGB,overlayTintRGB,alias,0,,,src/frame_overlays.c,overlayTintRed
+0x80089D08,mapCollisionTable,mapCollisionTable,file zeros,16,build/src/collision_runtime_storage.o,.sdata.mapCollisionTable,src/map_rebase.c,
+0x80089D18,navigationMap,navigationMap,file zeros,28,build/src/collision_runtime_storage.o,.sdata.navigationMap,src/navigation_bindings.c,
+0x80089D38,D_80089D38,navigationHealthPickups,extent open,0,,,src/navigation_bindings.c,
+0x80089E38,navigationRegions,navigationRegions,extent open,0,,,src/navigation_bindings.c,
+0x80089FC8,maxSpecialEnergyByDifficulty,maxSpecialEnergyByDifficulty,extent open,0,,,src/vehicle_entity_init.c,
+0x80089FD8,maxTurboEnergyByDifficulty,maxTurboEnergyByDifficulty,extent open,0,,,src/vehicle_entity_init.c,
+0x80089FE8,contactNormalQ12,contactNormalQ12,file zeros,16,build/src/collision_runtime_storage.o,.sdata.contactNormalQ12,src/vehicle_pair_collision.c,
+0x80089FF8,relativeContactVelocity,relativeContactVelocity,file zeros,12,build/src/collision_runtime_storage.o,.sdata.relativeContactVelocity,src/vehicle_pair_collision.c,
+0x8008A008,normalImpulse,normalImpulse,file zeros,12,build/src/collision_runtime_storage.o,.sdata.normalImpulse,src/vehicle_pair_collision.c,
+0x8008A018,localCornerFromFaceCenter,localCornerFromFaceCenter,file zeros,12,build/src/collision_runtime_storage.o,.sdata.localCornerFromFaceCenter,src/vehicle_pair_collision.c,
+0x8008A028,stagedCornerImpulse,stagedCornerImpulse,file zeros,192,build/src/collision_runtime_storage.o,.sdata.stagedCornerImpulse,src/vehicle_pair_collision.c,
+0x8008A0E8,frameTravel,frameTravel,file zeros,16,build/src/collision_runtime_storage.o,.sdata.frameTravel,src/vehicle_pair_collision.c,
+0x8008A0F8,D_8008A0F8,fixedWheelStaticFriction,file zeros,36,build/src/collision_runtime_storage.o,.sdata.fixedWheelStaticFriction,src/vehicle_physics_init.c,
+0x8008A120,D_8008A120,bodyStaticFriction,file zeros,36,build/src/collision_runtime_storage.o,.sdata.bodyStaticFriction,src/vehicle_physics_init.c,
+0x8008A148,D_8008A148,fixedWheelSlidingFriction,file zeros,36,build/src/collision_runtime_storage.o,.sdata.fixedWheelSlidingFriction,src/vehicle_physics_init.c,
+0x8008A170,D_8008A170,bodySlidingFriction,file zeros,36,build/src/collision_runtime_storage.o,.sdata.bodySlidingFriction,src/vehicle_physics_init.c,
+0x8008A198,D_8008A198,steeredWheelStaticFriction,file zeros,36,build/src/collision_runtime_storage.o,.sdata.steeredWheelStaticFriction,src/vehicle_physics_init.c,
+0x8008A1C0,D_8008A1C0,steeredWheelSlidingFriction,file zeros,36,build/src/collision_runtime_storage.o,.sdata.steeredWheelSlidingFriction,src/vehicle_physics_init.c,
+0x8008A1E8,D_8008A1E8,contactVelocityDrag,file zeros,36,build/src/collision_runtime_storage.o,.sdata.contactVelocityDrag,src/vehicle_physics_init.c,
+0x8008A210,D_8008A210,carAssetSlots,file zeros,128,build/src/collision_runtime_storage.o,.sdata.carAssetSlots,src/battle_asset_load.c,
+0x8008A290,pickupCandidateKinds,pickupCandidateKinds,extent open,0,,,src/pickup_init.c,
+0x8008A2B8,bandImpulseMagnitudes,bandImpulseMagnitudes,file zeros,192,build/src/collision_runtime_storage.o,.sdata.bandImpulseMagnitudes,src/weapon_impulse_thresholds.c,
+0x8008A378,groundRayEnds,groundRayEnds,file zeros,320,build/src/collision_runtime_storage.o,.sdata.groundRayEnds,src/ground_effect_rays.c,
+0x8008A4B8,weaponImpulseThresholds,weaponImpulseThresholds,file zeros,24,build/src/collision_runtime_storage.o,.sdata.weaponImpulseThresholds,src/weapon_impulse_thresholds.c,
+0x8008A4D0,D_8008A4D0,projectileImpactImpulse,file zeros,96,build/src/projectile_runtime_storage.o,.sdata.projectileImpactImpulse,src/weapon_tables_init.c,
+0x8008A570,D_8008A570,projectileTrailMode,file zeros,24,build/src/projectile_runtime_storage.o,.sdata.projectileTrailMode,src/weapon_tables_init.c,
+0x8008A588,D_8008A588,projectileContactRadius,file zeros,48,build/src/projectile_runtime_storage.o,.sdata.projectileContactRadius,src/weapon_tables_init.c,
+0x8008A5B8,D_8008A5B8,projectileTrailInterval,file zeros,48,build/src/projectile_runtime_storage.o,.sdata.projectileTrailInterval,src/weapon_tables_init.c,
+0x8008A5E8,D_8008A5E8,projectileTrailGreen,file zeros,24,build/src/projectile_runtime_storage.o,.sdata.projectileTrailGreen,src/weapon_tables_init.c,
+0x8008A600,D_8008A600,projectileImpactBurstSize,file zeros,48,build/src/projectile_runtime_storage.o,.sdata.projectileImpactBurstSize,src/weapon_tables_init.c,
+0x8008A630,D_8008A630,projectileShadowFrontWidth,file zeros,24,build/src/projectile_runtime_storage.o,.sdata.projectileShadowFrontWidth,src/weapon_tables_init.c,
+0x8008A648,D_8008A648,projectileTrailRadius,file zeros,48,build/src/projectile_runtime_storage.o,.sdata.projectileTrailRadius,src/weapon_tables_init.c,
+0x8008A678,D_8008A678,projectileImpactLift,file zeros,96,build/src/projectile_runtime_storage.o,.sdata.projectileImpactLift,src/weapon_tables_init.c,
+0x8008A718,D_8008A718,projectileTrailCount,file zeros,48,build/src/projectile_runtime_storage.o,.sdata.projectileTrailCount,src/weapon_tables_init.c,
+0x8008A748,D_8008A748,projectileLaunchRecoil,file zeros,96,build/src/projectile_runtime_storage.o,.sdata.projectileLaunchRecoil,src/weapon_tables_init.c,
+0x8008A7A8,D_8008A7A8,projectileBaseDamage,file zeros,48,build/src/projectile_runtime_storage.o,.sdata.projectileBaseDamage,src/weapon_tables_init.c,
+0x8008A7D8,D_8008A7D8,projectileTurnLimit,file zeros,48,build/src/projectile_runtime_storage.o,.sdata.projectileTurnLimit,src/weapon_tables_init.c,
+0x8008A808,D_8008A808,projectileShadowRearWidth,file zeros,24,build/src/projectile_runtime_storage.o,.sdata.projectileShadowRearWidth,src/weapon_tables_init.c,
+0x8008A820,D_8008A820,projectileShadowLength,file zeros,48,build/src/projectile_runtime_storage.o,.sdata.projectileShadowLength,src/weapon_tables_init.c,
+0x8008A890,D_8008A890,projectileFullTurnStrength,file zeros,48,build/src/projectile_runtime_storage.o,.sdata.projectileFullTurnStrength,src/weapon_tables_init.c,
+0x8008A900,D_8008A900,projectileAimOffsetX,file zeros,48,build/src/projectile_runtime_storage.o,.sdata.projectileAimOffsetX,src/weapon_tables_init.c,
+0x8008A930,D_8008A930,projectileAimOffsetY,file zeros,48,build/src/projectile_runtime_storage.o,.sdata.projectileAimOffsetY,src/weapon_tables_init.c,
+0x8008A960,D_8008A960,projectileAimOffsetZ,file zeros,48,build/src/projectile_runtime_storage.o,.sdata.projectileAimOffsetZ,src/weapon_tables_init.c,
+0x8008A990,D_8008A990,projectileTrailRed,file zeros,24,build/src/projectile_runtime_storage.o,.sdata.projectileTrailRed,src/weapon_tables_init.c,
+0x8008A9A8,D_8008A9A8,projectileInitialSpread,file zeros,48,build/src/projectile_runtime_storage.o,.sdata.projectileInitialSpread,src/weapon_tables_init.c,
+0x8008AA18,D_8008AA18,projectileLifetimeQ12,file zeros,96,build/src/projectile_runtime_storage.o,.sdata.projectileLifetimeQ12,src/weapon_tables_init.c,
+0x8008AA78,D_8008AA78,projectileLaunchSpeed,file zeros,96,build/src/projectile_runtime_storage.o,.sdata.projectileLaunchSpeed,src/weapon_tables_init.c,
+0x8008AAD8,D_8008AAD8,projectileTrailBlue,file zeros,24,build/src/projectile_runtime_storage.o,.sdata.projectileTrailBlue,src/weapon_tables_init.c,
+0x8008AAF0,renderBuffers,renderBuffers,NOLOAD,290576,build/src/battle_runtime_storage.o,.runtime.renderBuffers,src/frame_sync.c,
+0x800D1A00,controllerPortPackets,controllerPortPackets,NOLOAD,68,build/src/battle_runtime_storage.o,.runtime.controllerPortPackets,src/controller_packet_decode.c,
+0x800D1A48,controllerMotorOutputs,controllerMotorOutputs,NOLOAD,224,build/src/battle_runtime_storage.o,.runtime.controllerMotorOutputs,src/initialize_controller_motors.c,
+0x800D1B28,controllerInputSlots,controllerInputSlots,NOLOAD,192,build/src/battle_runtime_storage.o,.runtime.controllerInputSlots,src/reset_controller_input_slots.c,
+0x800D1BE8,playerViews,playerViews,NOLOAD,540,build/src/battle_runtime_storage.o,.runtime.playerViews,src/vehicle_roster.c,
+0x800D1E08,D_800D1E08,discReadPollCount,NOLOAD,4,build/src/battle_runtime_storage.o,.runtime.discReadPollCount,src/poll_disc_file_read.c,
+0x800D1E10,soundSamples,soundSamples,extent open,0,,,src/vab_sample_upload.c,
+0x800D2210,hudMessageQueues,hudMessageQueues,NOLOAD,800,build/src/battle_runtime_storage.o,.runtime.hudMessageQueues,src/timer_reset.c,
+0x800D2530,cdAudioPlaylist,cdAudioPlaylist,NOLOAD,32,build/src/battle_runtime_storage.o,.runtime.cdAudioPlaylist,src/cd_audio.c,
+0x800D2550,cdTrackTable,cdTrackTable,NOLOAD,400,build/src/battle_runtime_storage.o,.runtime.cdTrackTable,src/cd_audio_track_table.c,
+0x800D26E0,D_800D26E0,menuBattleSettings,NOLOAD,1488,build/src/battle_runtime_storage.o,.runtime.menuBattleSettings,src/battle_setup.c,
+0x800D2CB0,gBattleState,gBattleState,NOLOAD,1488,build/src/battle_runtime_storage.o,.runtime.gBattleState,src/battle_setup.c,
+0x800D3280,linkSession,linkSession,NOLOAD,136,build/src/battle_runtime_storage.o,.runtime.linkSession,src/link_port.c,
+0x800D3508,D_800D3508,frontEndExitTarget,address marker,0,,,src/player_menu.c,
+0x800D3508,formatScratchEnd,formatScratchEnd,address marker,0,,,src/format_string.c,D_800D3508
+0x800D3528,savedMenuOptions,savedMenuOptions,NOLOAD,28,build/src/battle_runtime_storage.o,.runtime.savedMenuOptions,src/player_menu.c,
+0x800D3548,savedMenuParticipantSettings,savedMenuParticipantSettings,NOLOAD,512,build/src/battle_runtime_storage.o,.runtime.savedMenuParticipantSettings,src/player_menu.c,
+0x800D3748,menuCornerColors,menuCornerColors,NOLOAD,80,build/src/battle_runtime_storage.o,.runtime.menuCornerColors,src/menu_frame_init.c,
+0x800D3798,cardGlyphUploadBuffer,cardGlyphUploadBuffer,NOLOAD,1024,build/src/card_runtime_storage.o,.runtime.cardGlyphUploadBuffer,src/card_glyphs.c,
+0x800D3B98,enteredPasswordButtons,enteredPasswordButtons,extent open,0,,,src/player_menu.c,
+0x800D3BA8,D_800D3BA8,characterPreviewImages,extent open,0,,,src/level_preview_asset.c,
+0x800D3BE8,cardSlotPackets,cardSlotPackets,NOLOAD,80,build/src/card_runtime_storage.o,.runtime.cardSlotPackets,src/card_slot_icon.c,
+0x800D3C38,cardSlotBackdropTiles,cardSlotBackdropTiles,NOLOAD,32,build/src/card_runtime_storage.o,.runtime.cardSlotBackdropTiles,src/card_slot_icon.c,
+0x800D3C58,cardGridPackets,cardGridPackets,NOLOAD,840,build/src/card_runtime_storage.o,.runtime.cardGridPackets,src/card_slot_grid.c,
+0x800D3FA8,cardGridBackdropTiles,cardGridBackdropTiles,NOLOAD,480,build/src/card_runtime_storage.o,.runtime.cardGridBackdropTiles,src/card_slot_grid.c,
+0x800D4188,cardGridSelectionTiles,cardGridSelectionTiles,NOLOAD,32,build/src/card_runtime_storage.o,.runtime.cardGridSelectionTiles,src/card_slot_grid.c,
+0x800D41A8,erasedCardSector,erasedCardSector,NOLOAD,128,build/src/card_runtime_storage.o,.runtime.erasedCardSector,src/fill_card_with_erased_sectors.c,
+0x800D4228,cardHeaderSector,cardHeaderSector,NOLOAD,128,build/src/card_runtime_storage.o,.runtime.cardHeaderSector,src/card_contents_poll.c,
+0x800D42A8,cardIconAnimationTicks,cardIconAnimationTicks,extent open,0,,,src/card_contents_poll.c,
+0x800D42B8,D_800D42B8,cardDirectoryEntries,NOLOAD,1920,build/src/card_runtime_storage.o,.runtime.cardDirectoryEntries,src/card_contents_poll.c,
+0x800D4A38,D_800D4A38,cardFileHeaders,NOLOAD,7680,build/src/card_runtime_storage.o,.runtime.cardFileHeaders,src/card_contents_poll.c,
+0x800D8CC8,D_800D8CC8,D_800D8CC8,address marker,0,,,src/asset_load_data.c,

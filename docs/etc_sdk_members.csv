@@ -1,0 +1,6 @@
+member,verified_releases,text_address,text_bytes,text_sha256,section_origins,external_symbols
+VSYNC,4.1 4.4,0x8005f86c,528,5bfb5349dd99436106dc780f744eb0644ac9365d8c1f6f3f54fd75bd4692493a,.data=0x80086860 .rdata=0x80089200,ChangeClearPAD=0x80056b1c ChangeClearRCnt=0x8005fa7c Vcount=0x800879a0 puts=0x8005f05c
+INTR,4.1 4.4,0x8005fa8c,1728,77e6ceb94a65f824d417507920c1f75a55c15568be80f7e74140732c888a1ffa,.data=0x80086880 .rdata=0x80089210,ChangeClearPAD=0x80056b1c ChangeClearRCnt=0x8005fa7c EnterCriticalSection=0x80056afc ExitCriticalSection=0x80056b0c HookEntryInt=0x8006018c ResetEntryInt=0x8006017c ReturnFromException=0x8006016c _96_remove=0x80060154 printf=0x8005a4ec setjmp=0x8006019c startIntrDMA=0x8006033c startIntrVSync=0x8006021c
+INTR_VB,4.1,0x8006021c,288,7e3b9fc5c6c29acd47cb62a366b9975bca88e849669e50329db15ad2c9418851,.data=0x80087980,InterruptCallback=0x8005fabc
+INTR_DMA,4.1 4.4,0x8006033c,672,f74f500480bfe344daaa3c7916d9b19da7c3c918ec74ecf7fed21be31c56c19d,.data=0x800879b0 .rdata=0x80089280,InterruptCallback=0x8005fabc printf=0x8005a4ec
+VMODE,4.1 4.4,0x800605dc,48,e436afe8616f543352af1a0b5b0e1c39b87239b7c50d9e928ccf05ec5c84f495,.data=0x800879e0,

@@ -1,0 +1,1613 @@
+name: SCUS_942.49
+sha1: 4678e922e50d5725fcf81b233b32ad13d43d3f80
+options:
+  basename: scus_942.49
+  target_path: SCUS_942.49
+  elf_path: build/scus_942.49.elf
+  base_path: ..
+  platform: psx
+  compiler: PSYQ
+
+  # asm_path: asm
+  # src_path: src
+  # build_path: build
+  # create_asm_dependencies: True
+
+  ld_script_path: scus_942.49.ld
+  ld_dependencies: True
+
+  find_file_boundaries: False
+  gp_value: 0x800894C0
+  # ld_gp_expression: main_SCOMMON_START + 0x7FF0
+
+  o_as_suffix: True
+  use_legacy_include_asm: False
+
+  section_order: [".rodata", ".text", ".data", ".sdata", ".sbss", ".bss"]
+  # auto_link_sections: [".data", ".rodata", ".bss"]
+
+  symbol_addrs_path:
+    - symbol_addrs.txt
+  reloc_addrs_path:
+    - reloc_addrs.txt
+
+  # undefined_funcs_auto_path: undefined_funcs_auto.txt
+  # undefined_syms_auto_path: undefined_syms_auto.txt
+
+  extensions_path: tools/splat_ext
+
+  subalign: 2
+
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+  # Uncomment this line if you need to use the maspsx reorder workaround hack
+  # https://github.com/mkst/maspsx?tab=readme-ov-file#include_asm-reordering-workaround-hack
+  # include_asm_macro_style: maspsx_hack
+segments:
+  - name: header
+    type: header
+    start: 0x0
+
+  - name: main
+    type: code
+    start: 0x800
+    vram: 0x80010000
+    # bss_size: Please fill out this value when you figure out the bss size
+    subsegments:
+      - [0x800, c, vehicle_prototype_40]
+      - [0xBA4, c, vehicle_prototype_76]
+      - [0xF64, c, vehicle_prototype_36]
+      - [0x131C, c, draw_visible_terrain_tiles]
+      - [0x1DC4, c, gouraud_map_quad_subdivide]
+      - [0x255C, c, flat_map_quad_subdivide]
+      - {start: 0x2B24, type: c, name: tile_map, linker_section: .findMapTileAtWorldPosition}
+      - [0x2B88, c, map_shade]
+      - [0x2C18, c, map_polygon]
+      - [0x2CBC, c, map_polygon_centroid]
+      - {start: 0x2DA4, type: c, name: tile_map, linker_section: .findTilePacketVertices}
+      - {start: 0x2E74, type: c, name: tile_map, linker_section: .findMapPacketVertices}
+      - [0x2FC4, c, map_entry_fragments]
+      - {start: 0x3220, type: c, name: tile_map, linker_section: .setMapFramePacketsEnabled}
+      - {start: 0x32C8, type: c, name: tile_map, linker_section: .setCurrentMapFacesEnabled}
+      - {start: 0x3364, type: c, name: tile_map, linker_section: .resetMapEntryStates}
+      - {start: 0x3420, type: c, name: tile_map, linker_section: .applyMapEntryDamage}
+      - {start: 0x3648, type: c, name: tile_map, linker_section: .spawnMapEntities}
+      - [0x36B4, c, map_rebase]
+      - [0x3BFC, c, find_map_ground_height]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x3C20, c, trace_map_ground_height]   # TRUE MATCH (cont.190c): REAL SN-2.8.1 compiler, pins removed
+      - [0x3C84, c, map_segment_collision]
+      - [0x40A0, c, intersect_segment_with_face]
+      - [0x4290, c, dot_vec32_by16]
+      - [0x4318, c, dot_vec32_by32]
+      - [0x43A0, c, sqrt_q12]
+      - [0x4400, c, sqrt64_fixed]
+      - [0x4484, c, vec32_length_q12]
+      - [0x4508, c, vec32_length]
+      - [0x4564, c, gte_vec_length]
+      - [0x4594, c, gte_vec_length_q12]
+      - [0x45C4, c, gte_rotate_vec16_to32]
+      - [0x45EC, c, gte_rotate_vec16_to16]
+      - [0x4620, c, gte_dot_vec16]
+      - [0x465C, c, gte_dot_vec16_q12]
+      - [0x4698, c, gte_vec_length_sq]
+      - [0x46C8, c, gte_cross_vec16_q12]
+      - [0x4720, c, gte_cross_vec16]
+      - [0x4778, c, gte_scale_vec16_to32]
+      - [0x47B4, c, gte_scale_vec16_to32_q12]
+      - [0x47F0, c, gte_scale_vec16_to16_q12]
+      - [0x4838, c, gte_add_scaled_vec16_to32]
+      - [0x4880, c, gte_add_scaled_vec16_to32_q12]
+      - [0x48C8, c, gte_add_scaled_vec16_to16_q12]
+      - [0x4928, c, set_identity_rotation_matrix]
+      - [0x4944, c, build_three_angle_rotation]
+      - [0x4AE4, c, set_rotation_matrix_x]
+      - [0x4B4C, c, set_rotation_matrix_y]
+      - [0x4BB0, c, set_rotation_matrix_z]
+      - [0x4C1C, c, set_rotation_matrix_xy]
+      - [0x4D00, c, sum_t3_t4_t5]
+      - [0x4D10, c, map_segment_projection]
+      - [0x4EA4, c, normalize_vec32_to16]   # carved by tools/carve.py
+      - [0x4F10, c, normalize_vec32_to16_with_q12_length]   # carved by tools/carve.py
+      - [0x4F7C, c, add_scaled_vec16_to16]
+      - [0x502C, c, add_scaled_vec32_to16]
+      - [0x50DC, c, add_scaled_vec16_to32]
+      - [0x518C, c, add_scaled_vec32_to32]
+      - [0x523C, c, scale_vec16_to16]
+      - [0x52D4, c, scale_vec32_to16]
+      - [0x536C, c, scale_vec16_to32]
+      - [0x5404, c, scale_vec32_to32]
+      - [0x549C, c, get_vec32_direction_and_length]   # carved by tools/carve.py
+      - [0x54C4, c, quaternion_from_axis_angle]   # carved by tools/carve.py
+      - [0x556C, c, quaternion_matrix]
+      - [0x56A8, c, build_axis_angle_rotation]   # carved by tools/carve.py
+      - [0x56DC, c, build_pivot_rotation]   # carved by tools/carve.py
+      - [0x5814, c, build_pivot_rotation_from_vector]   # carved by tools/carve.py
+      - [0x5864, c, pivot_axis]
+      - [0x58FC, c, rotation_columns]
+      - [0x5A98, c, orthonormalize_from_forward_axis]   # carved by tools/carve.py
+      - [0x5ABC, c, segment_intersection]
+      - [0x5C68, c, intersect_segments_excluding_second_end]   # carved by tools/carve.py
+      - [0x5CEC, c, project_vec32_onto_axis]
+      - [0x5D38, c, project_vec16_onto_axis]   # TRUE MATCH (cont.191): real PsyQ 4.4; direct v[0] + pointer-tail stores
+      - [0x5DA4, c, remove_vector_projection32]   # carved by tools/carve.py
+      - [0x5E0C, c, remove_vector_projection]   # carved by tools/carve.py
+      - [0x5E84, c, multiply_shift_rounded]
+      - [0x5EB8, c, multiply_shift_rounded64]
+      - [0x5F24, c, approximate_distance2d]   # carved by tools/carve.py
+      - [0x5F64, c, approximate_distance3d]   # carved by tools/carve.py
+      - {start: 0x5FE8, type: c, name: navigation_bindings, linker_section: .initializeNavigationBindings}
+      - [0x6104, c, round_exit_noop]   # func_80015904: empty stub, first matching C target
+      - {start: 0x610C, type: c, name: navigation_bindings, linker_section: .loadNavigationMap}
+      - [0x672C, c, navigation_region]
+      - [0x67B8, c, navigation_slot_intersection]
+      - [0x69A4, c, find_navigation_cell]   # carved by tools/carve.py
+      - [0x6BA0, c, trace_navigation_segment]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x6C58, c, navigation_segment_hit]
+      - [0x702C, c, navigation_target_search]
+      - {start: 0x7528, type: c, name: navigation_bindings, linker_section: .applyNavigationBindingState}
+      - [0x76A8, c, navigation_roaming_search]
+      - {start: 0x7C6C, type: c, name: navigation_bindings, linker_section: .hasAvailableNavigationHealthPickup}
+      - [0x7CC0, c, navigation_pickup_search]
+      - {start: 0x8248, type: c, name: navigation_bindings, linker_section: .registerNavigationPickup}
+      - [0x83B0, c, point_distance]
+      - [0x8430, c, vehicle_entity_init]
+      - [0x8854, c, vehicle_drill]
+      - [0x8B38, c, vehicle_frame]
+      - [0x92B4, c, activate_vehicle_drill]   # carved by tools/carve.py
+      - [0x930C, c, vehicle_contact_acceleration]
+      - [0x93F8, c, append_wheel_trail]   # carved by tools/carve.py
+      - [0x9438, c, extinguish_vehicle_burn_effect]   # carved by tools/carve.py
+      - [0x94AC, c, destroy_vehicle_entity]   # carved by tools/carve.py
+      - [0x9560, c, vehicle_input_update]
+      - [0x9F8C, c, actor_control_init]
+      - [0xA5C0, c, release_actor_control_resources]   # carved by tools/carve.py
+      - [0xA668, c, actor_navigation_node]
+      - [0xA9C8, c, actor_navigation_update]
+      - [0xAB90, c, update_actor_controls]   # carved by tools/carve.py
+      - [0xABF8, c, apply_fallback_driving_input]   # carved by tools/carve.py
+      - [0xAC0C, c, actor_state_update]
+      - [0xAD80, c, reassign_remaining_actor_phases]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0xADE8, c, consider_damage_source_as_target]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0xAF28, c, refresh_actor_path_after_relocation]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0xAFAC, c, schedule_actor_turbo]   # carved by tools/carve.py
+      - [0xAFEC, c, choose_eligible_actor_owner]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0xB0C4, c, actor_owner]
+      - [0xB154, c, actor_target_list]
+      - [0xB63C, c, select_off_path_recovery_state]   # TRUE MATCH (cont.191): real PsyQ 4.4; callback type + explicit inactive exit
+      - [0xB67C, c, actor_state_timer]
+      - [0xB724, c, actor_pickup_behavior]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0xB810, c, try_timed_roaming_path]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0xB900, c, actor_action_select]
+      - [0xC170, c, tick_actor_turbo_delay]   # carved by tools/carve.py
+      - [0xC1A4, c, actor_navigation_trigger]
+      - [0xC478, c, has_nearby_actor_in_region]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0xC570, c, actor_path_to_node]
+      - [0xC710, c, actor_roaming_path]
+      - [0xC8AC, c, actor_pickup_path]   # carved by tools/carve.py
+      - [0xCA3C, c, actor_behavior_path]
+      - [0xCAE0, c, refresh_pursuit_node_path]   # carved by tools/carve.py
+      - [0xCB54, c, actor_path_speed]
+      - [0xCF9C, c, actor_speed_controls]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0xD11C, c, scale_throttle_to_probe_hit]   # carved by tools/carve.py
+      - [0xD1EC, c, start_actor_reverse]  # func_8001C9EC: clears two struct fields (int+short)
+      - [0xD1F8, c, resume_actor_forward_gear]   # func_8001C9F8: sets *(int*)(arg+0xF6C) = 2
+      - [0xD204, c, actor_steering_state]
+      - [0xDB90, c, actor_off_path]
+      - [0xE088, c, actor_pursuit]
+      - [0xE5D8, c, actor_evasion]
+      - [0xEABC, c, actor_state_sequence]
+      - [0xEC30, c, norm_long_short]
+      - [0xEC44, c, norm_long_long]
+      - [0xEC70, c, norm_short_short]
+      - [0xEC7C, c, norm_store_short]
+      - [0xEC9C, c, norm_register_core]
+      - [0xED4C, c, vehicle_physics_init]
+      - [0xF218, c, vehicle_bounds_faces]
+      - [0xF560, c, vehicle_contact_setup]
+      - [0xFF84, c, contact_point_collision]
+      - [0x10148, c, vehicle_contact_recovery]
+      - [0x103A4, c, vehicle_contact_springs]
+      - [0x106E8, c, vehicle_drive_update]
+      - [0x10CF4, c, contact_friction]
+      - [0x10EC0, c, wheel_slip_fraction]   # carved by tools/carve.py
+      - [0x10F24, c, lateral_wheel_slip_fraction]   # carved by tools/carve.py
+      - [0x10F48, c, longitudinal_wheel_slip_fraction]   # carved by tools/carve.py
+      - [0x10FC4, c, wheel_friction_update]
+      - [0x118F8, c, motion_step]
+      - [0x119D4, c, vehicle_wheel_update]
+      - [0x12760, c, vehicle_box_face]
+      - [0x129F0, c, drill_contact]
+      - [0x12BE0, c, lunge_hit]
+      - [0x12E2C, c, vehicle_pair_collision]
+      - [0x13F44, c, vehicle_explode]
+      - [0x142DC, c, vehicle_damage]
+      - [0x14454, c, contact_points]
+      - [0x14518, c, resolve_vehicle_contact_collisions]
+      - [0x145D4, c, vehicle_contact_update]
+      - [0x14770, c, right_overturned_vehicle]   # carved by tools/carve.py
+      - [0x147DC, c, reset_vehicle_transform_and_motion]
+      - [0x148B0, c, vehicle_parts_draw]
+      - [0x14F64, c, vehicle_ice_draw]
+      - [0x1570C, c, vehicle_overlay_draw]
+      - [0x15DBC, c, vehicle_draw]
+      - [0x163DC, c, vehicle_shadow_draw]
+      - [0x16828, c, set_vehicle_geometry]   # carved by tools/carve.py
+      - [0x16830, c, update_vehicle_damage_appearance]   # carved by tools/carve.py
+      - [0x168B4, c, find_vehicle_model_part]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x16924, c, measure_vehicle_wheel_part]   # carved by tools/carve.py
+      - [0x16A48, c, model_part_radius]
+      - [0x16BEC, c, compute_part_model_bounds]
+      - [0x16D98, c, auger_part_matrix]   # carved by tools/carve.py
+      - [0x16E04, c, axel_part_matrix]   # carved by tools/carve.py
+      - [0x16E70, c, firestarter_part_matrix]   # carved by tools/carve.py
+      - [0x16EDC, c, grimm_part_matrix]   # carved by tools/carve.py
+      - [0x16F48, c, minion_part_matrix]   # carved by tools/carve.py
+      - [0x16FD0, c, outlaw_part_matrix]   # carved by tools/carve.py
+      - [0x16FF4, c, sweet_tooth_part_matrix]   # carved by tools/carve.py
+      - [0x1707C, c, darkside_part_matrix]   # carved by tools/carve.py
+      - [0x17104, c, vehicle_destruction_noop]   # carved by tools/carve.py
+      - [0x1710C, c, vehicle_model]
+      - [0x17440, c, asset_section]
+      - [0x174A4, c, get_vehicle_weapon_mount_position]
+      - [0x17524, c, car_texture_relocation]
+      - [0x17744, c, bullet_init]
+      - [0x17880, c, initialize_bullet_flight_args]   # carved by tools/carve.py
+      - [0x178B4, c, bullet_flight]
+      - [0x17C04, c, update_bullet_flight]   # carved by tools/carve.py
+      - [0x17C74, c, projected_line]
+      - [0x17DFC, c, radial_burst]
+      - [0x17FC8, c, spawn_burst_particle]   # carved by tools/carve.py
+      - [0x1800C, c, spawn_grid_destruction_burst]   # carved by tools/carve.py
+      - [0x180E8, c, burst_particle]
+      - [0x1836C, c, destroy_burst_particle]   # carved by tools/carve.py
+      - [0x18374, c, update_burst_particle]   # carved by tools/carve.py
+      - [0x1841C, c, draw_burst_particle]   # carved by tools/carve.py
+      - [0x18490, c, particle_init]
+      - [0x185F8, c, particle_update]
+      - [0x1871C, c, particle_draw]
+      - [0x188FC, c, ring_effect_init]
+      - [0x18C70, c, moving_area_effect_update]
+      - [0x18DE4, c, destroy_moving_ring]   # carved by tools/carve.py
+      - [0x18DEC, c, ring_effect_draw]
+      - [0x19188, c, initialize_collision_corner]   # carved by tools/carve.py
+      - [0x191C8, c, spawn_collision_corners]
+      - [0x19358, c, release_collision_corners]   # carved by tools/carve.py
+      - [0x193A4, c, insert_unique_entity]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x19428, c, clear_area_contact_history]   # carved by tools/carve.py
+      - [0x1947C, c, scattered_effect_spawn]
+      - {start: 0x19590, type: c, name: sprite_effect, linker_section: .initSpriteEffect}
+      - [0x1969C, c, update_sprite_effect]   # carved by tools/carve.py
+      - [0x197A0, c, draw_sprite_effect]
+      - {start: 0x1985C, type: c, name: sprite_effect, linker_section: .initAnimatedEffect}
+      - [0x199A4, c, animated_effect_update]
+      - [0x19BF0, c, draw_animated_effect]   # carved by tools/carve.py
+      - [0x19CD0, c, destroy_animated_effect]   # carved by tools/carve.py
+      - [0x19CD8, c, initialize_flame_emitter]   # carved by tools/carve.py
+      - [0x19D44, c, update_flame_emitter]   # carved by tools/carve.py
+      - [0x19DCC, c, destroy_flame_emitter]   # carved by tools/carve.py
+      - [0x19DD4, c, jittered_effect_transform]
+      - [0x19F7C, c, draw_effect_model_textured]
+      - [0x1A3CC, c, draw_effect_model_tinted]
+      - [0x1A7F4, c, model_gouraud_draw]
+      - [0x1AAAC, c, billboard_quad_draw]
+      - [0x1AD98, c, billboard_quad_direct_draw]
+      - [0x1B048, c, textured_quad]
+      - [0x1B25C, c, gouraud_quad]
+      - [0x1B4AC, c, flat_billboard_draw]
+      - [0x1B6C8, c, flat_quad]
+      - [0x1B928, c, model_part_textured_draw]
+      - [0x1BC90, c, gouraud_map_primitive_draw]
+      - [0x1BF88, c, flat_map_primitive_draw]
+      - [0x1C230, c, pickup_init]
+      - [0x1C600, c, clear_linked_pickup_list]   # carved by tools/carve.py
+      - [0x1C6A0, c, update_pickup_respawn]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x1C70C, c, pickup_draw]
+      - [0x1C830, c, collect_health_pickup]
+      - [0x1C96C, c, collect_weapon_ammo]
+      - [0x1CA14, c, collect_fire_ammo]   # carved by tools/carve.py
+      - [0x1CA34, c, collect_power_ammo]   # carved by tools/carve.py
+      - [0x1CA54, c, collect_homing_ammo]   # carved by tools/carve.py
+      - [0x1CA74, c, collect_ricochet_ammo]   # carved by tools/carve.py
+      - [0x1CA94, c, decline_pickup]   # carved by tools/carve.py
+      - [0x1CA9C, c, collect_napalm_ammo]   # carved by tools/carve.py
+      - [0x1CABC, c, collect_remote_ammo]   # carved by tools/carve.py
+      - [0x1CADC, c, refill_pickup_turbo]   # carved by tools/carve.py
+      - [0x1CAF0, c, collect_speed_ammo]   # carved by tools/carve.py
+      - [0x1CB10, c, collect_rain_ammo]   # carved by tools/carve.py
+      - [0x1CB30, c, collect_mortar_ammo]   # carved by tools/carve.py
+      - [0x1CB50, c, collect_radar_ammo]   # carved by tools/carve.py
+      - [0x1CB70, c, collect_eye_ammo]   # carved by tools/carve.py
+      - [0x1CB90, c, collect_spaceship_ammo]   # carved by tools/carve.py
+      - [0x1CBB0, c, collect_lightning_ammo]   # carved by tools/carve.py
+      - [0x1CBD0, c, initialize_vehicle_transform_trigger]   # carved by tools/carve.py
+      - [0x1CC48, c, update_vehicle_transform_trigger]   # carved by tools/carve.py
+      - [0x1CC50, c, weapon_tables_init]
+      - [0x1DA2C, c, weapon_impulse_thresholds]
+      - [0x1DCD0, c, vehicle_aim_target]
+      - [0x1DF40, c, projectile_init]
+      - [0x1E750, c, destroy_projectile_from_definition]   # carved by tools/carve.py
+      - [0x1E7C0, c, resolve_projectile_impact]
+      - [0x1E88C, c, projectile_trail_sample]
+      - [0x1EBF0, c, projectile_trail]
+      - [0x1EE7C, c, apply_missile_vehicle_impact]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x1EF38, c, spawn_missile_surface_burst]   # carved by tools/carve.py
+      - [0x1EF84, c, update_projectile_from_definition]   # carved by tools/carve.py
+      - [0x1EFB4, c, draw_projectile_from_definition]   # carved by tools/carve.py
+      - [0x1EFE8, c, projectile_shadow]
+      - [0x1F1D4, c, entity_forward_test]
+      - [0x1F280, c, prepare_weapon_aim_target]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x1F3FC, c, homing_projectile]
+      - {start: 0x1F784, type: c, name: entity_render, linker_section: .updateLateralTrackingProjectile}
+      - {start: 0x1FADC, type: c, name: entity_render, linker_section: .drawMissileModel}
+      - [0x1FBC4, c, spawn_burst_and_triangle_effects]
+      - [0x1FC88, c, ground_effect_rays]
+      - [0x1FEA0, c, ground_effect_init]   # mixed source: C plus approved identity-rotation macro
+      - {start: 0x1FF6C, type: c, name: entity_render, linker_section: .destroyGroundEffect}
+      - [0x20090, c, update_ground_effect]   # carved by tools/carve.py
+      - {start: 0x200CC, type: c, name: entity_render, linker_section: .drawGroundEffect}
+      - [0x2019C, c, toggle_remote_bomb]   # carved by tools/carve.py
+      - {start: 0x20254, type: c, name: entity_render, linker_section: .destroyGroundVortex}
+      - [0x20314, c, ground_area_effect_init]   # mixed source: C plus approved identity-rotation macro
+      - [0x20414, c, ground_area_effect_update]
+      - {start: 0x206B8, type: c, name: entity_render, linker_section: .drawGroundVortex}
+      - [0x20760, c, traveling_quad_init]
+      - [0x208C8, c, traveling_quad_update]
+      - [0x20AA0, c, traveling_quad]
+      - [0x20BE0, c, destroy_traveling_quad]   # carved by tools/carve.py
+      - {start: 0x20BE8, type: c, name: entity_render, linker_section: .initTravelingQuadEmitter}
+      - [0x20C64, c, update_traveling_quad_emitter]   # carved by tools/carve.py
+      - [0x20D2C, c, owner_effect_transform]
+      - [0x20E74, c, destroy_traveling_quad_emitter]   # carved by tools/carve.py
+      - [0x20E7C, c, ricochet_projectile]
+      - {start: 0x212F0, type: c, name: entity_render, linker_section: .drawRicochetModel}
+      - {start: 0x21390, type: c, name: entity_render, linker_section: .updateAnimatedLateralProjectile}
+      - {start: 0x21418, type: c, name: entity_render, linker_section: .drawCrossQuadProjectile}
+      - {start: 0x215F4, type: c, name: entity_render, linker_section: .spawnOffsetEffects}
+      - [0x21750, c, apply_napalm_vehicle_contact]   # carved by tools/carve.py
+      - [0x2179C, c, spawn_napalm_surface_effects]   # carved by tools/carve.py
+      - {start: 0x217BC, type: c, name: entity_render, linker_section: .freezeProjectileVictim}
+      - [0x21810, c, spawn_freeze_surface_burst]   # carved by tools/carve.py
+      - {start: 0x21848, type: c, name: entity_render, linker_section: .drawRedCrossQuadProjectile}
+      - {start: 0x21A20, type: c, name: entity_render, linker_section: .drawMortarModel}
+      - [0x21B0C, c, spawn_mortar_vehicle_burst]   # carved by tools/carve.py
+      - {start: 0x21B2C, type: c, name: entity_render, linker_section: .spawnRingAndBurst}
+      - [0x21C0C, c, moving_effect]
+      - {start: 0x21CA8, type: c, name: entity_render, linker_section: .updateMovingEffect}
+      - {start: 0x21F58, type: c, name: entity_render, linker_section: .drawMovingEffect}
+      - [0x22090, c, destroy_moving_effect]   # carved by tools/carve.py
+      - [0x22098, c, toggle_attached_entity]   # carved by tools/carve.py
+      - [0x220EC, c, steering_projectile]
+      - [0x2232C, c, projectile_fan]
+      - [0x224AC, c, rotate_direction_xz]   # carved by tools/carve.py
+      - [0x2254C, c, fire_spinning_homing_special]   # carved by tools/carve.py
+      - {start: 0x225F8, type: c, name: entity_render, linker_section: .drawFlowerPowerModel}
+      - [0x22718, c, fire_arcing_blast_special]   # carved by tools/carve.py
+      - {start: 0x227C4, type: c, name: entity_render, linker_section: .drawTumblingProjectileModel}
+      - {start: 0x22904, type: c, name: entity_render, linker_section: .spawnPairedEffects}
+      - [0x22A14, c, spawn_roadkill_vehicle_effects]   # carved by tools/carve.py
+      - [0x22A34, c, fire_ghost_missile_special]   # carved by tools/carve.py
+      - [0x22AE8, c, update_ghost_missile]   # carved by tools/carve.py
+      - [0x22B10, c, fire_sweet_tooth_special]
+      - [0x22C38, c, ring_projectile_update]
+      - [0x22DEC, c, ring_projectile_draw]
+      - {start: 0x22EFC, type: c, name: entity_render, linker_section: .destroyRingProjectile}
+      - [0x22FE8, c, fire_sonic_wave_special]   # carved by tools/carve.py
+      - {start: 0x2303C, type: c, name: vehicle_spawn_callbacks, linker_section: .fireQuadVolleySpecial}
+      - {start: 0x23210, type: c, name: vehicle_spawn_callbacks, linker_section: .fireTripleSpreadSpecial}
+      - {start: 0x233C0, type: c, name: entity_render, linker_section: .drawHeavyProjectileModel}
+      - [0x23490, c, fire_heavy_bolt_special]   # carved by tools/carve.py
+      - [0x2353C, c, spawn_ground_vortex_special]   # carved by tools/carve.py
+      - [0x23580, c, compute_vehicle_forward_effect_step]
+      - {start: 0x23678, type: c, name: entity_render, linker_section: .spawnVehicleEffects}
+      - [0x23768, c, fire_flame_stream_special]   # carved by tools/carve.py
+      - [0x237BC, c, fire_freeze_flame_special]   # carved by tools/carve.py
+      - {start: 0x2387C, type: c, name: entity_render, linker_section: .fireMapLightning}
+      - {start: 0x23948, type: c, name: entity_render, linker_section: .fireSpaceshipWeapon}
+      - {start: 0x23A14, type: c, name: entity_render, linker_section: .spawnElectricArcSpecial}
+      - {start: 0x23A6C, type: c, name: entity_render, linker_section: .toggleEyeMarker}
+      - [0x23CB8, c, map_target_strip]
+      - [0x23E50, c, fire_tri_color_special]   # carved by tools/carve.py
+      - [0x23FD0, c, update_patriot_missile]
+      - [0x24040, c, stub_80033840]   # carved by tools/carve.py
+      - [0x24048, c, fire_selected_projectile]   # carved by tools/carve.py
+      - [0x24070, c, spawn_weapon_projectile]   # carved by tools/carve.py
+      - [0x24110, c, vehicle_weapons]
+      - [0x2432C, c, select_weapon_slot_if_empty]   # carved by tools/carve.py
+      - [0x24368, c, step_selected_weapon_slot]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x2439C, c, cycle_selected_weapon]   # carved by tools/carve.py
+      - [0x24454, c, update_special_weapon_regen]
+      - [0x244E8, c, fire_selected_weapon]
+      - [0x245D0, c, is_detonable_weapon_selected]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x24618, c, has_active_detonable_weapon]   # carved by tools/carve.py
+      - [0x24668, c, contact_impulse]
+      - [0x247B0, c, consume_weapon_ammo]   # carved by tools/carve.py
+      - [0x2482C, c, stub_8003402c]   # carved by tools/carve.py
+      - [0x24834, c, ribbon_path]
+      - [0x24C38, c, initialize_textured_ribbon]   # carved by tools/carve.py
+      - [0x24CA4, c, update_textured_ribbon]   # carved by tools/carve.py
+      - [0x24CD8, c, textured_ribbon]
+      - [0x24E7C, c, rotating_quad_init]   # mixed source: C plus approved identity-rotation macro
+      - [0x2506C, c, destroy_rotating_quad]   # carved by tools/carve.py
+      - [0x25114, c, find_reusable_ribbon_slot]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x25160, c, find_ribbon_for_vehicle]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x251AC, c, rotating_quad_update]
+      - [0x25508, c, rotating_quad_draw]
+      - [0x25610, c, map_transition_init]
+      - [0x257DC, c, map_transition_update]
+      - {start: 0x25CEC, type: c, name: tile_map, linker_section: .drawMapTransition}
+      - {start: 0x25DCC, type: c, name: grid_entity, linker_section: .getRadarGridEntity}
+      - [0x25DD8, c, grid_entity_init]
+      - [0x25F08, c, randomize_grid_direction]   # carved by tools/carve.py
+      - [0x25F68, c, grid_entity_update]
+      - [0x26484, c, draw_grid_entity]   # carved by tools/carve.py
+      - {start: 0x2651C, type: c, name: grid_entity, linker_section: .destroyGridEntity}
+      - [0x26690, c, textured_quad_effect]
+      - [0x267B4, c, update_textured_quad_phase]
+      - [0x2687C, c, textured_quad_effect_draw]   # mixed source: C plus approved identity-rotation macro
+      - [0x26A68, c, initialize_delayed_callback]   # carved by tools/carve.py
+      - [0x26AC4, c, update_delayed_callback]   # TRUE MATCH (cont.190c): REAL SN-2.8.1 compiler; owns jtbl_80087FC4 rodata @0x787C4
+      - [0x26C90, c, model_debris_init]
+      - [0x26F04, c, model_debris]
+      - [0x27128, c, model_debris_draw]
+      - [0x274D8, c, polygon_debris_init]
+      - [0x27C60, c, polygon_debris_update]
+      - [0x27EC8, c, polygon_debris_draw]
+      - [0x282FC, c, map_strip_init]
+      - [0x284D8, c, restore_map_strip_tint]   # carved by tools/carve.py
+      - [0x28518, c, map_strip_update]
+      - {start: 0x2884C, type: c, name: strip_subdivision, linker_section: .drawMapStrip}
+      - {start: 0x28A34, type: c, name: strip_subdivision, linker_section: .drawSubdividedStrip}
+      - [0x28CB4, c, set_wheel_trail_edge]   # carved by tools/carve.py
+      - [0x28D60, c, set_wheel_trail_start_edge]   # carved by tools/carve.py
+      - [0x28D9C, c, set_wheel_trail_end_edge]   # carved by tools/carve.py
+      - [0x28DD8, c, initialize_wheel_trail_quad]   # TRUE MATCH (cont.190c): REAL SN-2.8.1 compiler, pins removed
+      - [0x28EA8, c, map_quad_draw]
+      - [0x290D8, c, tracked_sound]
+      - [0x2932C, c, release_tracked_sound_voice]   # carved by tools/carve.py
+      - [0x2935C, c, tracked_effect_position]
+      - [0x29404, c, set_tracked_sound_volume]   # carved by tools/carve.py
+      - [0x29418, c, set_tracked_sound_pitch]   # carved by tools/carve.py
+      - [0x2942C, c, set_map_sprite_frame]   # carved by tools/carve.py
+      - [0x2951C, c, map_sprite_init]
+      - [0x2974C, c, map_sprite]
+      - [0x29840, c, map_sprite_draw]
+      - [0x29A70, c, moving_map_sprite_frame]
+      - [0x29BE4, c, moving_map_sprite_init]
+      - [0x29DAC, c, moving_map_sprite]
+      - [0x29F50, c, moving_map_sprite_draw]
+      - [0x2A158, c, set_falling_map_sprite_frame]   # carved by tools/carve.py
+      - [0x2A248, c, falling_map_sprite_init]
+      - [0x2A4C4, c, falling_map_sprite]
+      - [0x2A5E8, c, falling_map_sprite_draw]
+      - [0x2A7DC, c, run_battle_pause_menu]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x2A8A0, c, clear_image_and_sync]   # carved by tools/carve.py
+      - [0x2A8E4, c, get_battle_frame_number]  # func_8003A0E4: returns D_800895A8 (sdata int)
+      - [0x2A8F0, c, game_random]   # carved by tools/carve.py
+      - [0x2A930, c, set_intro_track_mix_volume]   # carved by tools/carve.py
+      - [0x2A964, c, restore_music_mix_volume]   # carved by tools/carve.py
+      - [0x2A98C, c, main]   # mixed source: C game logic plus the scratchpad stack macros (PsyQ 4.4 -O2 -G 8)
+      - [0x2B7B4, c, upload_next_texture_frame]   # carved by tools/carve.py
+      - [0x2B8A0, c, overlay_packets_init]
+      - [0x2BB98, c, pause_menu]
+      - [0x2D684, c, viewport_setup]
+      - [0x2D9A0, c, hud_frame_init]
+      - {start: 0x2E300, type: c, name: frame_sync, linker_section: .initializeFrameBuffers}
+      - {start: 0x2E478, type: c, name: frame_sync, linker_section: .advanceFrameBuffers}
+      - {start: 0x2E588, type: c, name: frame_sync, linker_section: .getActiveDrawFrame}
+      - {start: 0x2E594, type: c, name: frame_sync, linker_section: .getActiveDisplayFrame}
+      - {start: 0x2E5A0, type: c, name: frame_sync, linker_section: .isViewportInActivePair}
+      - [0x2E5C4, c, view_list_draw]
+      - {start: 0x2E884, type: c, name: frame_sync, linker_section: .presentAndSyncFrame}
+      - [0x2E9F4, c, terrain_background]   # carved by tools/carve.py
+      - [0x2EB14, c, background_quads_draw]   # retail background renderer
+      - [0x2EF58, c, initialize_controller_ports]   # carved by tools/carve.py
+      - [0x2EF90, c, start_controller_communication]   # carved by tools/carve.py
+      - [0x2EFB0, c, stop_controller_communication]   # carved by tools/carve.py
+      - [0x2EFD0, c, reset_controller_input_slots]   # TRUE MATCH (cont.190f): REAL SN-2.8.1 compiler; maspsx hoist-pass dialect fix
+      - [0x2F020, c, set_player_rumble_enabled]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x2F070, c, initialize_controller_motors]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x2F0CC, c, reset_controller_motors]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x2F120, c, pulse_small_controller_motor]   # carved by tools/carve.py
+      - [0x2F180, c, ramp_large_controller_motor]   # carved by tools/carve.py
+      - [0x2F25C, c, controller_preset]
+      - [0x2F330, c, controller_packet_decode]
+      - [0x2F6B8, c, controller_poll]
+      - [0x2F800, c, set_player_view_direction]   # carved by tools/carve.py
+      - [0x2F898, c, aim_player_view_at]   # carved by tools/carve.py
+      - [0x2F8E8, c, build_player_view_matrix]   # carved by tools/carve.py
+      - [0x2F990, c, update_vehicle_camera_basis]
+      - [0x2FB44, c, player_camera_update]
+      - [0x307F4, c, nearest_spawn]
+      - [0x30920, c, initialize_disc_drive]   # carved by tools/carve.py
+      - [0x30980, c, recover_disc_read]   # carved by tools/carve.py
+      - [0x309D0, c, set_disc_double_speed]   # carved by tools/carve.py
+      - [0x30A18, c, start_disc_file_read]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x30AB4, c, poll_disc_file_read]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x30B30, c, disc_file_read]
+      - [0x30C80, c, sample_default_pitch]   # carved by tools/carve.py
+      - [0x30C9C, c, sample_restarts_on_voice_end]   # carved by tools/carve.py
+      - [0x30CB8, c, sample_length_units]   # carved by tools/carve.py
+      - {start: 0x30CD4, type: c, name: sound_bank, linker_section: .startSampleVoice}
+      - [0x30DC4, c, start_sample_at_pitch]   # carved by tools/carve.py
+      - [0x30E00, c, start_sample_at_default_pitch]   # carved by tools/carve.py
+      - {start: 0x30E3C, type: c, name: sound_bank, linker_section: .startStereoSampleVoices}
+      - [0x30F9C, c, start_stereo_sample_at_default_pitch]   # carved by tools/carve.py
+      - [0x30FE8, c, set_sample_voice_pitch]   # carved by tools/carve.py
+      - {start: 0x31008, type: c, name: sound_bank, linker_section: .setSampleVoiceVolume}
+      - [0x3105C, c, set_sample_voice_pitch_and_volume]   # carved by tools/carve.py
+      - [0x310A8, c, stop_all_sample_voices]   # carved by tools/carve.py
+      - [0x310FC, c, stop_sample_voice]   # carved by tools/carve.py
+      - [0x31168, c, shut_down_sample_voices]   # carved by tools/carve.py
+      - {start: 0x31190, type: c, name: sound_bank, linker_section: .setSampleVolumeScale}
+      - [0x3119C, c, set_cd_mix_volume]   # carved by tools/carve.py
+      - [0x311D4, c, vab_sample_upload]
+      - {start: 0x313d0, type: c, name: sound_bank, linker_section: .resetToBaseSoundBank}
+      - {start: 0x313e4, type: c, name: sound_bank, linker_section: .appendSoundBank}
+      - {start: 0x31428, type: c, name: sound_bank, linker_section: .initializeSoundBank}
+      - [0x314FC, c, calculate_spatial_volume]
+      - [0x31638, c, find_tracked_sound_in_range]   # carved by tools/carve.py
+      - [0x316A0, c, find_tracked_sound]   # carved by tools/carve.py
+      - [0x316C0, c, doppler_pitch]
+      - [0x31814, c, sound_voices_update]
+      - [0x31D7C, c, silence_sample_voices]   # carved by tools/carve.py
+      - [0x31E10, c, set_sample_voices_to_minimum_volume]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x31EA0, c, hud_message_remove]
+      - {start: 0x31F98, type: c, name: timer_reset, linker_section: .appendHudMessage}
+      - [0x32094, c, queue_hud_message]   # carved by tools/carve.py
+      - [0x320C4, c, hud_message_panel]
+      - {start: 0x32484, type: c, name: timer_reset, linker_section: .resetHudMessageQueues}
+      - {start: 0x324D8, type: c, name: timer_reset, linker_section: .updateHudMessageTimers}
+      - [0x3258C, c, frame_overlays]
+      - [0x3289C, c, terrain_gouraud_draw]
+      - [0x32B48, c, vehicle_radar_contacts]
+      - [0x32F0C, c, vehicle_hud_text]
+      - [0x334C4, c, vehicle_hud]
+      - [0x33D9C, c, stub_8004359c]   # carved by tools/carve.py
+      - [0x33DA4, c, count_frame_vblank]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x33DD4, c, mark_frame_draw_complete]   # TRUE MATCH (cont.192): real PsyQ 4.4; volatile store keeps nop return delay
+      - [0x33DE8, c, initialize_frame_sync_callbacks]
+      - [0x33E24, c, clear_frame_sync_callbacks]   # carved by tools/carve.py
+      - [0x33E4C, c, install_frame_sync_callbacks]   # carved by tools/carve.py
+      - [0x33E7C, c, cd_audio_track_table]   # TRUE MATCH (cont.192): real PsyQ 4.4; direct global call hoists only address high half
+      - {start: 0x33EF4, type: c, name: cd_audio, linker_section: .playCdTrackList}
+      - [0x34150, c, retry_cd_audio_command]   # carved by tools/carve.py
+      - [0x341AC, c, resume_cd_audio]   # carved by tools/carve.py
+      - [0x341CC, c, pause_cd_audio]   # carved by tools/carve.py
+      - {start: 0x341EC, type: c, name: cd_audio, linker_section: .playCdAudioFromSector}
+      - {start: 0x3426C, type: c, name: cd_audio, linker_section: .handleCdAudioInterrupt}
+      - {start: 0x3446C, type: c, name: cd_audio, linker_section: .startCdAudioRange}
+      - {start: 0x34504, type: c, name: controller_bindings, linker_section: .setAlternateControllerBindings}
+      - {start: 0x34724, type: c, name: controller_bindings, linker_section: .setDefaultControllerBindings}
+      - [0x34910, c, battle_settings]
+      - [0x34CC8, c, request_battle_exit]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x34CD4, c, vehicle_spawn]
+      - [0x35098, c, should_reload_round_assets]
+      - [0x350CC, c, campaign_roster]
+      - [0x353D8, c, choose_regular_campaign_driver]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x35454, c, battle_round_reset]
+      - [0x3565C, c, battle_setup]
+      - [0x35AA8, c, spawn_campaign_roster]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x35B44, c, spawn_elimination_roster]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x35BBC, c, spawn_initial_battle_roster]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x35C0C, c, set_delayed_word]   # carved by tools/carve.py
+      - [0x35C14, c, campaign_round]
+      - [0x35F7C, c, elimination_round]
+      - [0x362B0, c, update_battle_round_outcome]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x36318, c, text_lines]
+      - [0x3647C, c, draw_centered_text_block]   # carved by tools/carve.py
+      - [0x365C8, c, draw_battle_centered_text]   # carved by tools/carve.py
+      - [0x365EC, c, battle_messages]
+      - [0x369C0, c, round_summary_hud]
+      - [0x36F44, c, schedule_link_error_exit]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x36F8C, c, battle_overlay]
+      - [0x37138, c, count_computer_vehicles]
+      - [0x37194, c, count_vehicles_outside_viewport]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x371EC, c, count_battle_opponents]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x3723C, c, vehicle_roster]
+      - [0x373A0, c, vehicle_respawn]
+      - [0x377C4, c, announce_player_match_loss]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x37814, c, vehicle_roster_remove]
+      - [0x379D4, c, vehicle_roster_lookup]
+      - [0x37A20, c, send_campaign_rules_from_host]   # carved by tools/carve.py
+      - [0x37A88, c, battle_link_settings]
+      - [0x37C0C, c, exchange_link_rules_for_battle_mode]   # carved by tools/carve.py
+      - [0x37C5C, c, trigger_player_rumble]   # carved by tools/carve.py
+      - [0x37C8C, c, link_wait_within_timeout]   # carved by tools/carve.py
+      - [0x37CB4, c, link_timeout]
+      - [0x37D78, c, link_cable_detected]   # carved by tools/carve.py
+      - [0x37DA4, c, get_link_role]   # carved by tools/carve.py
+      - [0x37DB4, c, set_link_role]   # carved by tools/carve.py
+      - [0x37DC8, c, link_port]
+      - [0x37F28, c, link_block_transfer]
+      - [0x3853C, c, link_handshake]
+      - [0x38888, c, equal_password_button_sequences]   # carved by tools/carve.py
+      - [0x388F0, c, matches_encoded_cheat]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x38970, c, is_cheat_enabled]   # carved by tools/carve.py
+      - [0x3898C, c, clear_cheat]   # carved by tools/carve.py
+      - [0x389A4, c, enable_cheat]   # carved by tools/carve.py
+      - [0x389C0, c, activate_password_cheat]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x38A38, c, is_reserved_cheat_password]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x38AA0, c, copy_loading_image_to_display]   # carved by tools/carve.py
+      - [0x38AE0, c, loading_progress]
+      - [0x38BFC, c, upload_vram_image]   # carved by tools/carve.py
+      - [0x38C54, c, upload_masked_vram_image]   # carved by tools/carve.py
+      - [0x38D04, c, position_tim_image]   # carved by tools/carve.py
+      - [0x38D40, c, upload_tim_image]   # carved by tools/carve.py
+      - [0x38E08, c, prepare_sound_bank_asset]   # carved by tools/carve.py
+      - [0x38E28, c, prepare_world_image_pack]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x38E88, c, prepare_car_asset]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x38F44, c, terrain_loader]
+      - [0x39338, c, upload_and_copy_menu_tim]   # carved by tools/carve.py
+      - [0x39388, c, level_preview_asset]
+      - [0x394A4, c, battle_asset_load]
+      - [0x398E8, c, set_proportional_glyph_sprite]   # carved by tools/carve.py
+      - [0x399B4, c, set_fixed_glyph_sprite]   # carved by tools/carve.py
+      - [0x39A28, c, measure_game_text]   # carved by tools/carve.py
+      - [0x39AF0, c, right_align_game_text]   # carved by tools/carve.py
+      - [0x39B30, c, center_game_text]   # carved by tools/carve.py
+      - [0x39B7C, c, text_renderer]
+      - [0x39FD8, c, format_game_text]   # carved by tools/carve.py
+      - [0x3A008, c, format_string]
+      - [0x3A7E0, c, get_aligned_asset_load_base]   # carved by tools/carve.py
+      - {start: 0x3A810, type: c, name: heap_cursor, linker_section: .getGameHeapStart}
+      - {start: 0x3A81C, type: c, name: heap_cursor, linker_section: .setGameHeapStart}
+      - [0x3A848, c, align_address_to_word]   # carved by tools/carve.py
+      - {start: 0x3A878, type: c, name: heap_allocation, linker_section: .initializeHeapFreeList}
+      - {start: 0x3A8BC, type: c, name: heap_cursor, linker_section: .resetGameHeap}
+      - {start: 0x3A8F8, type: c, name: heap_allocation, linker_section: .allocateHeapBlock}
+      - [0x3A9B4, c, link_or_merge_free_block]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x3A9F0, c, heap_block_free]
+      - [0x3AAC4, c, prepend_entity_header]   # carved by tools/carve.py
+      - [0x3AAE4, c, unlink_entity_header]   # carved by tools/carve.py
+      - [0x3AB40, c, lookup_entity_collision_handler]   # carved by tools/carve.py
+      - {start: 0x3AB8C, type: c, name: entity_storage, linker_section: .spawnEntity}
+      - {start: 0x3AD08, type: c, name: entity_storage, linker_section: .destroyEntityHeader}
+      - [0x3ADDC, c, entity_list_contains_header]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - {start: 0x3AE0C, type: c, name: entity_storage, linker_section: .isEntityPayloadRegistered}
+      - [0x3AE68, c, request_entity_removal]   # carved by tools/carve.py
+      - {start: 0x3AE98, type: c, name: collision_cells, linker_section: .clearEntityTileLists}
+      - [0x3AED0, c, destroy_entity_list]   # carved by tools/carve.py
+      - [0x3AF64, c, clear_all_entities]   # carved by tools/carve.py
+      - [0x3AFA4, c, dispatch_entity_collision]   # carved by tools/carve.py
+      - [0x3B02C, c, collision_grid]   # Mixed-source C + include/lo_multiply.h (approved 2026-12-08; 0 pure C/C+GTE credit)
+      - [0x3B16C, c, find_entity_map_tile]   # carved by tools/carve.py
+      - [0x3B1EC, c, is_entity_outside_map_tiles]   # carved by tools/carve.py
+      - {start: 0x3B20C, type: c, name: collision_cells, linker_section: .registerEntityInTile}
+      - [0x3B2A8, c, update_entity_list]   # carved by tools/carve.py
+      - [0x3B36C, c, scratchpad_entity_update]
+      - [0x3B3CC, c, vehicle_contact_test]
+      - [0x3B820, c, record_projectile_vehicle_contact]   # carved by tools/carve.py
+      - [0x3B8A0, c, ring_contact_damage]
+      - [0x3BA64, c, handle_ground_effect_vehicle_contact]   # carved by tools/carve.py
+      - [0x3BAA4, c, ground_contact_impulse]
+      - [0x3BC7C, c, entity_pair_collision]
+      - [0x3BD60, c, handle_vehicle_pickup_contact]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x3BDF8, c, vehicle_effect]
+      - [0x3BED4, c, apply_animated_effect_contact]   # carved by tools/carve.py
+      - [0x3BF30, c, apply_traveling_quad_contact]
+      - [0x3BFD8, c, apply_map_strip_contact]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x3C028, c, apply_ribbon_contact_damage]   # carved by tools/carve.py
+      - [0x3C054, c, apply_vehicle_transform_trigger]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x3C154, c, reward_destroyed_grid_entity]   # carved by tools/carve.py
+      - {start: 0x3C1D0, type: c, name: contact_damage, linker_section: .applyVariableContactDamage}
+      - {start: 0x3C2C4, type: c, name: contact_damage, linker_section: .applyFixedContactDamage}
+      - [0x3C3B8, c, menu_frame_init]
+      - {start: 0x3CF18, type: c, name: player_menu, linker_section: .setMenuBackEnabled}
+      - [0x3CF24, c, find_save_slot]
+      - [0x3CFB8, c, classify_participant_menu]
+      - {start: 0x3D034, type: c, name: player_menu, linker_section: .updateFrontEndMenu}
+      - [0x3DAA0, c, build_offset_black_triangle]   # carved by tools/carve.py
+      - [0x3DB58, c, build_menu_quad_shadow]   # carved by tools/carve.py
+      - {start: 0x3DC3C, type: c, name: player_menu, linker_section: .drawControllerLegend}
+      - {start: 0x3DF20, type: c, name: player_menu, linker_section: .drawMenuLabel}
+      - {start: 0x3E130, type: c, name: player_menu, linker_section: .drawActiveMenu}
+      - {start: 0x3ED70, type: c, name: player_menu, linker_section: .isSelectedMenuDrawCallback}
+      - [0x3EDB0, c, options_panel_draw]
+      - [0x3F2B0, c, menu_options]
+      - {start: 0x3F408, type: c, name: player_menu, linker_section: .adjustMenuChoice}
+      - [0x3F510, c, menu_grid]
+      - [0x3F740, c, can_edit_local_game_rules]   # carved by tools/carve.py
+      - [0x3F764, c, menu_image]
+      - {start: 0x3F920, type: c, name: player_menu, linker_section: .showMenuImagePages}
+      - {start: 0x3FAE4, type: c, name: player_menu, linker_section: .showCharacterImage}
+      - {start: 0x3FCBC, type: c, name: player_menu, linker_section: .restorePlayerSettingsOnBack}
+      - {start: 0x3FD4C, type: c, name: player_menu, linker_section: .acceptPlayerSettings}
+      - {start: 0x3FDDC, type: c, name: player_menu, linker_section: .updateControllerBindingMenu}
+      - [0x3FFD8, c, find_controller_button_entry]
+      - [0x40084, c, get_controller_button_label]   # carved by tools/carve.py
+      - [0x400BC, c, get_controller_button_glyph]   # carved by tools/carve.py
+      - [0x400F4, c, binding_list_draw]
+      - {start: 0x40444, type: c, name: player_menu, linker_section: .updateVibrationChoice}
+      - {start: 0x404AC, type: c, name: player_menu, linker_section: .drawVibrationChoice}
+      - {start: 0x40514, type: c, name: player_menu, linker_section: .updateAbbreviatedDisplayChoice}
+      - {start: 0x4057C, type: c, name: player_menu, linker_section: .drawAbbreviatedDisplayChoice}
+      - {start: 0x405E4, type: c, name: card_menu, linker_section: .resetCardBlockSelection}
+      - [0x405F0, c, card_timeout]
+      - {start: 0x4067C, type: c, name: player_menu, linker_section: .chooseCardSaveTarget}
+      - {start: 0x406E8, type: c, name: card_status_text, linker_section: .drawCardSaveWarnings}
+      - {start: 0x40824, type: c, name: player_menu, linker_section: .updateCardSlotMenu}
+      - [0x40964, c, get_card_title_glyph_bitmap]   # carved by tools/carve.py
+      - [0x40990, c, card_glyphs]
+      - {start: 0x40B48, type: c, name: player_menu, linker_section: .drawCardSaveTitle}
+      - {start: 0x40E30, type: c, name: card_status_text, linker_section: .drawCardSlotStatus}
+      - {start: 0x40FC0, type: c, name: card_menu, linker_section: .drawCardBlockMenu}
+      - {start: 0x410EC, type: c, name: player_menu, linker_section: .flagUnavailableCardSlot}
+      - {start: 0x41158, type: c, name: card_menu, linker_section: .drawOverwriteBlockPreview}
+      - [0x411D0, c, poll_card_settings_read_complete]   # carved by tools/carve.py
+      - [0x411F4, c, card_save_step]
+      - {start: 0x4173C, type: c, name: player_menu, linker_section: .updateCardSaveMenu}
+      - {start: 0x417E0, type: c, name: player_menu, linker_section: .updateCardFormatPrompt}
+      - {start: 0x41874, type: c, name: player_menu, linker_section: .drawUnformattedCardWarning}
+      - [0x4195C, c, step_card_format]   # carved by tools/carve.py
+      - {start: 0x41A24, type: c, name: player_menu, linker_section: .updateCardCheckMenu}
+      - [0x41AC4, c, password_buttons]
+      - [0x41BB4, c, generate_campaign_password]   # carved by tools/carve.py
+      - {start: 0x41C18, type: c, name: player_menu, linker_section: .updatePasswordMenu}
+      - {start: 0x41F64, type: c, name: player_menu, linker_section: .drawPasswordButtons}
+      - [0x420C8, c, reset_main_menu_link_state]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - {start: 0x420F0, type: c, name: player_menu, linker_section: .chooseNewGameTarget}
+      - {start: 0x42170, type: c, name: player_menu, linker_section: .pollJoinMenuHandshake}
+      - {start: 0x421E0, type: c, name: player_menu, linker_section: .synchronizeLinkBattleMenu}
+      - [0x424FC, c, clamp_local_player_settings]
+      - [0x425FC, c, new_game_menu_link]
+      - [0x42B78, c, update_game_type_choice]   # carved by tools/carve.py
+      - [0x42BB4, c, draw_game_type_choice]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x42C04, c, get_local_player_choice_limit]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x42C80, c, update_player_count_choice]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x42CBC, c, player_count_menu]
+      - [0x42DB0, c, update_difficulty_choice]   # carved by tools/carve.py
+      - [0x42DEC, c, draw_difficulty_choice]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x42E38, c, update_menu_link_choice]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x42E8C, c, draw_menu_link_choice]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - {start: 0x42EDC, type: c, name: player_menu, linker_section: .updatePlayerMenuLinks}
+      - [0x4316C, c, can_choose_cpu_ally]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x431C4, c, update_cpu_ally_choice]   # carved by tools/carve.py
+      - [0x43200, c, draw_cpu_ally_choice]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x43270, c, can_pool_tournament_lives]
+      - [0x43298, c, update_pool_lives_choice]   # carved by tools/carve.py
+      - [0x432D4, c, draw_pool_lives_choice]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x43344, c, update_deathmatch_world_choice]   # carved by tools/carve.py
+      - [0x43380, c, level_preview_mesh]
+      - [0x43A20, c, level_preview_lighting]
+      - [0x43C98, c, draw_level_preview]
+      - [0x43DD8, c, update_deathmatch_world_rule]   # carved by tools/carve.py
+      - [0x43E14, c, draw_deathmatch_world_rule]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x43E64, c, update_match_end_limit]   # carved by tools/carve.py
+      - [0x43EA8, c, match_end_limit_menu]
+      - [0x44004, c, update_match_end_mode]
+      - [0x4406C, c, draw_match_end_mode]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x440BC, c, update_cpu_car_count_choice]
+      - [0x4413C, c, cpu_car_count_menu]
+      - [0x4427C, c, has_configured_cpu_cars]   # carved by tools/carve.py
+      - [0x4428C, c, update_cpu_selection_rule]   # carved by tools/carve.py
+      - [0x442C8, c, draw_cpu_selection_rule]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x44334, c, skip_unavailable_menu_vehicle]
+      - {start: 0x44414, type: c, name: player_menu, linker_section: .updateOpponentVehicleChoice}
+      - {start: 0x444F0, type: c, name: player_menu, linker_section: .updateAllyVehicleChoice}
+      - {start: 0x44538, type: c, name: player_menu, linker_section: .drawCharacterPreview}
+      - {start: 0x446B0, type: c, name: player_menu, linker_section: .drawOpponentVehicleChoice}
+      - [0x446EC, c, draw_ally_vehicle_choice]   # carved by tools/carve.py
+      - {start: 0x4470C, type: c, name: player_menu, linker_section: .updatePlayerVehicleChoice}
+      - {start: 0x44788, type: c, name: player_menu, linker_section: .drawPlayerVehicleChoice}
+      - [0x447AC, c, copy_lower_image_to_menu_page]   # carved by tools/carve.py
+      - {start: 0x447EC, type: c, name: player_menu, linker_section: .resetAllyMenuLinks}
+      - {start: 0x44858, type: c, name: player_menu, linker_section: .updateDeathmatchMenuLinks}
+      - {start: 0x44A1C, type: c, name: player_menu, linker_section: .linkOpponentSubmenus}
+      - [0x44A9C, c, link_opponent1_submenus]   # carved by tools/carve.py
+      - [0x44ABC, c, link_opponent2_submenus]   # carved by tools/carve.py
+      - [0x44ADC, c, link_opponent3_submenus]   # carved by tools/carve.py
+      - [0x44AFC, c, link_opponent4_submenus]   # carved by tools/carve.py
+      - [0x44B1C, c, link_opponent5_submenus]   # carved by tools/carve.py
+      - [0x44B3C, c, link_opponent6_submenus]   # carved by tools/carve.py
+      - [0x44B5C, c, link_opponent7_submenus]   # carved by tools/carve.py
+      - {start: 0x44B7C, type: c, name: player_menu, linker_section: .linkPlayerSubmenus}
+      - [0x44C0C, c, link_player1_submenus]   # carved by tools/carve.py
+      - [0x44C2C, c, link_player2_submenus]   # carved by tools/carve.py
+      - [0x44C4C, c, link_player3_submenus]   # carved by tools/carve.py
+      - [0x44C6C, c, link_player4_submenus]   # carved by tools/carve.py
+      - [0x44C8C, c, set_menu_display_position]   # TRUE MATCH (cont.190): REAL SN-2.8.1 compiler (cc1psx44)
+      - [0x44CC4, c, apply_menu_sample_volume]   # carved by tools/carve.py
+      - [0x44CE4, c, apply_menu_cd_volume]   # carved by tools/carve.py
+      - [0x44D04, c, preview_menu_dithering]
+      - {start: 0x44D74, type: c, name: player_menu, linker_section: .updateSettingsMenu}
+      - {start: 0x44E98, type: c, name: player_menu, linker_section: .acceptMenuSettings}
+      - [0x44F1C, c, adjust_menu_screen_position]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x45018, c, menu_lines]
+      - [0x45098, c, update_sound_volume_choice]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x45140, c, menu_bar]
+      - [0x45240, c, draw_sound_volume_bar]
+      - [0x4528C, c, update_music_volume_choice]
+      - [0x45314, c, draw_music_volume_bar]
+      - [0x45360, c, update_dither_choice]   # carved by tools/carve.py
+      - [0x453B4, c, draw_dither_choice]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x45404, c, update_in_game_menu_choice]   # carved by tools/carve.py
+      - [0x45440, c, draw_in_game_menu_choice]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x45490, c, update_skip_frames_choice]   # carved by tools/carve.py
+      - [0x454CC, c, draw_skip_frames_choice]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - {start: 0x4551C, type: c, name: card_state, linker_section: .resetCardTransferState}
+      - {start: 0x45558, type: c, name: card_state, linker_section: .pollCardSectorTransfer}
+      - [0x4572C, c, poll_card_header_read]   # carved by tools/carve.py
+      - [0x45760, c, write_card_header_sector]   # carved by tools/carve.py
+      - [0x45794, c, poll_card_directory_read]   # carved by tools/carve.py
+      - [0x457CC, c, poll_card_directory_write]   # carved by tools/carve.py
+      - [0x45804, c, poll_card_file_header_read]   # carved by tools/carve.py
+      - [0x45840, c, poll_card_file_header_write]   # carved by tools/carve.py
+      - [0x4587C, c, poll_card_settings_read]   # carved by tools/carve.py
+      - [0x458B8, c, poll_card_settings_write]   # carved by tools/carve.py
+      - [0x458F4, c, write_allocated_card_directory_entry]   # carved by tools/carve.py
+      - [0x45938, c, write_free_card_directory_entry]   # carved by tools/carve.py
+      - [0x4597C, c, poll_format_card_header]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x459C4, c, poll_format_card_backup_header]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x45A0C, c, write_invalid_card_signature]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x45A4C, c, fill_card_with_erased_sectors]   # carved by tools/carve.py
+      - {start: 0x45A98, type: c, name: card_state, linker_section: .getCardFormatState}
+      - [0x45AA4, c, card_contents_poll]
+      - {start: 0x45DDC, type: c, name: card_state, linker_section: .cardSlotTitle}
+      - {start: 0x45E34, type: c, name: card_state, linker_section: .cardSlotFilename}
+      - [0x45E84, c, card_slot_icon]
+      - [0x461FC, c, card_slot_grid]
+      - [0x467E4, c, card_title_character]
+      - [0x468EC, c, card_title_decode]
+      - [0x469A8, c, card_title_encoding]
+      - [0x46A90, c, decode_card_title_string]   # carved by tools/carve.py
+      - [0x46B2C, c, encode_card_title_string]   # carved by tools/carve.py
+      - [0x46BB8, c, load_and_play_movie_overlay]   # carved by tools/carve.py
+      - [0x46C48, c, movie_relocations]
+      - [0x46D0C, o, sdkobj/libapi_a40.o]   # PsyQ libapi.lib A40 SwEnterCriticalSection (verified SDK object reuse; 32 B fn + 0 B pad)
+      - [0x46D2C, o, sdkobj/libapi_a41.o]   # PsyQ libapi.lib A41 SwExitCriticalSection (verified SDK object reuse; 28 B fn + 4 B pad)
+      - [0x46D4C, hasm, sdk/libapi_a50]   # PsyQ libapi.lib open (A50; community reconstruction)
+      - [0x46D58, asm, 46D58]
+      - [0x46D5C, hasm, sdk/libapi_a52]   # PsyQ libapi.lib read (A52; community reconstruction)
+      - [0x46D68, asm, 46D68]
+      - [0x46D6C, hasm, sdk/libapi_a53]   # PsyQ libapi.lib write (A53; community reconstruction)
+      - [0x46D78, asm, 46D78]
+      - [0x46D7C, hasm, sdk/libapi_a54]   # PsyQ libapi.lib close (A54; community reconstruction)
+      - [0x46D88, asm, 46D88]
+      - [0x46D8C, hasm, sdk/libapi_a81]   # PsyQ libapi.lib Krom2RawAdd (A81; community reconstruction)
+      - [0x46D98, asm, 46D98]
+      - [0x46D9C, c, memzero_8005659c]   # carved by tools/carve.py
+      - [0x46DCC, c, toupper_800565cc]   # carved by tools/carve.py
+      - [0x46E00, c, tolower_80056600]   # carved by tools/carve.py
+      - [0x46E34, asm, 46E34]
+      - [0x46E3C, c, memchr_8005663c]
+      - [0x46E8C, c, func_8005668C]   # carved by tools/carve.py
+      - [0x46ED8, asm, 46ED8]
+      - [0x46EDC, c, memcpy_800566dc]   # carved by tools/carve.py
+      - [0x46F10, asm, 46F10]
+      - [0x46F1C, c, psyq_memmove]
+      - [0x46F88, asm, 46F88]
+      - [0x46F8C, c, memset_8005678c]   # carved by tools/carve.py
+      - [0x46FBC, c, func_800567BC]   # carved by tools/carve.py
+      - [0x47060, asm, 47060]
+      - [0x4706C, c, func_8005686C]   # carved by tools/carve.py
+      - [0x470D0, asm, 470D0]
+      - [0x470DC, c, strcpy_800568dc]   # carved by tools/carve.py
+      - [0x47120, asm, 47120]
+      - [0x4712C, c, strlen_8005692c]   # carved by tools/carve.py
+      - [0x47160, asm, 47160]
+      - [0x4716C, c, func_8005696C]   # carved by tools/carve.py
+      - [0x471EC, hasm, sdk/libcard_a78]   # PsyQ libcard.lib _card_write (A78; community reconstruction)
+      - [0x471F8, asm, 471F8]
+      - [0x471FC, o, sdkobj/libcard_a79.o]   # PsyQ libcard.lib A79 _card_read (verified SDK object reuse; 12 B fn + 4 B pad)
+      - [0x4720C, hasm, sdk/libcard_a80]   # PsyQ libcard.lib _new_card (A80; community reconstruction)
+      - [0x47218, asm, 47218]
+      - [0x4721C, o, sdkobj/libcard_a92.o]   # PsyQ libcard.lib A92 _card_status (verified SDK object reuse; 12 B fn + 4 B pad)
+      - [0x4722C, c, init_80056a2c]   # carved by tools/carve.py
+      - [0x47298, c, wrap4_80056a98]   # carved by tools/carve.py
+      - [0x472D0, c, wrap_80056ad0]   # carved by tools/carve.py
+      - [0x472F8, asm, 472F8]
+      - [0x472FC, hasm, sdk/libapi_a36]   # PsyQ libapi.lib EnterCriticalSection (A36; community reconstruction)
+      - [0x4730C, hasm, sdk/libapi_a37]   # PsyQ libapi.lib ExitCriticalSection (A37; community reconstruction)
+      - [0x4731C, hasm, sdk/libapi_a91]   # PsyQ libapi.lib ChangeClearPAD (A91; community reconstruction)
+      - [0x47328, asm, 47328]
+      - [0x4732C, c, set_init_pad_flag]
+      - [0x47338, c, getter_80056b38]   # carved by tools/carve.py
+      - [0x47348, c, init_80056b48]   # carved by tools/carve.py
+      - [0x473D8, c, init_80056bd8]   # carved by tools/carve.py
+      - [0x47468, c, wrap3ret1_80056c68]   # carved by tools/carve.py
+      - [0x47498, c, multicall_80056c98]   # carved by tools/carve.py
+      - [0x474D0, c, func_80056CD0]   # carved by tools/carve.py
+      - [0x47548, c, init_80056d48]   # carved by tools/carve.py
+      - [0x47580, c, wait_80056d80]   # carved by tools/carve.py
+      - [0x475E8, c, andpred_80056de8]   # carved by tools/carve.py
+      - [0x47628, asm, 47628]
+      - [0x4762C, hasm, sdk/libapi_a18]   # PsyQ libapi.lib InitPAD2 (A18; community reconstruction)
+      - [0x47638, asm, 47638]
+      - [0x4763C, hasm, sdk/libapi_a19]   # PsyQ libapi.lib StartPAD2 (A19; community reconstruction)
+      - [0x47648, asm, 47648]
+      - [0x4764C, hasm, sdk/libapi_a20]   # PsyQ libapi.lib StopPAD2 (A20; community reconstruction)
+      - [0x47658, asm, 47658]
+      - [0x4765C, hasm, sdk/libapi_a21]   # PsyQ libapi.lib PAD_init2 (A21; community reconstruction)
+      - [0x47668, asm, 47668]
+      - [0x4766C, hasm, sdk/libapi_l02]   # PsyQ libapi.lib SysEnqIntRP (L02; community reconstruction)
+      - [0x47678, asm, 47678]
+      - [0x4767C, hasm, sdk/libapi_l03]   # PsyQ libapi.lib SysDeqIntRP (L03; community reconstruction)
+      - [0x47688, asm, 47688]
+      - [0x4768C, hasm, sdk/libapi_patch]   # PsyQ 4.1-4.7 LIBAPI.LIB patch.s
+      - [0x47724, asm, 47724]
+      - [0x4772C, hasm, sdk/libapi_c68]   # PsyQ libapi.lib FlushCache (C68; community reconstruction)
+      - [0x47738, asm, 47738]
+      - [0x4773C, hasm, sdk/libapi_chclrpad]   # PsyQ 4.1-4.7 LIBAPI.LIB chclrpad.s
+      - [0x477A4, asm, 477A4]
+      - [0x477AC, hasm, sdk/libcard_a74]   # PsyQ libcard.lib InitCARD2 (A74; community reconstruction)
+      - [0x477B8, asm, 477B8]
+      - [0x477BC, hasm, sdk/libcard_a75]   # PsyQ libcard.lib StartCARD2 (A75; community reconstruction)
+      - [0x477C8, asm, 477C8]
+      - [0x477CC, hasm, sdk/libcard_a76]   # PsyQ libcard.lib StopCARD2 (A76; community reconstruction)
+      - [0x477D8, asm, 477D8]
+      - [0x477DC, hasm, sdk/libcard_patch]   # PsyQ 4.1/4.3/4.4/4.6 LIBCARD.LIB patch.s
+      - [0x479AC, hasm, sdk/libcard_end]   # PsyQ 4.1-4.7 LIBCARD.LIB end.s
+      - [0x47A28, asm, 47A28]
+      - [0x47A2C, c, dispatch_8005722c]   # carved by tools/carve.py
+      - [0x47B14, c, wrap_80057314]   # carved by tools/carve.py
+      - [0x47B78, c, wrap_80057378]   # carved by tools/carve.py
+      - [0x47BDC, c, structinit_800573dc]   # carved by tools/carve.py
+      - [0x47C90, c, structinit_80057490]   # carved by tools/carve.py
+      - [0x47CCC, c, reset_graph]
+      - [0x47E40, c, set_graph_debug]
+      - [0x47E9C, c, func_8005769C]   # carved by tools/carve.py
+      - [0x47F40, c, byte_getter_80057740]   # carved by tools/carve.py
+      - [0x47F50, c, func_80057750]   # carved by tools/carve.py
+      - [0x47FB0, c, func_800577B0]   # carved by tools/carve.py
+      - [0x48048, c, condvtcall_80057848]   # carved by tools/carve.py
+      - [0x480B0, c, log_gpu_image_rect]
+      - [0x481CC, c, func_800579CC]   # carved by tools/carve.py
+      - [0x4825C, c, func_80057A5C]   # carved by tools/carve.py
+      - [0x482F4, c, vtdispatch_80057af4]   # carved by tools/carve.py
+      - [0x48354, c, vtdispatch_80057b54]   # carved by tools/carve.py
+      - [0x483B4, c, vtwrite_80057bb4]   # carved by tools/carve.py
+      - [0x4846C, c, clear_otag]
+      - [0x48534, c, clear_otag_r]
+      - [0x485E0, c, vtdispatch_80057de0]   # carved by tools/carve.py
+      - [0x4863C, c, draw_otag]
+      - [0x486AC, c, put_draw_env]   # carved by tools/carve.py
+      - [0x4876C, c, draw_otag_env]   # carved by tools/carve.py
+      - [0x48844, c, strcpy0_80058044]   # carved by tools/carve.py
+      - [0x48878, c, func_80058078]
+      - [0x48D70, c, strcpy1_80058570]   # carved by tools/carve.py
+      - [0x48DA4, c, vtsign_800585a4]   # carved by tools/carve.py
+      - [0x48DD4, c, cb_800585d4]   # carved by tools/carve.py
+      - [0x48E0C, c, veccalc_8005860c]   # carved by tools/carve.py
+      - [0x48E8C, c, cb_8005868c]   # carved by tools/carve.py
+      - [0x48ECC, c, sb_setfields_800586cc]   # carved by tools/carve.py
+      - [0x48EF4, c, cond_setfields_800586f4]   # carved by tools/carve.py
+      - [0x48F1C, c, setcalls_8005871c]   # carved by tools/carve.py
+      - {start: 0x48F70, type: c, name: draw_environment_packets, linker_section: .SetDrawEnv}
+      - {start: 0x49168, type: c, name: draw_environment_packets, linker_section: .SetDrawEnv2}
+      - [0x493D8, c, gpupkt_80058bd8]   # carved by tools/carve.py
+      - [0x493F8, c, gpu_draw_area]
+      - [0x49528, c, bitcombine_80058d28]   # carved by tools/carve.py
+      - [0x49544, c, func_80058D44]   # carved by tools/carve.py
+      - [0x495C4, c, ptrptrget_80058dc4]   # carved by tools/carve.py
+      - [0x495DC, c, dmastart_80058ddc]   # carved by tools/carve.py
+      - [0x496BC, c, func_80058EBC]
+      - [0x498EC, o, sdkfunc/libgpu_sys_dws.o] # PsyQ 4.7 libgpu.lib SYS+0x1b44 _dws (572 B; verified sdkfunc, 0 C credit; 56 SYS neighbors remain in C)
+      - [0x49B28, o, sdkfunc/libgpu_sys_drs.o] # PsyQ 4.7 libgpu.lib SYS+0x1d80 _drs (640 B; verified sdkfunc, 0 C credit; 56 SYS neighbors remain in C)
+      - [0x49DA8, c, storeidx_800595a8]   # carved by tools/carve.py
+      - [0x49DCC, c, bytetable_800595cc]   # carved by tools/carve.py
+      - [0x49DE0, c, dmacopy_800595e0]   # carved by tools/carve.py
+      - [0x49E20, c, setregs_80059620]   # carved by tools/carve.py
+      - [0x49E68, c, setget_80059668]   # carved by tools/carve.py
+      - [0x49E98, c, wrap_80059698]   # carved by tools/carve.py
+      - [0x49EBC, c, func_800596BC]
+      - [0x4A16C, c, func_8005996C]
+      - [0x4A3CC, c, func_80059BCC]   # carved by tools/carve.py
+      - [0x4A51C, c, gpu_queue_sync]
+      - [0x4A658, c, calc_80059e58]   # carved by tools/carve.py
+      - [0x4A68C, c, gpu_timeout]
+      - [0x4A7D0, c, func_80059FD0]   # carved by tools/carve.py
+      - {start: 0x4A870, type: c, name: direct_gpu_image, linker_section: .LoadImage2}
+      - {start: 0x4A95C, type: c, name: direct_gpu_image, linker_section: .StoreImage2}
+      - {start: 0x4AA48, type: c, name: direct_gpu_image, linker_section: .MoveImage2}
+      - [0x4AB8C, c, func_8005A38C]   # carved by tools/carve.py
+      - [0x4AC88, c, call_8005a488]   # carved by tools/carve.py
+      - [0x4ACB0, c, memset_8005a4b0]   # carved by tools/carve.py
+      - [0x4ACD4, asm, 4ACD4]
+      - [0x4ACDC, hasm, sdk/libapi_c73]   # PsyQ libapi.lib GPU_cw (C73; community reconstruction)
+      - [0x4ACE8, asm, 4ACE8]
+      - [0x4ACEC, c, sdk_printf]   # PsyQ LIBC2 printf
+      - [0x4AD28, asm, 4AD28]
+      - [0x4AD2C, o, sdkobj/libc2_prnt.o]  # PsyQ LIBC2 PRNT prnt (1,684 B fn + 12 B pad = 1,696 B; owns 544 B .rodata @ 0x80088CC0)
+      - [0x4B3CC, c, func_8005ABCC]
+      - [0x4B4C8, c, condcall_8005acc8]   # carved by tools/carve.py
+      - [0x4B504, c, func_8005AD04]
+      - [0x4B62C, c, bitpack_8005ae2c]   # carved by tools/carve.py
+      - [0x4B668, asm, 4B668]
+      - [0x4B66C, c, bitshuffle_8005ae6c]   # carved by tools/carve.py
+      - [0x4B684, asm, 4B684]
+      - [0x4B68C, c, set2_8005ae8c]   # carved by tools/carve.py
+      - [0x4B6B4, asm, 4B6B4]
+      - [0x4B6BC, c, set1_8005aebc]   # carved by tools/carve.py
+      - [0x4B6E4, asm, 4B6E4]
+      - [0x4B6EC, c, setpair1_8005aeec]   # carved by tools/carve.py
+      - [0x4B700, asm, 4B700]
+      - [0x4B70C, c, setpair2_8005af0c]   # carved by tools/carve.py
+      - [0x4B720, asm, 4B720]
+      - [0x4B72C, c, setpair3_8005af2c]   # carved by tools/carve.py
+      - [0x4B740, asm, 4B740]
+      - [0x4B74C, c, setpair4_8005af4c]   # carved by tools/carve.py
+      - [0x4B760, asm, 4B760]
+      - [0x4B76C, c, setpair5_8005af6c]   # carved by tools/carve.py
+      - [0x4B780, asm, 4B780]
+      - [0x4B78C, c, setpair6_8005af8c]   # carved by tools/carve.py
+      - [0x4B7A0, asm, 4B7A0]
+      - [0x4B7AC, c, setpair7_8005afac]   # carved by tools/carve.py
+      - [0x4B7C0, asm, 4B7C0]
+      - [0x4B7CC, c, setpair8_8005afcc]   # carved by tools/carve.py
+      - [0x4B7E0, asm, 4B7E0]
+      - [0x4B7EC, c, gpupkt2_8005afec]   # carved by tools/carve.py
+      - [0x4B818, asm, 4B818]
+      - [0x4B81C, c, abscall_8005b01c]   # carved by tools/carve.py
+      - [0x4B858, c, sin_8005b058]   # carved by tools/carve.py
+      - [0x4B8E8, asm, 4B8E8]
+      - [0x4B8EC, c, cos_8005b0ec]   # carved by tools/carve.py
+      - [0x4B98C, asm, 4B98C]
+      - [0x4B994, hasm, sdk/libgte_msc00] # PsyQ libgte.lib InitGeom (MSC00; community reconstruction)
+      - [0x4BA14, asm, 4BA14]
+      - [0x4BA1C, o, sdkobj/libgte44_msc01.o]  # PsyQ 4.4 libgte.lib MSC01 SquareRoot0 (132 B fn + 12 B pad = 144 B; symbolic SQRT relocs)
+      - [0x4BAAC, o, sdkobj/libgte44_msc09.o]  # PsyQ 4.4 libgte.lib MSC09 SquareRoot12 (148 B fn + 12 B pad = 160 B; symbolic SQRT relocs)
+      - [0x4BB4C, o, sdkobj/libgte_mtx_000.o]  # PsyQ libgte.lib MTX_000 MulMatrix0 (verified SDK object reuse; 268 B fn + 4 B pad)
+      - [0x4BC5C, o, sdkobj/libgte_mtx_003.o]  # PsyQ libgte.lib MTX_003 CompMatrix (verified SDK object reuse; 352 B fn + 0 B pad)
+      - [0x4BDBC, o, sdkobj/libgte_mtx_004.o]  # PsyQ libgte.lib MTX_004 ApplyMatrixLV (verified SDK object reuse; 352 B fn + 0 B pad)
+      - [0x4BF1C, o, sdkobj/libgte44_mtx_006.o] # PsyQ 4.4 libgte.lib MTX_006 PushMatrix+PopMatrix (328 B fn + 8 B pad = 336 B; owns 784 B .data @ 0x80081950; symbolic printf)
+      - [0x4C06C, o, sdkobj/libgte_mtx_03.o]   # PsyQ libgte.lib MTX_03 MulMatrix (verified SDK object reuse; 268 B fn + 4 B pad)
+      - [0x4C17C, o, sdkobj/libgte_mtx_05.o]   # PsyQ libgte.lib MTX_05 ApplyMatrix (verified SDK object reuse; 80 B fn + 0 B pad)
+      - [0x4C1CC, o, sdkobj/libgte_mtx_06.o]   # PsyQ libgte.lib MTX_06 ApplyMatrixSV (verified SDK object reuse; 92 B fn + 4 B pad)
+      - [0x4C22C, o, sdkobj/libgte_mtx_08.o]   # PsyQ libgte.lib MTX_08 ScaleMatrix (verified SDK object reuse; 312 B fn + 8 B pad)
+      - [0x4C36C, o, sdkobj/libgte_mtx_09.o]   # PsyQ libgte.lib MTX_09 SetRotMatrix (verified SDK object reuse; 48 B fn + 0 B pad)
+      - [0x4C39C, o, sdkobj/libgte_mtx_10.o]   # PsyQ libgte.lib MTX_10 SetLightMatrix (verified SDK object reuse; 48 B fn + 0 B pad)
+      - [0x4C3CC, o, sdkobj/libgte_mtx_11.o]   # PsyQ libgte.lib MTX_11 SetColorMatrix (verified SDK object reuse; 48 B fn + 0 B pad)
+      - [0x4C3FC, o, sdkobj/libgte_mtx_12.o]   # PsyQ libgte.lib MTX_12 SetTransMatrix (verified SDK object reuse; 32 B fn + 0 B pad)
+      - [0x4C41C, o, sdkobj/libgte_reg08.o]    # PsyQ libgte.lib REG08 ReadGeomOffset (verified SDK object reuse; 32 B fn + 0 B pad)
+      - [0x4C43C, o, sdkobj/libgte_reg10.o]    # PsyQ libgte.lib REG10 SetBackColor (verified SDK object reuse; 32 B fn + 0 B pad)
+      - [0x4C45C, hasm, sdk/libgte_reg12] # PsyQ libgte.lib SetGeomOffset (REG12; community reconstruction)
+      - [0x4C474, asm, 4C474]
+      - [0x4C47C, hasm, sdk/libgte_reg13] # PsyQ libgte.lib SetGeomScreen (REG13; community reconstruction)
+      - [0x4C488, asm, 4C488]
+      - [0x4C48C, o, sdkobj/libgte44_smp.o]    # PsyQ 4.4 libgte.lib SMP (12 fns, 468 B fn + 12 B pad = 480 B; verified SDK object reuse)
+      - [0x4C66C, o, sdkobj/libgte44_smp_00.o] # PsyQ 4.4 libgte.lib SMP_00 (11 fns, 524 B fn + 4 B pad = 528 B; verified SDK object reuse)
+      - [0x4C87C, o, sdkobj/libgte44_smp_01.o] # PsyQ 4.4 libgte.lib SMP_01 (5 fns, 256 B fn + 0 B pad = 256 B; verified SDK object reuse)
+      - [0x4C97C, o, sdkobj/libgte_smp_02.o]   # PsyQ libgte.lib SMP_02 RotTransPers (verified SDK object reuse; 44 B fn + 4 B pad)
+      - [0x4C9AC, o, sdkobj/libgte_smp_03.o]   # PsyQ libgte.lib SMP_03 RotTransPers3 (verified SDK object reuse; 84 B fn + 12 B pad)
+      - [0x4CA0C, o, sdkobj/libgte_smp_04.o]   # PsyQ libgte.lib SMP_04 RotTrans (verified SDK object reuse; 40 B fn + 8 B pad)
+      - [0x4CA3C, o, sdkobj/libgte_cmb_00.o]   # PsyQ libgte.lib CMB_00 RotTransPers4 (verified SDK object reuse; 120 B fn + 8 B pad)
+      - [0x4CABC, o, sdkobj/libgte_cmb_04.o]   # PsyQ libgte.lib CMB_04 RotNclip3 (verified SDK object reuse; 132 B fn + 12 B pad)
+      - [0x4CB4C, o, sdkobj/libgte_cmb_05.o]   # PsyQ libgte.lib CMB_05 RotNclip4 (verified SDK object reuse; 176 B fn + 0 B pad)
+      - [0x4CBFC, o, sdkobj/libgte_fgo_00.o]   # PsyQ libgte.lib FGO_00 TransposeMatrix (verified SDK object reuse; 64 B fn + 0 B pad)
+      - [0x4CC3C, o, sdkobj/libgte44_fgo_01.o] # PsyQ 4.4 libgte.lib FGO_01 RotMatrix (652 B fn + 4 B pad = 656 B; symbolic rcossin_tbl + jump relocs)
+      - [0x4CECC, o, sdkobj/libgte44_fgo_04.o] # PsyQ 4.4 libgte.lib FGO_04 RotMatrixX (408 B fn + 8 B pad = 416 B; symbolic rcossin_tbl + jump relocs)
+      - [0x4D06C, o, sdkobj/libgte44_fgo_05.o] # PsyQ 4.4 libgte.lib FGO_05 RotMatrixY (408 B fn + 8 B pad = 416 B; symbolic rcossin_tbl + jump relocs)
+      - [0x4D20C, o, sdkobj/libgte44_fgo_06.o] # PsyQ 4.4 libgte.lib FGO_06 RotMatrixZ (408 B fn + 8 B pad = 416 B; symbolic rcossin_tbl + jump relocs)
+      - [0x4D3AC, o, sdkobj/libgte44_ratan.o]  # PsyQ 4.4 libgte.lib RATAN ratan2 (372 B fn + 12 B pad = 384 B; owns 2,064 B .data @ 0x80085C60)
+      - [0x4D52C, hasm, sdk/libgte_patchgte] # PsyQ libgte.lib _patch_gte + oldbug/newnonbug (PATCHGTE; community reconstruction)
+      - [0x4D608, asm, 4D608]
+      - [0x4D60C, c, wrap_8005ce0c]   # carved by tools/carve.py
+      - [0x4D630, o, sdkfunc/libcd_toc_cdgettoc2.o] # PsyQ 4.7 libcd.lib TOC+0x24 CdGetToc2 (548 B; verified sdkfunc, 0 C credit; CdGetToc stays in strict C)
+      - [0x4D854, asm, 4D854]
+      - [0x4D85C, c, cd_init]
+      - [0x4D8E0, c, wrap_8005d0e0]   # carved by tools/carve.py
+      - [0x4D908, c, wrap_8005d108]   # carved by tools/carve.py
+      - [0x4D930, c, wrap_8005d130]   # carved by tools/carve.py
+      - [0x4D958, asm, 4D958]
+      - [0x4D95C, hasm, sdk/libapi_a07]   # PsyQ libapi.lib DeliverEvent (A07; community reconstruction)
+      - [0x4D968, asm, 4D968]
+      - [0x4D96C, c, byte_getter_8005d16c]
+      - [0x4D97C, c, byte_getter_8005d17c]   # carved by tools/carve.py
+      - [0x4D98C, c, byte_getter_8005d18c]   # carved by tools/carve.py
+      - [0x4D99C, c, addr_8005d19c]   # carved by tools/carve.py
+      - [0x4D9A8, c, guardchain_8005d1a8]   # carved by tools/carve.py
+      - [0x4DA14, c, wrap_8005d214]   # carved by tools/carve.py
+      - [0x4DA34, c, getset_8005d234]   # carved by tools/carve.py
+      - [0x4DA48, c, lookuptab_8005d248]   # carved by tools/carve.py
+      - [0x4DA7C, c, lookuptab_8005d27c]   # carved by tools/carve.py
+      - [0x4DAB0, c, wrap_8005d2b0]   # carved by tools/carve.py
+      - [0x4DAD0, c, wrap_8005d2d0]   # carved by tools/carve.py
+      - [0x4DAF0, c, getset_8005d2f0]   # carved by tools/carve.py
+      - [0x4DB04, c, getset_8005d304]   # carved by tools/carve.py
+      - [0x4DB18, c, cd_control]
+      - [0x4DC54, c, cd_control_f]
+      - [0x4DD88, c, cd_control_b]
+      - [0x4DED4, c, callret1_8005d6d4]   # carved by tools/carve.py
+      - [0x4DEF4, c, negcall_8005d6f4]   # carved by tools/carve.py
+      - [0x4DF14, c, negcall_8005d714]   # carved by tools/carve.py
+      - [0x4DF34, c, wrap_8005d734]   # carved by tools/carve.py
+      - [0x4DF58, c, wrap_8005d758]   # carved by tools/carve.py
+      - [0x4DF78, c, cd_int_to_pos]
+      - [0x4E07C, c, msf2lba_8005d87c]   # carved by tools/carve.py
+      - [0x4E0FC, c, func_8005D8FC]
+      - [0x4E658, c, func_8005DE58]
+      - [0x4E8D8, c, func_8005E0D8]
+      - [0x4EBA0, o, sdkfunc/libcd44_bios_cd_cw.o]   # PsyQ 4.4 libcd.lib BIOS+0xaa4 CD_cw (1,036 B; verified sdkfunc, 0 C credit; 12 BIOS neighbors remain in C)
+      - [0x4EFAC, c, setter_8005e7ac]   # carved by tools/carve.py
+      - [0x4F034, c, init_8005e834]   # carved by tools/carve.py
+      - [0x4F108, c, func_8005E908]   # carved by tools/carve.py
+      - [0x4F1F8, c, cd_init_intr]
+      - [0x4F244, o, sdkfunc/libcd44_bios_cd_init.o] # PsyQ 4.4 libcd.lib BIOS+0x1148 CD_init (480 B; verified sdkfunc, 0 C credit; 12 BIOS neighbors remain in C)
+      - [0x4F424, c, func_8005EC24]
+      - [0x4F58C, c, cd_getsector]
+      - [0x4F68C, c, gpusend_8005ee8c]   # carved by tools/carve.py
+      - [0x4F778, c, setter_8005ef78]   # carved by tools/carve.py
+      - [0x4F784, c, func_8005EF84]
+      - [0x4F85C, c, libc2_puts]
+      - [0x4F8B0, asm, 4F8B0]
+      - [0x4F8BC, c, func_8005F0BC]
+      - [0x4FB1C, c, func_8005F31C]   # carved by tools/carve.py
+      - [0x4FBE8, o, sdkfunc/libcd41_cdread_retry.o] # PsyQ 4.1 libcd.lib CDREAD+0x32c cd_read_retry (496 B; verified sdkfunc, 0 C credit; 6 CDREAD neighbors remain in C)
+      - [0x4FDD8, c, func_8005F5D8]   # carved by tools/carve.py
+      - [0x4FE6C, o, sdkfunc/libcd41_cdread_cdread.o] # PsyQ 4.1 libcd.lib CDREAD+0x5b0 CdRead (256 B; verified sdkfunc, 0 C credit; 6 CDREAD neighbors remain in C)
+      - [0x4FF6C, c, poll_8005f76c]   # carved by tools/carve.py
+      - [0x50034, c, getset_8005f834]   # carved by tools/carve.py
+      - [0x50048, c, cd_read_mode]
+      - [0x50060, asm, 50060]
+      - [0x5006C, c, vsync]
+      - [0x501E4, c, func_8005F9E4]
+      - [0x5027C, hasm, sdk/libapi_l10]   # PsyQ libapi.lib ChangeClearRCnt (L10; community reconstruction)
+      - [0x50288, asm, 50288]
+      - [0x5028C, c, vtcall_8005fa8c]   # carved by tools/carve.py
+      - [0x502BC, c, vtcall_8005fabc]   # carved by tools/carve.py
+      - [0x502EC, c, vtcall_8005faec]   # carved by tools/carve.py
+      - [0x5031C, c, vtcall_8005fb1c]   # carved by tools/carve.py
+      - [0x50350, c, vtcall_8005fb50]   # carved by tools/carve.py
+      - [0x50380, c, vtcall_8005fb80]   # carved by tools/carve.py
+      - [0x503B0, c, vtcall_8005fbb0]   # carved by tools/carve.py
+      - [0x503E0, c, hword_getter_8005fbe0]   # carved by tools/carve.py
+      - [0x503F0, c, hwget_8005fbf0]   # carved by tools/carve.py
+      - [0x50408, c, hwswap_8005fc08]   # carved by tools/carve.py
+      - [0x50420, c, func_8005FC20]   # carved by tools/carve.py
+      - [0x504F8, o, sdkfunc/libetc_intr_8005fcf8.o] # PsyQ 4.7 libetc.lib INTR+0x26c func_8005FCF8 (464 B; verified sdkfunc, 0 C credit; 15 INTR neighbors remain in C)
+      - [0x506C8, c, func_8005FEC8]   # stock SN GCC 2.8.1 -O2 -mno-split-addresses
+      - [0x50810, c, func_80060010]   # TRUE MATCH (cont.190g): REAL SN-2.8.1 compiler, per-TU flags
+      - [0x508B0, c, func_800600B0]
+      - [0x50928, c, zfill_80060128]   # carved by tools/carve.py
+      - [0x5094C, asm, 5094C]
+      - [0x50954, hasm, sdk/libapi_c114]   # PsyQ libapi.lib _96_remove (C114; community reconstruction)
+      - [0x50960, asm, 50960]
+      - [0x5096C, hasm, sdk/libapi_a23]   # PsyQ libapi.lib ReturnFromException (A23; community reconstruction)
+      - [0x50978, asm, 50978]
+      - [0x5097C, hasm, sdk/libapi_a24]   # PsyQ libapi.lib ResetEntryInt (A24; community reconstruction)
+      - [0x50988, asm, 50988]
+      - [0x5098C, hasm, sdk/libapi_a25]   # PsyQ libapi.lib HookEntryInt (A25; community reconstruction)
+      - [0x50998, asm, 50998]
+      - [0x5099C, o, sdkobj/libc2_setjmp.o]    # PsyQ libc2.lib SETJMP (setjmp + longjmp: 60 B + 60 B + 8 B pad = 128 B; verified SDK object reuse)
+      - [0x50A1C, c, init_8006021c]   # carved by tools/carve.py
+      - [0x50A74, c, fpcall_80060274]   # carved by tools/carve.py
+      - [0x50AE0, c, setifne_800602e0]   # carved by tools/carve.py
+      - [0x50B0C, c, zfill_8006030c]   # carved by tools/carve.py
+      - [0x50B30, asm, 50B30]
+      - [0x50B3C, c, init_8006033c]   # carved by tools/carve.py
+      - [0x50B88, c, dma_interrupt]
+      - [0x50D08, c, func_80060508]
+      - [0x50DB4, c, zfill_800605b4]   # carved by tools/carve.py
+      - [0x50DD8, asm, 50DD8]
+      - [0x50DDC, c, getset_800605dc]   # carved by tools/carve.py
+      - [0x50DF0, c, ptrget_800605f0]   # carved by tools/carve.py
+      - [0x50E00, asm, 50E00]
+      - [0x50E0C, c, wrap0_8006060c]   # carved by tools/carve.py
+      - [0x50E2C, c, reset_8006062c]   # carved by tools/carve.py
+      - [0x50F14, c, spu_start]
+      - [0x50F84, asm, 50F84]
+      - [0x50F8C, hasm, sdk/libapi_a08]   # PsyQ libapi.lib OpenEvent (A08; community reconstruction)
+      - [0x50F98, asm, 50F98]
+      - [0x50F9C, hasm, sdk/libapi_a12]   # PsyQ libapi.lib EnableEvent (A12; community reconstruction)
+      - [0x50FA8, asm, 50FA8]
+      - [0x50FAC, c, spu_init]
+      - [0x5122C, c, func_80060A2C]
+      - [0x513EC, c, spu_dma_complete]
+      - [0x514A8, c, spu_dma_read]
+      - [0x51550, c, spu_t]
+      - [0x517D0, c, dispatch_80060fd0]   # carved by tools/carve.py
+      - [0x51854, c, threecall_80061054]   # carved by tools/carve.py
+      - [0x518B8, c, setshift_800610b8]
+      - [0x518FC, c, spu_fset_rxxa]
+      - [0x519A0, c, lookupshift_800611a0]   # carved by tools/carve.py
+      - [0x519DC, c, condbits_800611dc]   # carved by tools/carve.py
+      - [0x51A34, c, setbits_80061234]   # carved by tools/carve.py
+      - [0x51A5C, c, setbits2_8006125c]   # carved by tools/carve.py
+      - [0x51A84, c, spu_delay]
+      - [0x51AE0, asm, 51AE0]
+      - [0x51AEC, c, wrap_800612ec]   # carved by tools/carve.py
+      - [0x51B10, asm, 51B10]
+      - [0x51B1C, c, spu_quit]
+      - [0x51B90, asm, 51B90]
+      - [0x51B9C, hasm, sdk/libapi_a09]   # PsyQ libapi.lib CloseEvent (A09; community reconstruction)
+      - [0x51BA8, asm, 51BA8]
+      - [0x51BAC, hasm, sdk/libapi_a13]   # PsyQ libapi.lib DisableEvent (A13; community reconstruction)
+      - [0x51BB8, asm, 51BB8]
+      - [0x51BBC, c, spu_set_key]
+      - [0x51D78, asm, 51D78]
+      - [0x51D7C, c, call2_8006157c]   # carved by tools/carve.py
+      - [0x51DAC, c, clampcall_800615ac]   # carved by tools/carve.py
+      - [0x51E08, asm, 51E08]
+      - [0x51E0C, c, spu_transfer_address]
+      - [0x51E68, asm, 51E68]
+      - [0x51E6C, c, setbool_8006166c]   # carved by tools/carve.py
+      - [0x51E9C, c, func_8006169C]   # TRUE MATCH (cont.190f): REAL SN-2.8.1 compiler; maspsx lw-carrier dialect fix
+      - [0x51F40, asm, 51F40]
+      - [0x51F4C, hasm, sdk/libapi_a11]   # PsyQ libapi.lib TestEvent (A11; community reconstruction)
+      - [0x51F58, asm, 51F58]
+      - [0x51F5C, c, spu_key_status]
+      - [0x52030, c, func_80061830]   # carved by tools/carve.py
+      - [0x520B8, asm, 520B8]
+      - [0x520BC, c, func_800618BC]   # carved by tools/carve.py
+      - [0x52138, asm, 52138]
+      - [0x5213C, c, func_8006193C]   # carved by tools/carve.py
+      - [0x521AC, c, spu_set_voice_attr]
+      - [0x527A4, asm, 527A4]
+      - [0x527AC, c, lerp_80061fac]   # carved by tools/carve.py
+      - [0x52838, c, spu_note_to_pitch]
+      - [0x52970, c, spu_pitch_to_note]
+      - [0x52A98, asm, 52A98]
+      - [0x52A9C, c, twoshorts_8006229c]
+      - [0x52AB8, asm, 52AB8]
+      - [0x52ABC, c, twoshorts_800622bc]
+      - [0x52AD4, asm, 52AD4]
+      - [0x52ADC, c, bitset_800622dc]
+      - [0x52B1C, o, sdkobj/libsn45_startup.o, .text]   # PsyQ 4.5 LIBSN.LIB SNMAIN (__SN_ENTRY_POINT, __main, __do_global_dtors)
+      - [0x52C9C, hasm, sdk/libapi_c57]   # PsyQ libapi.lib InitHeap (C57; community reconstruction)
+      - [0x52CA8, asm, 52CA8]
+      - [0x52CAC, c, func_800624AC]   # carved by tools/carve.py
+      - [0x52D44, o, sdkobj/libsn45_udivmoddi4.o]  # PsyQ 4.5 LIB/LIBSN.LIB _UDIVMOD __udivmoddi4 (GCC libgcc2.c runtime; 1,552 B + 256 B .rodata @ 0x80089340)
+      - [0x53354, c, callcond_80062b54]   # carved by tools/carve.py
+      - [0x53398, c, callcond_80062b98]   # carved by tools/carve.py
+      - [0x533E4, c, stub_80062be4]   # carved by tools/carve.py
+      - [0x533EC, c, serial_receive]
+      - [0x53444, c, func_80062C44]
+      - [0x53698, c, serial_transmit]
+      - [0x536F0, o, sdkfunc/libcomb_comb_siosyncrowrite.o] # PsyQ 4.7 libcomb.lib COMB+0x348 SioSyncroWrite (604 B; verified sdkfunc, 0 C credit; 14 COMB neighbors remain in C)
+      - [0x5394C, c, comb_control]
+      - [0x53E20, c, serial_transmit_irq]
+      - [0x53E9C, c, func_8006369C]
+      - [0x541F8, o, sdkfunc/libcomb_comb_r_sioinit.o]      # PsyQ 4.7 libcomb.lib COMB+0xe50 r_sioinit (244 B; verified sdkfunc, 0 C credit; 14 COMB neighbors remain in C)
+      - [0x542EC, c, ret0_80063aec]   # carved by tools/carve.py
+      - [0x542F4, c, ret0_80063af4]   # carved by tools/carve.py
+      - [0x542FC, c, r_sioremove]
+      - [0x5438C, c, serial_device_io]
+      - [0x54474, c, ret0_80063c74]   # carved by tools/carve.py
+      - [0x5447C, asm, 5447C]
+      - [0x54484, o, sdkobj/libapi_a71.o]   # PsyQ libapi.lib A71 AddDrv (verified SDK object reuse; 12 B fn + 4 B pad)
+      - [0x54494, o, sdkobj/libapi_a72.o]   # PsyQ libapi.lib A72 DelDrv (verified SDK object reuse; 12 B fn + 4 B pad)
+      - [0x544A4, c, check_pad_vsync]
+      - [0x544C4, c, wrap_80063cc4]   # carved by tools/carve.py
+      - [0x544E4, c, wrap_80063ce4]   # carved by tools/carve.py
+      - [0x54504, c, flagchk_80063d04]   # carved by tools/carve.py
+      - [0x54550, c, state_80063d50]   # carved by tools/carve.py
+      - [0x5461C, c, func_80063E1C]   # carved by tools/carve.py
+      - [0x54714, c, func_80063F14]   # TRUE MATCH (cont.190h): REAL SN-2.8.1 compiler; owns jtbl_800894A0 @0x79CA0
+      - [0x547E8, c, lookup2d_80063fe8]   # carved by tools/carve.py
+      - [0x54890, c, dispatch_80064090]   # carved by tools/carve.py
+      - [0x548C8, c, vtcall_800640c8]   # carved by tools/carve.py
+      - [0x54910, c, vtcall_80064110]   # carved by tools/carve.py
+      - [0x54958, asm, 54958]
+      - [0x54964, c, pad_enable_com]   # LIBPAD PadEnableCom
+      - [0x54A7C, c, setvtable_8006427c]   # carved by tools/carve.py
+      - [0x54AA8, c, condfp_800642a8]   # carved by tools/carve.py
+      - [0x54B10, c, func_80064310]
+      - [0x54CA0, c, clearret_800644a0]   # carved by tools/carve.py
+      - [0x54CB4, c, pad_start_com]
+      - [0x54D80, c, fourcall_80064580]   # carved by tools/carve.py
+      - [0x54DC4, c, func_800645C4]
+      - [0x550F8, c, func_800648F8]
+      - [0x551E8, c, pad_sio_rw]
+      - [0x553F8, c, func_80064BF8]
+      - [0x55670, c, pollwait_80064e70]   # carved by tools/carve.py
+      - [0x55700, c, spin_80064f00]   # carved by tools/carve.py
+      - [0x55728, asm, 55728]
+      - [0x55734, c, setter_80064f34]   # carved by tools/carve.py
+      - [0x55740, c, setfields3_80064f40]   # carved by tools/carve.py
+      - [0x55750, c, switch3_80064f50]   # carved by tools/carve.py
+      - [0x557D4, c, pad_recv_at_load_info]
+      - [0x55A44, c, sizecalc_80065244]   # carved by tools/carve.py
+      - [0x55A7C, o, sdkfunc/libpad44_padcmd_loadactinfo.o] # PsyQ 4.4 libpad.lib PADCMD+0x348 _padLoadActInfo (212 B; verified sdkfunc, 0 C credit; 18 PADCMD neighbors remain in C)
+      - [0x55B50, c, dispatch_80065350]   # carved by tools/carve.py
+      - [0x55BF8, c, pad_recv_at_load_act]
+      - [0x55FF0, c, init_800657f0]   # carved by tools/carve.py
+      - [0x56058, c, setfields_M_80065858]   # carved by tools/carve.py
+      - [0x56074, c, pad_alignment]
+      - [0x5613C, o, sdkfunc/libpad44_padcmd_setmainmode.o] # PsyQ 4.4 libpad.lib PADCMD+0xa08 _padSetMainMode (152 B; verified sdkfunc, 0 C credit; 18 PADCMD neighbors remain in C)
+      - [0x561D4, c, switch_800659d4]   # carved by tools/carve.py
+      - [0x56228, c, flagcall_80065a28]   # carved by tools/carve.py
+      - [0x56288, c, setfields_C_80065a88]   # carved by tools/carve.py
+      - [0x562A8, c, setentry_80065aa8]   # carved by tools/carve.py
+      - [0x562BC, c, setfields_L_80065abc]   # carved by tools/carve.py
+      - [0x562DC, c, setfields_F_80065adc]   # carved by tools/carve.py
+      - [0x562FC, c, setfields_G_80065afc]   # carved by tools/carve.py
+      - [0x5631C, c, setentry_80065b1c]   # carved by tools/carve.py
+      - [0x56330, asm, 56330]
+      - [0x56334, c, callsetcall_80065b34]   # carved by tools/carve.py
+      - [0x5637C, c, func_80065B7C]   # carved by tools/carve.py
+      - [0x56454, c, func_80065C54]   # TRUE MATCH (cont.190f): REAL SN-2.8.1 compiler; maspsx lw-carrier dialect fix
+      - [0x56500, c, pad_acknowledgment]
+      - [0x5658C, c, func_80065D8C]
+      - [0x5693C, asm, 5693C]
+      - [0x56944, o, sdkfunc/libpad44_padportm_padinitmtap.o] # PsyQ 4.4 libpad.lib PADPORTM+0x0 PadInitMtap (568 B; verified sdkfunc, 0 C credit; 5 PADPORTM neighbors remain in C)
+      - [0x56B7C, c, pad_port_reset]
+      - [0x56BF0, o, sdkfunc/libpad44_padportm_800663f0.o]    # PsyQ 4.4 libpad.lib PADPORTM+0x2ac func_800663F0 (280 B; verified sdkfunc, 0 C credit; 5 PADPORTM neighbors remain in C)
+      - [0x56D08, c, byteshuf_80066508]   # carved by tools/carve.py
+      - [0x56D4C, c, func_8006654C]
+      - [0x56E5C, o, sdkfunc/libpad44_padportm_8006665c.o]    # PsyQ 4.4 libpad.lib PADPORTM+0x518 func_8006665C (636 B; verified sdkfunc, 0 C credit; 5 PADPORTM neighbors remain in C)
+      - [0x570D8, c, find_800668d8]   # carved by tools/carve.py
+      - [0x57154, c, func_80066954]   # carved by tools/carve.py
+      - [0x571C4, c, setvtable_800669c4]   # carved by tools/carve.py
+      - [0x571F8, c, pad_mtap_send]
+      - [0x57468, c, mtap_recv_auto]
+      - [0x57850, c, pad_mtap_fail_auto]
+      - [0x57B9C, c, pad_mtap_chk_eng_cmd]
+      - [0x57C48, asm, 57C48]
+      - [0x57C54, c, ioread_80067454]   # carved by tools/carve.py
+      - [0x57C74, c, iowindow_80067474]   # carved by tools/carve.py
+      # vram 0x80067514 .. 0x80087C7C: regular .data
+      - {start: 0x57D14, type: .data, name: terrain_yaw_angles, linker_section: .rodata}
+      - [0x57F15, pad]  # Three bytes after the last signed yaw sample.
+      - {start: 0x57F18, type: .data, name: terrain_tile_visit_orders, linker_section: .rodata}
+      - [0x6C118, .data, terrain_settings_data]
+      - {start: 0x6C24C, type: .data, name: terrain_settings_data, linker_section: .rodata}
+      - {start: 0x6C33C, type: .data, name: navigation_asin_table, linker_section: .rodata}
+      - [0x6E33E, pad]  # Two bytes between the final halfword and default drive settings.
+      - [0x6E340, .data, vehicle_drive_settings]
+      - [0x6E558, .data, vector_norm_table]      # vectorNormInvSqrtTable @ 0x8007DD58 (384 B, 192 x s16 Q12)
+      - [0x6E6D8, .data, vehicle_contact_tables]
+      - {start: 0x6E750, type: .data, name: vehicle_contact_tables, linker_section: .rodata}
+      - [0x6E780, .data, burst_particle_tables]
+      - [0x6E870, .data, pickup_actions]
+      - [0x6E8F8, .data, weapon_definitions]     # weaponDefinitions @ 0x8007E0F8 (320 B, 16 x WeaponDefinition)
+      - [0x6EA38, .data, projectile_definitions] # projectileDefinitions / D_8007E238 @ 0x8007E238 (672 B, 24 x ProjectileDefinition)
+      - [0x6ECD8, .data, vehicle_special_handlers] # vehicleSpecialHandlers @ 0x8007E4D8 (64 B, 16 x WeaponHandler)
+      - {start: 0x6ED18, type: .data, name: frame_render_data, linker_section: .data.debris}
+      - [0x6ED38, .data, pause_menu_data]
+      - [0x6ED79, pad]  # Word-align the first viewport layout group.
+      - [0x6ED7C, .data, viewport_layout_data]
+      - {start: 0x6F06C, type: .data, name: controller_rumble_presets, linker_section: .rodata}
+      - [0x6F19C, .data, camera_view_tables]       # D_8007E99C + D_8007E9A8 @ 0x8007E99C (24 B, 2 x s16[6])
+      - [0x6F1B4, .data, frame_render_data]
+      - [0x6F1E0, .data, campaign_levels]
+      - [0x6F220, .data, cheat_codes]
+      - [0x6F478, .data, asset_load_data]
+      - [0x6F7CC, .data, font_data]
+      - [0x6FA5C, .data, format_defaults]
+      - [0x6FA68, .data, entity_types]
+      - [0x6FCD4, .data, entity_collision_handlers]
+      - {start: 0x70494, type: .data, name: save_card_icon, linker_section: .rodata}
+      - [0x70634, .data, campaign_level_names]
+      - [0x70654, .data, vehicle_roster_names]   # vehicleRosterNames / D_8007FE54 @ 0x8007FE54 (64 B, 16 x const char *)
+      - [0x70694, .data, front_end_menus]
+      - [0x713E4, .data, controller_button_labels]
+      - [0x714BC, .data, card_title_cache]
+      - [0x714FD, pad]
+      - [0x71500, o, sdkobj/libgpu_kt02_data.o, .data]
+      - [0x71550, o, sdkobj/libc242_ctype_data.o, .data]
+      - [0x715E0, o, sdkobj/libcard42_init_data.o, .data]
+      - [0x715F0, o, sdkobj/libapi42_pad_data.o, .data]
+      - [0x71600, o, sdkobj/libgpu42_sys_data.o, .data]
+      - [0x717A0, o, sdkobj/libc242_putchar_data.o, .data]
+      - [0x717B0, o, sdkobj/libgte44_sincos_data.o, .data]
+      - [0x71FC0, o, sdkobj/libgte44_msc00_data.o, .data]
+      - [0x71FD0, o, sdkobj/libgte44_sqrtbl_data.o, .data]
+      - [0x72150, o, sdkobj/libgte44_mtx_006.o, .data] # PsyQ 4.4 libgte.lib MTX_006 matrix stack + strings (784 B @ 0x80081950)
+      - [0x72460, o, sdkobj/libgte44_cstbl_data.o, .data]
+      - [0x76460, o, sdkobj/libgte44_ratan.o, .data]  # PsyQ 4.4 libgte.lib RATAN ratan_tbl / D_80085C60 (2,064 B)
+      - [0x76C70, o, sdkobj/libcd42_sys_data.o, .data]
+      - [0x76CF0, o, sdkobj/libcd42_bios_data.o, .data]
+      - [0x77010, o, sdkobj/libc242_puts_data.o, .data]
+      - [0x77020, o, sdkobj/libcd42_cdread_data.o, .data]
+      - [0x77060, o, sdkobj/libetc42_vsync_data.o, .data]
+      - [0x77080, o, sdkobj/libetc_intr_data.o, .data]
+      - [0x78180, o, sdkobj/libetc_intr_vb_data.o, .data]
+      - [0x781B0, o, sdkobj/libetc_intr_dma_data.o, .data]
+      - [0x781E0, o, sdkobj/libetc_vmode_data.o, .data]
+      - [0x781F0, o, sdkobj/libspu42_s_ini_data.o, .data]
+      - [0x78270, o, sdkobj/libspu42_spu_data.o, .data]
+      - [0x782D0, o, sdkobj/libspu42_s_m_data.o, .data]
+      - [0x782E0, o, sdkobj/libspu42_s_rmp0_data.o, .data]
+      - [0x78310, o, sdkobj/libsn45_snmain_data.o, .data]
+      - [0x78334, o, sdkobj/libsn45_sndef_data.o, .data]
+      - [0x7833C, o, sdkobj/libcomb42_comb_data.o, .data]
+      - [0x783CC, o, sdkobj/libpad431_padmain_data.o, .data]
+      - [0x7844C, o, sdkobj/libpad431_padif_data.o, .data]
+      - [0x7846C, o, sdkobj/libpad44_padportm_data.o, .data]
+      # vram 0x80087C7C onward: .sdata (initialized small data, gp-relative reachable).
+      # We let this segment extend all the way to file end 0xA0000 so the trailing
+      # zeros (loaded sbss padding + post-loaded sector padding) live inside .sdata.
+      # File bytes match either way; this avoids splat's section_order grouping
+      # `.data` before `.sdata` and pushing real sdata content out of GP range.
+      - {start: 0x7847C, type: .sdata, name: gameplay_messages, linker_section: .rodata.vehicle}
+      - [0x7854C, .rodata, vehicle_frame]
+      - [0x7857C, .rodata, actor_action_select]
+      - [0x785BC, .rodata, actor_state_sequence]
+      - {start: 0x785DC, type: .sdata, name: gameplay_messages, linker_section: .rodata.wheels}
+      - [0x78648, .rodata, vehicle_box_face]   # D_80087E48 (12-byte fraction initializer)
+      - {start: 0x78654, type: .sdata, name: gameplay_messages, linker_section: .rodata.contact}
+      - [0x78694, .rodata, vehicle_contact_setup]
+      - [0x786AC, .rodata, vehicle_model]
+      - {start: 0x786E8, type: .sdata, name: gameplay_messages, linker_section: .rodata.projectile}
+      - [0x787C4, .rodata, update_delayed_callback]   # jtbl_80087FC4 — emitted by the C (SN-2.8.1 emits its own switch tables)
+      - {start: 0x787E8, type: .sdata, name: gameplay_messages, linker_section: .rodata.link}
+      - [0x7881C, .rodata, controller_packet_decode]
+      - {start: 0x78838, type: .sdata, name: battle_literals, linker_section: .rodata}
+      - [0x78AB5, pad]  # Alignment after the lowercase digits.
+      - [0x78AB8, .rodata, format_string]   # jtbl_800882B8 (45-entry switch table)
+      - {start: 0x78B6C, type: .sdata, name: menu_strings, linker_section: .rodata}
+      - [0x79219, pad]  # Three alignment bytes after the INFINITE label.
+      - [0x7921C, .rodata, card_state]
+      - {start: 0x792A0, type: o, name: sdkobj/libgpu42_sys_rdata.o, section: .rodata, linker_section_order: .sdata}
+      - [0x794C0, o, sdkobj/libc2_prnt.o, .rodata]  # PsyQ LIBC2 PRNT strings + jtbl_80088CF0 (544 B @ 0x80088CC0)
+      - {start: 0x796E0, type: o, name: sdkobj/libcd42_toc_rdata.o, section: .rodata, linker_section_order: .sdata}
+      - {start: 0x79720, type: o, name: sdkobj/libcd42_event_rdata.o, section: .rodata, linker_section_order: .sdata}
+      - {start: 0x79740, type: o, name: sdkobj/libcd42_sys_rdata.o, section: .rodata, linker_section_order: .sdata}
+      - {start: 0x79750, type: o, name: sdkobj/libcd42_bios_messages.o, section: .rodata, linker_section_order: .sdata}
+      - [0x79900, .rodata, func_8005D8FC]
+      - {start: 0x79914, type: o, name: sdkobj/libcd42_bios_diagnostics.o, section: .rodata, linker_section_order: .sdata}
+      - {start: 0x799A0, type: o, name: sdkobj/libc242_puts_rdata.o, section: .rodata, linker_section_order: .sdata}
+      - {start: 0x799B0, type: o, name: sdkobj/libcd42_cdread_rdata.o, section: .rodata, linker_section_order: .sdata}
+      - [0x79A00, o, sdkobj/libetc_vsync_rdata.o, .rodata]
+      - [0x79A10, o, sdkobj/libetc42_intr_rdata.o, .rodata]
+      - [0x79A80, o, sdkobj/libetc_intr_dma_rdata.o, .rodata]
+      - [0x79AB0, o, sdkobj/libspu42_spu_rdata.o, .rodata]
+      - [0x79B00, .rodata, spu_set_voice_attr]
+      - {start: 0x79B3C, type: o, name: sdkobj/libspu42_s_sva_padding.o, section: .rodata, linker_section_order: .sdata}
+      - [0x79B40, o, sdkobj/libsn45_udivmoddi4.o, .rodata]  # PsyQ 4.5 LIB/LIBSN.LIB _UDIVMOD __clz_tab / D_80089340 (256 B)
+      - {start: 0x79C40, type: o, name: sdkobj/libcomb42_device_names.o, section: .rodata, linker_section_order: .sdata}
+      - [0x79C50, .rodata, comb_control]
+      - {start: 0x79C9C, type: o, name: sdkobj/libcomb42_control_padding.o, section: .rodata, linker_section_order: .sdata}
+      - [0x79CA0, .rodata, func_80063F14]   # jtbl_800894A0 (5 entries) — emitted by the C
+      - {start: 0x79CB4, type: o, name: sdkobj/libpad44_padentry_padding.o, section: .rodata, linker_section_order: .sdata}
+      - [0x79CC0, .sdata, map_rebase]
+      - [0x79CC8, .sdata, navigation_bindings]
+      - {start: 0x79CD4, type: .sdata, name: navigation_defaults, linker_section: .sdata.nav}
+      - [0x79CDC, .sdata, navigation_target_search]
+      - [0x79CDE, .sdata, navigation_roaming_search]
+      - [0x79CE0, .sdata, navigation_pickup_search]
+      - [0x79CE2, pad]
+      - {start: 0x79CE4, type: .sdata, name: vehicle_action_labels, linker_section: .sdata.actions}
+      - [0x79CF1, pad]
+      - [0x79CF4, .sdata, vehicle_entity_init]
+      - {start: 0x79CF8, type: .sdata, name: vehicle_contact_defaults, linker_section: .sdata.vehiclecontact}
+      - [0x79D04, .sdata, vehicle_physics_init]
+      - {start: 0x79D08, type: .sdata, name: vehicle_contact_defaults, linker_section: .sdata.bulletlabels}
+      - [0x79D17, pad]
+      - [0x79D18, .sdata, weapon_tables_init]
+      - {start: 0x79D1C, type: .sdata, name: weapon_labels, linker_section: .sdata.weaponlabels}
+      - [0x79D98, .sdata, grid_entity]
+      - {start: 0x79D9C, type: .sdata, name: weapon_labels, linker_section: .sdata.mapstrip}
+      - [0x79DA4, .sdata, strip_subdivision]
+      - [0x79DA8, .sdata, get_battle_frame_number]
+      - [0x79DAC, sdata, 79DAC]
+      - {start: 0x79DB0, type: .sdata, name: render_input_defaults, linker_section: .sdata.inputstate}
+      - [0x79DBC, .sdata, upload_next_texture_frame]
+      - {start: 0x79DC0, type: .sdata, name: pause_menu_data, linker_section: .sdata.pause}
+      - [0x79E32, pad]  # Word-align the default background header after the final glyph.
+      - {start: 0x79E34, type: .sdata, name: render_input_defaults, linker_section: .sdata.background}
+      - [0x79E42, pad]
+      - [0x79E44, .sdata, nearest_spawn]
+      - [0x79E4A, pad]  # Align the following small-data word.
+      - [0x79E4C, sdata, 79E4C]
+      - {start: 0x79E50, type: .sdata, name: render_input_defaults, linker_section: .sdata.drawingplayer}
+      - [0x79E54, .sdata, sound_bank]
+      - [0x79E60, .sdata, frame_overlays]
+      - {start: 0x79E64, type: .sdata, name: hud_small_labels, linker_section: .sdata.hudlabels}
+      - [0x79E7E, pad]
+      - [0x79E80, .sdata, cd_audio_track_table]
+      - {start: 0x79E84, type: .sdata, name: hud_small_labels, linker_section: .sdata.summary}
+      - [0x79E9F, pad]
+      - [0x79EA0, .sdata, link_port]
+      - [0x79EA4, .sdata, link_device_data]
+      - [0x79EB0, .sdata, battle_asset_load]
+      - [0x79EB8, .sdata, heap_allocation]
+      - [0x79EBC, .sdata, entity_storage]
+      - [0x79EC4, .sdata, collision_cells]
+      - {start: 0x79EC8, type: .sdata, name: menu_legends, linker_section: .sdata.legends}
+      - [0x7A20A, pad]
+      - [0x7A20C, .sdata, player_menu]
+      - {start: 0x7A244, type: .sdata, name: controller_button_labels, linker_section: .sdata.glyphs}
+      - [0x7A27E, pad]  # Word-align the save state after the fallback glyph.
+      - [0x7A280, .sdata, card_save_step]
+      - [0x7A294, .sdata, step_card_format]
+      - [0x7A2A0, .sdata, password_entry_state]
+      - {start: 0x7A2A8, type: .sdata, name: password_entry_state, linker_section: .sdata.menuFormat}
+      - [0x7A2AB, pad]  # Align the following angle after "%d".
+      - [0x7A2AC, .sdata, draw_level_preview]
+      - [0x7A2B0, .sdata, card_contents_poll]
+      - [0x7A2B4, .sdata, card_slot_grid]
+      - [0x7A2B8, .sdata, tile_map]
+      - [0x7A2EC, sdata, 7A2EC]
+      - [0x7A2F0, .sdata, vehicle_pair_collision]
+      - [0x7A310, .sdata, burst_particle]
+      - [0x7A314, sdata, 7A314]
+      - [0x7A318, .sdata, sprite_effect]
+      - [0x7A31C, sdata, 7A31C]
+      - {start: 0x7A320, type: .sdata, name: map_render_state, linker_section: .sdata.geometry}
+      - [0x7A324, sdata, 7A324]
+      - [0x7A328, .sdata, entity_render]
+      - {start: 0x7A3B8, type: .sdata, name: map_render_state, linker_section: .sdata.strip}
+      - [0x7A3C8, .sdata, game_random]
+      - {start: 0x7A3CC, type: .sdata, name: map_render_state, linker_section: .sdata.animation}
+      - [0x7A3D4, sdata, 7A3D4]
+      - [0x7A3D8, .sdata, frame_sync]
+      - [0x7A3FC, sdata, 7A3FC]
+      - [0x7A400, .sdata, terrain_background]
+      - [0x7A414, sdata, 7A414]
+      - [0x7A420, .sdata, timer_reset]
+      - [0x7A428, .sdata, hud_message_panel]
+      - [0x7A42C, sdata, 7A42C]
+      - [0x7A430, .sdata, cd_audio]
+      - [0x7A444, sdata, 7A444]
+      - [0x7A448, .sdata, text_lines]
+      - [0x7A44C, sdata, 7A44C]
+      - [0x7A450, .sdata, loading_progress]
+      - [0x7A45C, .sdata, prepare_car_asset]
+      - [0x7A460, .sdata, heap_cursor]
+      - [0x7A464, sdata, 7A464]
+      - [0x7A468, .sdata, scratchpad_entity_update]
+      - [0x7A46C, sdata, 7A46C]
+      - [0x7A470, .sdata, binding_list_draw]
+      - [0x7A474, .sdata, card_menu]
+      - [0x7A47C, .sdata, card_timeout]
+      - [0x7A480, .sdata, level_preview_lighting]
+      - [0x7A4C0, .sdata, card_state]
+      - [0x7A4FC, sdata, 7A4FC]
+      - [0x7A500, o, sdkobj/libsn45_snmain_saved_ra.o, .sdata]
+      - [0x7A504, sdata, 7A504]
+      - {start: 0x7A508, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.mapCollisionTable}
+      - {start: 0x7A518, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.navigationMap}
+      - [0x7A534, sdata, 7A534]
+      - {start: 0x7A7E8, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.contactNormalQ12}
+      - {start: 0x7A7F8, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.relativeContactVelocity}
+      - [0x7A804, sdata, 7A804]
+      - {start: 0x7A808, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.normalImpulse}
+      - [0x7A814, sdata, 7A814]
+      - {start: 0x7A818, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.localCornerFromFaceCenter}
+      - [0x7A824, sdata, 7A824]
+      - {start: 0x7A828, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.stagedCornerImpulse}
+      - {start: 0x7A8E8, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.frameTravel}
+      - {start: 0x7A8F8, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.fixedWheelStaticFriction}
+      - [0x7A91C, sdata, 7A91C]
+      - {start: 0x7A920, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.bodyStaticFriction}
+      - [0x7A944, sdata, 7A944]
+      - {start: 0x7A948, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.fixedWheelSlidingFriction}
+      - [0x7A96C, sdata, 7A96C]
+      - {start: 0x7A970, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.bodySlidingFriction}
+      - [0x7A994, sdata, 7A994]
+      - {start: 0x7A998, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.steeredWheelStaticFriction}
+      - [0x7A9BC, sdata, 7A9BC]
+      - {start: 0x7A9C0, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.steeredWheelSlidingFriction}
+      - [0x7A9E4, sdata, 7A9E4]
+      - {start: 0x7A9E8, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.contactVelocityDrag}
+      - [0x7AA0C, sdata, 7AA0C]
+      - {start: 0x7AA10, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.carAssetSlots}
+      - [0x7AA90, sdata, 7AA90]
+      - {start: 0x7AAB8, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.bandImpulseMagnitudes}
+      - {start: 0x7AB78, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.groundRayEnds}
+      - {start: 0x7ACB8, type: .sdata, name: collision_runtime_storage, linker_section: .sdata.weaponImpulseThresholds}
+      - {start: 0x7ACD0, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileImpactImpulse}
+      - {start: 0x7AD30, type: .sdata, name: vehicle_special_tables, linker_section: .sdata.vehicleSpecialCooldowns}
+      - {start: 0x7AD70, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileTrailMode}
+      - {start: 0x7AD88, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileContactRadius}
+      - {start: 0x7ADB8, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileTrailInterval}
+      - {start: 0x7ADE8, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileTrailGreen}
+      - {start: 0x7AE00, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileImpactBurstSize}
+      - {start: 0x7AE30, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileShadowFrontWidth}
+      - {start: 0x7AE48, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileTrailRadius}
+      - {start: 0x7AE78, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileImpactLift}
+      - {start: 0x7AED8, type: .sdata, name: vehicle_special_tables, linker_section: .sdata.vehicleSpecialStartingAmmo}
+      - {start: 0x7AF18, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileTrailCount}
+      - {start: 0x7AF48, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileLaunchRecoil}
+      - {start: 0x7AFA8, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileBaseDamage}
+      - {start: 0x7AFD8, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileTurnLimit}
+      - {start: 0x7B008, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileShadowRearWidth}
+      - {start: 0x7B020, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileShadowLength}
+      - {start: 0x7B050, type: .sdata, name: vehicle_special_tables, linker_section: .sdata.vehicleSpecialMaxAmmo}
+      - {start: 0x7B090, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileFullTurnStrength}
+      - {start: 0x7B0C0, type: .sdata, name: vehicle_special_tables, linker_section: .sdata.vehicleSpecialRegenIntervals}
+      - {start: 0x7B100, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileAimOffsetX}
+      - {start: 0x7B130, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileAimOffsetY}
+      - {start: 0x7B160, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileAimOffsetZ}
+      - {start: 0x7B190, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileTrailRed}
+      - {start: 0x7B1A8, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileInitialSpread}
+      - {start: 0x7B1D8, type: .sdata, name: vehicle_special_tables, linker_section: .sdata.weaponSlotCooldowns}
+      - {start: 0x7B218, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileLifetimeQ12}
+      - {start: 0x7B278, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileLaunchSpeed}
+      - {start: 0x7B2D8, type: .sdata, name: projectile_runtime_storage, linker_section: .sdata.projectileTrailBlue}
+      - [0x7B2F0, sdata, 7B2F0]
+  - [0xA0000]

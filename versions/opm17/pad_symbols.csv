@@ -1,0 +1,9 @@
+symbol,address
+ChangeClearRCnt,0x8006bf10
+EnterCriticalSection,0x80061c00
+ExitCriticalSection,0x80061c10
+SysDeqIntRP,0x80061f80
+SysEnqIntRP,0x80061f70
+_startTime,0x800f58a0
+_waitTime,0x800f58a4
+bzero,0x80060d60

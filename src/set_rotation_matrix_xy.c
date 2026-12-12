@@ -1,0 +1,62 @@
+#include "combined_rotation.h"
+
+Matrix *setRotationMatrixXY(s32 xAngle, s32 yAngle, Matrix *matrix) {
+    register EffectMatrix *out __asm__("$2");
+    register const TrigSample *table __asm__("$3");
+    register u32 cx __asm__("$4") = xAngle;
+    register u32 cy __asm__("$5") = yAngle;
+    register s32 sx __asm__("$6");
+    register s32 sy __asm__("$7");
+    register u32 xSign __asm__("$9");
+    register u32 ySign __asm__("$10");
+    register u32 first __asm__("$8");
+    register u32 middle __asm__("$9");
+    register u32 minusX __asm__("$10");
+    register u32 last __asm__("$11");
+    register u32 sxcy __asm__("$25");
+    register u32 cxcy __asm__("$24");
+    register u32 sxsy __asm__("$15");
+    register u32 cxsy __asm__("$14");
+    __asm__("move %0,%1" : "=r"(out) : "r"(matrix));
+    table = rcossin_tbl;
+    TRIG_PAIR(cx, xSign);
+    TRIG_PAIR(cy, ySign);
+    sx = cx << 16;
+    cx = (s32)cx >> 16;
+    sx >>= 16;
+    RESTORE_SINE(sx, xSign);
+    sy = cy << 16;
+    cy = (s32)cy >> 16;
+    sy >>= 16;
+    gte_ldir0(cy);
+    gte_ldir1(sx);
+    gte_ldir2(cx);
+    RESTORE_SINE(sy, ySign);
+    gte_gpf12();
+    /* Both XY batches retain incoming IR3, including its effect on GTE state. */
+    middle = (u16)cx;
+    __asm__("neg %0,%1" : "=r"(minusX) : "r"(sx));
+    middle |= minusX << 16;
+    first = (u16)cy;
+    gte_stir1(sxcy);
+    gte_stir2(cxcy);
+    gte_ldir0(sy);
+    gte_ldir1(sx);
+    gte_ldir2(cx);
+    __asm__("neg %0,%1" : "=r"(last) : "r"(sy));
+    last &= 0xffff;
+    gte_gpf12();
+    sxcy <<= 16;
+    last |= sxcy;
+    out->rotation.pairs[2] = middle;
+    out->rotation.pairs[3] = last;
+    out->rotation.last = cxcy;
+    gte_stir1(sxsy);
+    gte_stir2(cxsy);
+    sxsy <<= 16;
+    first |= sxsy;
+    cxsy &= 0xffff;
+    out->rotation.pairs[0] = first;
+    out->rotation.pairs[1] = cxsy;
+    return &out->transform;
+}

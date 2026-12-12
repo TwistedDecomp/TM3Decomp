@@ -1,0 +1,135 @@
+address,function,bytes,region,library,draft,draft_differing_words,linked_as,classification,secondary_differing_words,prior_revision_best
+0x8005650c,func_8005650C,32,library,SwEnterCriticalSection libapi.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libapi_a40.o from LIBAPI.LIB::A40 (32 B fn + 0 B pad; 0 strict C credit)
+0x8005652c,func_8005652C,28,library,SwExitCriticalSection libapi.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libapi_a41.o from LIBAPI.LIB::A41 (28 B fn + 4 B pad; 0 strict C credit)
+0x8005654c,func_8005654C,12,library,open libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8005655c,func_8005655C,12,library,read libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8005656c,func_8005656C,12,library,write libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8005657c,func_8005657C,12,library,close libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8005658c,func_8005658C,12,library,Krom2RawAdd libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x800569ec,func_800569EC,12,library,_card_write libcard.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x800569fc,func_800569FC,12,library,_card_read libcard.lib,,,sdkobj,BIOS or syscall stub (assembly),,Verified SDK object reuse: build/sdkobj/libcard_a79.o from LIBCARD.LIB::A79 (12 B fn + 4 B pad; 0 strict C credit)
+0x80056a0c,func_80056A0C,12,library,_new_card libcard.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056a1c,func_80056A1C,12,library,_card_status libcard.lib,,,sdkobj,BIOS or syscall stub (assembly),,Verified SDK object reuse: build/sdkobj/libcard_a92.o from LIBCARD.LIB::A92 (12 B fn + 4 B pad; 0 strict C credit)
+0x80056afc,func_80056AFC,16,library,EnterCriticalSection libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056b0c,func_80056B0C,16,library,ExitCriticalSection libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056b1c,func_80056B1C,12,library,ChangeClearPAD libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056e2c,func_80056E2C,12,library,InitPAD2 libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056e3c,func_80056E3C,12,library,StartPAD2 libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056e4c,func_80056E4C,12,library,StopPAD2 libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056e5c,func_80056E5C,12,library,PAD_init2 libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056e6c,func_80056E6C,12,library,SysEnqIntRP libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056e7c,func_80056E7C,12,library,SysDeqIntRP libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056e8c,func_80056E8C,20,library,EnablePAD libapi.lib,,,hasm,SDK assembly routine,,
+0x80056ea0,func_80056EA0,20,library,DisablePAD libapi.lib,,,hasm,SDK assembly routine,,
+0x80056eb4,func_80056EB4,112,library,_patch_pad libapi.lib,,,hasm,SDK assembly routine,,
+0x80056f2c,func_80056F2C,12,library,FlushCache libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056f3c,func_80056F3C,104,library,_remove_ChgclrPAD libapi.lib,,,hasm,SDK assembly routine,,
+0x80056fac,func_80056FAC,12,library,InitCARD2 libcard.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056fbc,func_80056FBC,12,library,StartCARD2 libcard.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056fcc,func_80056FCC,12,library,StopCARD2 libcard.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80056fdc,func_80056FDC,44,library,_patch_wait libcard.lib,,,hasm,SDK assembly routine,,
+0x80057008,func_80057008,68,library,_check_dsr libcard.lib,func_80057008.c,,hasm,SDK assembly routine,,
+0x8005704c,func_8005704C,36,library,_dsr_start/_wait_start libcard.lib,,,hasm,SDK assembly routine,,
+0x80057074,func_80057074,148,library,_patch_card libcard.lib,,,hasm,SDK assembly routine,,
+0x80057108,func_80057108,112,library,_patch_card2 libcard.lib,,,hasm,SDK assembly routine,,
+0x80057178,func_80057178,52,library,_copy_memcard_patch libcard.lib,,,hasm,SDK assembly routine,,
+0x800571ac,func_800571AC,112,library,_ExitCard libcard.lib,,,hasm,SDK assembly routine,,
+0x800590ec,func_800590EC,572,library,LIBGPU _dws,func_800590EC.c,6,sdkfunc,C candidate,"6 (4.1 -O2 -G 0 -fpic / gas-mips1 & 4.4 -O2 -G 8 / stock ASPSX; +0 B, 4w/0 ops sched1 prologue +0x4..+0x10 + 2w/2 ops reload_cse_regs body +0x108/+0x1a8)",
+0x80059328,func_80059328,640,library,LIBGPU _drs,func_80059328.c,7,sdkfunc,C candidate,"7 (4.1 -O2 -G 0 -fpic / gas-mips1 & 4.4 -O2 -G 8 / stock ASPSX; +0 B, 4w/0 ops sched1 prologue +0x4..+0x10 + 3w/3 ops reload_cse_regs body +0x100/+0x1ac/+0x1ec)",
+0x8005a4dc,func_8005A4DC,12,library,GPU_cw libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8005a52c,func_8005A52C,1684,library,prnt libc2.lib,func_8005A52C.c,271,sdkobj,C candidate,"179 (4.1 -O2 -G 0 -fpic / gas-mips1; -4 B 418/421 norm; gas-2.8.1 350 raw +8 B 420/421 norm 3 ops; maspsx-2.56 336 raw -20 B; stock ASPSX 4.3 271w +0 B / 4.4 341w -8 B)","Verified SDK object reuse: build/sdkobj/libc2_prnt.o from LIBC2.LIB::PRNT (1684 B fn + 12 B pad; owns 544 B .rodata @ 0x80088CC0 incl. 121-entry jtbl_80088CF0; C draft kept; prior 402@22aeb262; 0 strict C credit)"
+0x8005b194,func_8005B194,128,library,InitGeom libgte.lib,,,hasm,SDK assembly routine,,
+0x8005b21c,func_8005B21C,132,library,SquareRoot0 libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte44_msc01.o from PsyQ 4.4 LIBGTE.LIB::MSC01 (132 B fn + 12 B pad; symbolic SQRT relocs; 0 strict C credit)
+0x8005b2ac,func_8005B2AC,148,library,SquareRoot12 libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte44_msc09.o from PsyQ 4.4 LIBGTE.LIB::MSC09 (148 B fn + 12 B pad; symbolic SQRT relocs; 0 strict C credit)
+0x8005b34c,func_8005B34C,268,library,MulMatrix0 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte_mtx_000.o from LIBGTE.LIB::MTX_000 (268 B fn + 4 B pad; 0 strict C credit)
+0x8005b45c,func_8005B45C,352,library,CompMatrix libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte_mtx_003.o from LIBGTE.LIB::MTX_003 (352 B fn + 0 B pad; 0 strict C credit)
+0x8005b5bc,func_8005B5BC,352,library,ApplyMatrixLV libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte_mtx_004.o from LIBGTE.LIB::MTX_004 (352 B fn + 0 B pad; 0 strict C credit)
+0x8005b71c,func_8005B71C,164,library,PushMatrix libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte44_mtx_006.o from PsyQ 4.4 LIBGTE.LIB::MTX_006 (+0x00, 164 B; owns 784 B .data @ 0x80081950; symbolic printf; 0 strict C credit)
+0x8005b7c0,func_8005B7C0,164,library,PopMatrix libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte44_mtx_006.o from PsyQ 4.4 LIBGTE.LIB::MTX_006 (+0xA4, 164 B + 8 B trailing pad; symbolic printf; 0 strict C credit)
+0x8005b86c,func_8005B86C,268,library,MulMatrix libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte_mtx_03.o from LIBGTE.LIB::MTX_03 (268 B fn + 4 B pad; 0 strict C credit)
+0x8005b97c,func_8005B97C,80,library,ApplyMatrix libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte_mtx_05.o from LIBGTE.LIB::MTX_05 (80 B fn + 0 B pad; 0 strict C credit)
+0x8005b9cc,func_8005B9CC,92,library,ApplyMatrixSV libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte_mtx_06.o from LIBGTE.LIB::MTX_06 (92 B fn + 4 B pad; 0 strict C credit)
+0x8005ba2c,func_8005BA2C,312,library,ScaleMatrix libgte.lib,,,sdkobj,hand-written assembly (inferred),,Verified SDK object reuse: build/sdkobj/libgte_mtx_08.o from LIBGTE.LIB::MTX_08 (312 B fn + 8 B pad; 0 strict C credit)
+0x8005bb6c,func_8005BB6C,48,library,SetRotMatrix libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte_mtx_09.o from LIBGTE.LIB::MTX_09 (48 B fn + 0 B pad; 0 strict C credit)
+0x8005bb9c,func_8005BB9C,48,library,SetLightMatrix libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte_mtx_10.o from LIBGTE.LIB::MTX_10 (48 B fn + 0 B pad; 0 strict C credit)
+0x8005bbcc,func_8005BBCC,48,library,SetColorMatrix libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte_mtx_11.o from LIBGTE.LIB::MTX_11 (48 B fn + 0 B pad; 0 strict C credit)
+0x8005bbfc,func_8005BBFC,32,library,SetTransMatrix libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte_mtx_12.o from LIBGTE.LIB::MTX_12 (32 B fn + 0 B pad; 0 strict C credit)
+0x8005bc1c,func_8005BC1C,32,library,ReadGeomOffset libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte_reg08.o from LIBGTE.LIB::REG08 (32 B fn + 0 B pad; 0 strict C credit)
+0x8005bc3c,func_8005BC3C,32,library,SetBackColor libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte_reg10.o from LIBGTE.LIB::REG10 (32 B fn + 0 B pad; 0 strict C credit)
+0x8005bc5c,func_8005BC5C,24,library,SetGeomOffset libgte.lib,,,hasm,SDK assembly routine,,
+0x8005bc7c,func_8005BC7C,12,library,SetGeomScreen libgte.lib,,,hasm,SDK assembly routine,,
+0x8005bc8c,func_8005BC8C,36,library,LocalLight libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp.o from PsyQ 4.4 LIBGTE.LIB::SMP (+0x000, 36 B; 480 B whole member incl. 12 B pad; 0 strict C credit)
+0x8005bcb0,func_8005BCB0,28,library,DpqColor libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp.o from PsyQ 4.4 LIBGTE.LIB::SMP (+0x024, 28 B; 0 strict C credit)
+0x8005bccc,func_8005BCCC,28,library,NormalColor libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp.o from PsyQ 4.4 LIBGTE.LIB::SMP (+0x040, 28 B; 0 strict C credit)
+0x8005bce8,func_8005BCE8,60,library,NormalColor3 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp.o from PsyQ 4.4 LIBGTE.LIB::SMP (+0x05C, 60 B; 0 strict C credit)
+0x8005bd24,func_8005BD24,36,library,NormalColorDpq libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp.o from PsyQ 4.4 LIBGTE.LIB::SMP (+0x098, 36 B; 0 strict C credit)
+0x8005bd48,func_8005BD48,72,library,NormalColorDpq3 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp.o from PsyQ 4.4 LIBGTE.LIB::SMP (+0x0BC, 72 B; 0 strict C credit)
+0x8005bd90,func_8005BD90,32,library,NormalColorCol libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp.o from PsyQ 4.4 LIBGTE.LIB::SMP (+0x104, 32 B; 0 strict C credit)
+0x8005bdb0,func_8005BDB0,68,library,NormalColorCol3 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp.o from PsyQ 4.4 LIBGTE.LIB::SMP (+0x124, 68 B; 0 strict C credit)
+0x8005bdf4,func_8005BDF4,40,library,ColorDpq libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp.o from PsyQ 4.4 LIBGTE.LIB::SMP (+0x168, 40 B; 0 strict C credit)
+0x8005be1c,func_8005BE1C,36,library,ColorCol libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp.o from PsyQ 4.4 LIBGTE.LIB::SMP (+0x190, 36 B; 0 strict C credit)
+0x8005be40,func_8005BE40,16,library,AverageSZ3 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp.o from PsyQ 4.4 LIBGTE.LIB::SMP (+0x1B4, 16 B; 0 strict C credit)
+0x8005be50,func_8005BE50,16,library,AverageSZ4 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp.o from PsyQ 4.4 LIBGTE.LIB::SMP (+0x1C4, 16 B + 12 B trailing pad; 0 strict C credit)
+0x8005be6c,func_8005BE6C,40,library,LightColor libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp_00.o from PsyQ 4.4 LIBGTE.LIB::SMP_00 (+0x000, 40 B; 528 B whole member incl. 4 B pad; 0 strict C credit)
+0x8005be94,func_8005BE94,40,library,DpqColorLight libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp_00.o from PsyQ 4.4 LIBGTE.LIB::SMP_00 (+0x028, 40 B; 0 strict C credit)
+0x8005bebc,func_8005BEBC,60,library,DpqColor3 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp_00.o from PsyQ 4.4 LIBGTE.LIB::SMP_00 (+0x050, 60 B; 0 strict C credit)
+0x8005bef8,func_8005BEF8,36,library,Intpl libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp_00.o from PsyQ 4.4 LIBGTE.LIB::SMP_00 (+0x08C, 36 B; 0 strict C credit)
+0x8005bf1c,func_8005BF1C,40,library,Square12 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp_00.o from PsyQ 4.4 LIBGTE.LIB::SMP_00 (+0x0B0, 40 B; 0 strict C credit)
+0x8005bf44,func_8005BF44,40,library,Square0 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp_00.o from PsyQ 4.4 LIBGTE.LIB::SMP_00 (+0x0D8, 40 B; 0 strict C credit)
+0x8005bf6c,func_8005BF6C,32,library,AverageZ3 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp_00.o from PsyQ 4.4 LIBGTE.LIB::SMP_00 (+0x100, 32 B; 0 strict C credit)
+0x8005bf8c,func_8005BF8C,36,library,AverageZ4 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp_00.o from PsyQ 4.4 LIBGTE.LIB::SMP_00 (+0x120, 36 B; 0 strict C credit)
+0x8005bfb0,func_8005BFB0,88,library,OuterProduct12 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp_00.o from PsyQ 4.4 LIBGTE.LIB::SMP_00 (+0x144, 88 B; 0 strict C credit)
+0x8005c008,func_8005C008,88,library,OuterProduct0 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte44_smp_00.o from PsyQ 4.4 LIBGTE.LIB::SMP_00 (+0x19C, 88 B; 0 strict C credit)
+0x8005c060,func_8005C060,24,library,Lzc libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte44_smp_00.o from PsyQ 4.4 LIBGTE.LIB::SMP_00 (+0x1F4, 24 B + 4 B trailing pad; 0 strict C credit)
+0x8005c07c,func_8005C07C,48,library,RotTransSV libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte44_smp_01.o from PsyQ 4.4 LIBGTE.LIB::SMP_01 (+0x000, 48 B; 256 B whole member; 0 strict C credit)
+0x8005c0ac,func_8005C0AC,56,library,SquareSS12 libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte44_smp_01.o from PsyQ 4.4 LIBGTE.LIB::SMP_01 (+0x030, 56 B; 0 strict C credit)
+0x8005c0e4,func_8005C0E4,56,library,SquareSS0 libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte44_smp_01.o from PsyQ 4.4 LIBGTE.LIB::SMP_01 (+0x068, 56 B; 0 strict C credit)
+0x8005c11c,func_8005C11C,48,library,SquareSL12 libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte44_smp_01.o from PsyQ 4.4 LIBGTE.LIB::SMP_01 (+0x0A0, 48 B; 0 strict C credit)
+0x8005c14c,func_8005C14C,48,library,SquareSL0 libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte44_smp_01.o from PsyQ 4.4 LIBGTE.LIB::SMP_01 (+0x0D0, 48 B; 0 strict C credit)
+0x8005c17c,func_8005C17C,44,library,RotTransPers libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte_smp_02.o from LIBGTE.LIB::SMP_02 (44 B fn + 4 B pad; 0 strict C credit)
+0x8005c1ac,func_8005C1AC,84,library,RotTransPers3 libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte_smp_03.o from LIBGTE.LIB::SMP_03 (84 B fn + 12 B pad; 0 strict C credit)
+0x8005c20c,func_8005C20C,40,library,RotTrans libgte.lib,,,sdkobj,SDK assembly routine,,Verified SDK object reuse: build/sdkobj/libgte_smp_04.o from LIBGTE.LIB::SMP_04 (40 B fn + 8 B pad; 0 strict C credit)
+0x8005c23c,func_8005C23C,120,library,RotTransPers4 libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte_cmb_00.o from LIBGTE.LIB::CMB_00 (120 B fn + 8 B pad; 0 strict C credit)
+0x8005c2bc,func_8005C2BC,132,library,RotNclip3 libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte_cmb_04.o from LIBGTE.LIB::CMB_04 (132 B fn + 12 B pad; 0 strict C credit)
+0x8005c34c,func_8005C34C,176,library,RotNclip4 libgte.lib,,,sdkobj,coprocessor instructions,,Verified SDK object reuse: build/sdkobj/libgte_cmb_05.o from LIBGTE.LIB::CMB_05 (176 B fn + 0 B pad; 0 strict C credit)
+0x8005c3fc,func_8005C3FC,64,library,TransposeMatrix libgte.lib,,,sdkobj,hand-written assembly (inferred),,Verified SDK object reuse: build/sdkobj/libgte_fgo_00.o from LIBGTE.LIB::FGO_00 (64 B fn + 0 B pad; 0 strict C credit)
+0x8005c43c,func_8005C43C,652,library,RotMatrix libgte.lib,,,sdkobj,hand-written assembly (inferred),,Verified SDK object reuse: build/sdkobj/libgte44_fgo_01.o from PsyQ 4.4 LIBGTE.LIB::FGO_01 (652 B fn + 4 B pad; symbolic rcossin_tbl + jump relocs; 0 strict C credit)
+0x8005c6cc,func_8005C6CC,408,library,RotMatrixX libgte.lib,,,sdkobj,hand-written assembly (inferred),,Verified SDK object reuse: build/sdkobj/libgte44_fgo_04.o from PsyQ 4.4 LIBGTE.LIB::FGO_04 (408 B fn + 8 B pad; symbolic rcossin_tbl + jump relocs; 0 strict C credit)
+0x8005c86c,func_8005C86C,408,library,RotMatrixY libgte.lib,,,sdkobj,hand-written assembly (inferred),,Verified SDK object reuse: build/sdkobj/libgte44_fgo_05.o from PsyQ 4.4 LIBGTE.LIB::FGO_05 (408 B fn + 8 B pad; symbolic rcossin_tbl + jump relocs; 0 strict C credit)
+0x8005ca0c,func_8005CA0C,408,library,RotMatrixZ libgte.lib,,,sdkobj,hand-written assembly (inferred),,Verified SDK object reuse: build/sdkobj/libgte44_fgo_06.o from PsyQ 4.4 LIBGTE.LIB::FGO_06 (408 B fn + 8 B pad; symbolic rcossin_tbl + jump relocs; 0 strict C credit)
+0x8005cbac,func_8005CBAC,372,library,ratan2 libgte.lib,func_8005CBAC.c,53,sdkobj,C candidate,1 (4.1 -O2 -G 0 -fpic / gas-2.8.1),Verified SDK object reuse: build/sdkobj/libgte44_ratan.o from PsyQ 4.4 LIBGTE.LIB::RATAN (372 B fn + 12 B pad; owns 2064 B .data @ 0x80085C60; C draft kept; 0 strict C credit)
+0x8005cd2c,func_8005CD2C,172,library,_patch_gte libgte.lib,,,hasm,SDK assembly routine,,
+0x8005cdd8,func_8005CDD8,48,library,oldbug/newnonbug libgte.lib,func_8005CDD8.c,,hasm,SDK assembly routine,,
+0x8005ce30,func_8005CE30,548,library,CdGetToc2 libcd.lib,func_8005CE30.c,63,sdkfunc,C candidate,"22 (4.3 -O2 -G 0 -mhard-float / gas-mips1; +0 B, 0 op diffs; pure s0<->s1 +0x40..+0x170 and s1<->s2 +0x188..+0x1cc; 4.1 -fpic -mhard-float 31w/0 ops)",
+0x8005d15c,func_8005D15C,12,library,DeliverEvent libapi.lib,func_8005D15C.c,,hasm,BIOS or syscall stub (assembly),,
+0x8005e3a0,func_8005E3A0,1036,library,CD_cw libcd.lib,func_8005E3A0.c,210,sdkfunc,C candidate,"24 (4.1 -O2 -G 0 -fpic -fno-expensive-optimizations / gas-mips1; +0 B, 5 op diffs incl. +0xc4 reload_cse_regs)",202 stock ASPSX at c27b450b (4.1 -O2 -G 8 -fpic; 0x80 table-offset bug)
+0x8005ea44,func_8005EA44,480,library,CD_init libcd.lib,func_8005EA44.c,81,sdkfunc,C candidate,"9 (4.1 -O2 -G 0 -fpic / gas-mips1; +0 B, 0 op diffs; all 9 diffs +0x10c..+0x1b0 are reload_cse_regs)",70 stock ASPSX at c27b450b (4.1 -O2 -G 8)
+0x8005f3e8,func_8005F3E8,496,library,CDREAD.text+0x32c libcd.lib,func_8005F3E8.c,87,sdkfunc,C candidate,"1 (4.1 -O2 -G 0 -fpic / gas-mips1; +0 B, 0 op diffs; +0xd0 reload_cse_regs move a2 a1 vs zero)",85 stock ASPSX at c27b450b (4.1 -O2 -G 0 -fpic; local ptr)
+0x8005f66c,func_8005F66C,256,library,CdRead libcd.lib,func_8005F66C.c,53,sdkfunc,C candidate,"1 (4.1 -O2 -G 0 -fpic / gas-2.8.1; +0 B, 0 op diffs; +0xe0 reload_cse_regs move a2 a1 vs zero; 16 -4 B on gas-mips1)",31 stock ASPSX at c27b450b (4.4 -O2 -G 8 -fno-schedule-insns2; local ptr)
+0x8005fa7c,func_8005FA7C,12,library,ChangeClearRCnt libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8005fcf8,func_8005FCF8,464,library,INTR.text+0x26c libetc.lib,func_8005FCF8.c,99,sdkfunc,C candidate,"27 (4.1 -O2 -G 0 -fpic / gas-mips1 isolated -4 B 19 ops; 4 +0 B at +0x16c hybrid via verify_intr_4w.py / gas-2.8.1; diagnostic cc1_no_rcse 0w/0 ops isolated)",65@f1f9aa24
+0x80060154,func_80060154,12,library,_96_remove libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8006016c,func_8006016C,12,library,ReturnFromException libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8006017c,func_8006017C,12,library,ResetEntryInt libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8006018c,func_8006018C,12,library,HookEntryInt libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8006019c,func_8006019C,60,library,setjmp libc2.lib,,,sdkobj,hand-written assembly (inferred),,Verified SDK object reuse: build/sdkobj/libc2_setjmp.o from LIBC2.LIB::SETJMP (+0x00, 60 B; 128 B whole member incl. longjmp + 8 B pad; 0 strict C credit)
+0x800601d8,func_800601D8,60,library,longjmp libc2.lib,,,sdkobj,hand-written assembly (inferred),,Verified SDK object reuse: build/sdkobj/libc2_setjmp.o from LIBC2.LIB::SETJMP (+0x3C, 60 B + 8 B trailing pad; 0 strict C credit)
+0x8006078c,OpenEvent,12,library,OpenEvent libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8006079c,EnableEvent,12,library,EnableEvent libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8006139c,CloseEvent,12,library,CloseEvent libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x800613ac,DisableEvent,12,library,DisableEvent libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8006174c,TestEvent,12,library,TestEvent libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x8006231c,func_8006231C,168,library,__SN_ENTRY_POINT libsn.lib,,,sdkobj,SDK startup,,PsyQ 4.5 LIBSN SNMAIN imported locally
+0x800623c4,func_800623C4,112,library,__main libsn.lib,func_800623C4.c,,sdkobj,SDK startup,,PsyQ 4.5 LIBSN SNMAIN imported locally
+0x80062434,func_80062434,104,library,__do_global_dtors libsn.lib,func_80062434.c,,sdkobj,SDK startup,,PsyQ 4.5 LIBSN SNMAIN imported locally
+0x8006249c,func_8006249C,12,library,InitHeap libapi.lib,,,hasm,BIOS or syscall stub (assembly),,
+0x80062544,func_80062544,1552,library,libgcc __udivmoddi4 (PsyQ 4.5 LIBSN::_UDIVMOD),func_80062544.c,,sdkobj,SDK inline-assembly macro,,"Verified SDK object reuse: build/sdkobj/libsn45_udivmoddi4.o from PsyQ 4.5 LIB/LIBSN.LIB::_UDIVMOD (GNU GCC libgcc2.c runtime; 1552 B + 256 B .rodata D_80089340; runtime draft kept; 0 strict C credit)"
+0x80062ef0,func_80062EF0,604,library,SioSyncroWrite libcomb.lib,func_80062EF0.c,50,sdkfunc,C candidate,1 (4.1 -O2 -G 0/1 -fpic / gas-mips1 & gas-2.8.1; isolated & whole-member; +0xe8 reload_cse_regs),
+0x800639f8,func_800639F8,244,library,r_sioinit libcomb.lib,func_800639F8.c,29,sdkfunc,C candidate,"12 (4.1 -O2 -G 0 -fpic / gas-mips1 & gas-2.8.1; -4 B, 7 op diffs at +0xc4 with scalar D_800D8270 & s32 SysEnqIntRP/SysDeqIntRP; void proto 5w / 3 ops +0 B at +0xd0; artificial array MEM_IN_STRUCT_P 0w diagnostic only)",5@f1f9aa24
+0x80063c84,func_80063C84,12,library,AddDrv libapi.lib,,,sdkobj,BIOS or syscall stub (assembly),,Verified SDK object reuse: build/sdkobj/libapi_a71.o from LIBAPI.LIB::A71 (12 B fn + 4 B pad; 0 strict C credit)
+0x80063c94,func_80063C94,12,library,DelDrv libapi.lib,,,sdkobj,BIOS or syscall stub (assembly),,Verified SDK object reuse: build/sdkobj/libapi_a72.o from LIBAPI.LIB::A72 (12 B fn + 4 B pad; 0 strict C credit)
+0x8006527c,func_8006527C,212,library,_padLoadActInfo libpad.lib,func_8006527C.c,5,sdkfunc,C candidate,"5 (4.1 -O2 -G 0 -fpic / gas-mips1 & gas-2.8.1: +0 B, 3 op diffs incl. +0x60 reload_cse_regs; 4.3 / gas-mips1 & 4.6 -Os / stock ASPSX: +0 B, 4 op diffs)",
+0x8006593c,func_8006593C,152,library,_padSetMainMode libpad.lib,func_8006593C.c,1,sdkfunc,C candidate,"1 (4.1 -O2 -G 0 -fpic / gas-mips1 & gas-2.8.1; +0 B, 1 op diff; +0x44 reload_cse_regs li v1 1 vs move v1 v0)",
+0x80066144,func_80066144,568,library,PadInitMtap libpad.lib,func_80066144.c,96,sdkfunc,C candidate,"64 (4.1 -O2 -G 0 -fpic -mhard-float / gas-mips1; -8 B, 31 op diffs, first +0xe4; non-volatile responseBuffer 50w/31 ops first +0x170; diagnostic cc1_no_rcse 0w/0 ops +0 B)",
+0x800663f0,func_800663F0,280,library,PADPORTM.text+0x2ac libpad.lib,func_800663F0.c,19,sdkfunc,C candidate,"19 (4.1 -O2 -G 0 -fpic / gas-mips1 & gas-2.8.1; +0 B, 3 op diffs; 49-insn body +0x38..+0xf8 100% exact; observed 56 B untouched frame gap in stripped ECOFF padportm.o frame=96 with unreferenced static res.10 vs padportd.o frame=40; original C declaration unestablished)",
+0x8006665c,func_8006665C,636,library,PADPORTM.text+0x518 libpad.lib,func_8006665C.c,101,sdkfunc,C candidate,"1 (4.1 -O2 -G 0 -fpic / gas-mips1; +0 B, 0 op diffs; +0x68 reload_cse_regs move t2 t0 vs zero)",143@f1f9aa24

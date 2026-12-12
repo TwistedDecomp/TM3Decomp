@@ -1,0 +1,19 @@
+# Curated Sony hand-asm library funcs that audit_asm_wrappers' BIOS_PAT idioms
+# can't catch (no literal table-call/syscall in the body). Evidence per line.
+# These are NOT decompilable-to-C debt (original source was asm) and NOT game code.
+# Format: func_<vram>\t<evidence>
+func_80057008	pad IRQ hook body: consumes caller's $v1 (I_MASK 0x1F801074 / JOY_STAT 0x1F801044), tail-jumps via kernel vector [0xDFFC]; not reachable by jal from any code
+func_8005704C	jumps into kernel RAM handler D_A000DFAC / loads D_A000DF80 (kseg1 low-kernel pad/card workspace)
+func_80013A90	libgte vector math: s32[3]·s16[3] 64-bit dot, manual rounded >>12 (srlv/andi/sllv/or/add carry chain); no frame, hand-scheduled
+func_80013B18	libgte vector math: s32[3]·s32[3] 64-bit dot, same manual rounded >>12 idiom
+func_80013C84	libgte vector length: 64-bit sum of squares + rounded >>12, then SIBLING j func_80013BA0 (gcc 2.7.2 cannot emit tail-jumps)
+func_80013D08	libgte vector length: 64-bit sum of squares, SIBLING j func_80013C00 with 64-bit value in $a0:$a1
+func_8005BA2C	libgte matrix scale: packed s16 pair × s32 >>12 repack over $a0[0..], factors from $a1[0..8]
+func_8005C43C	libgte RotMatrix(SVECTOR*,MATRIX*): lh angles, andi 0xFFF 4096-step, sin table D_80081C60
+func_8005C6CC	libgte RotMatrixX-family: scalar angle andi 0xFFF + sin table D_80081C60, $t7-$t9/$24/$25 no-frame hand scheduling
+func_8005C86C	libgte RotMatrix-family sibling (same shape as func_8005C6CC)
+func_8005CA0C	libgte RotMatrix-family sibling (same shape as func_8005C6CC)
+func_8005CBAC	libgte ratan2-shaped: quadrant sign normalization of two args ($a2/$a3 sign flags + negu) before table work
+func_8005CE30	Sony lib glue: jals libgpu-internal func_8005A4EC (adj GPU_cw) + libcd-internal func_8005D2F0/func_8005D588; lib-block region
+func_8005D778	libcd CdIntToPos by idiom: +150 sector lead-in, magic-mult /75 (0x1B4E81B5>>35) /60 /10 BCD digit split
+func_8006231C	boot/reinit crt0: BSS clear D_80089AB8..D_800D8CC8 loop, SETS $sp from D_80087B38, kseg mask — not compiler-emittable

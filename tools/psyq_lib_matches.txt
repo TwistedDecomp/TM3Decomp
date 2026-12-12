@@ -1,0 +1,338 @@
+# TM3 function, matching PsyQ symbol, archive. Later sections identify additional SDK versions.
+# These are Sony SDK library code, NOT game source — do not decompile as game code.
+# Historical relocation-masked matches. See docs/reference_audit.csv for C comparisons.
+func_8005650C	SwEnterCriticalSection	libapi.lib
+func_8005652C	SwExitCriticalSection	libapi.lib
+func_8005654C	open	libapi.lib
+func_8005655C	read	libapi.lib
+func_8005656C	write	libapi.lib
+func_8005657C	close	libapi.lib
+func_8005658C	Krom2RawAdd	libapi.lib
+func_8005663C	memchr	libc2.lib
+func_8005671C	memmove	libc2.lib
+func_8005692C	strlen	libc2.lib
+func_800569EC	_card_write	libcard.lib
+func_800569FC	_card_read	libcard.lib
+func_80056A0C	_new_card	libcard.lib
+func_80056A1C	_card_status	libcard.lib
+func_80056AFC	EnterCriticalSection	libapi.lib
+func_80056B0C	ExitCriticalSection	libapi.lib
+func_80056B1C	ChangeClearPAD	libapi.lib
+func_80056B2C	SetInitPadFlag	libapi.lib	# recovered src/api/pad.c VERSION >= 37; exact PsyQ 4.4 PAD member
+func_80056B38	ReadInitPadFlag	libapi.lib
+func_80056B48	PAD_init	libapi.lib
+func_80056BD8	InitPAD	libapi.lib
+func_80056E3C	StartPAD2	libapi.lib
+func_80056E4C	StopPAD2	libapi.lib
+func_80056E6C	SysEnqIntRP	libapi.lib
+func_80056E7C	SysDeqIntRP	libapi.lib
+func_80056E8C	EnablePAD	libapi.lib	# disambiguated by recovered LIBAPI 4.1 PATCH source and target global
+func_80056EA0	DisablePAD	libapi.lib	# disambiguated by recovered LIBAPI 4.1 PATCH source and target global
+func_80056EB4	_patch_pad	libapi.lib	# recovered LIBAPI 4.1 PATCH assembly
+func_80056F2C	FlushCache	libapi.lib
+func_80056FAC	InitCARD2	libcard.lib
+func_80056FBC	StartCARD2	libcard.lib
+func_80056FCC	StopCARD2	libcard.lib
+func_80056FDC	_patch_wait	libcard.lib	# recovered LIBCARD 4.1/4.3/4.4/4.6 PATCH assembly fragment
+func_80057008	_check_dsr	libcard.lib	# recovered LIBCARD 4.1/4.3/4.4/4.6 PATCH assembly fragment
+func_8005704C	_dsr_start/_wait_start	libcard.lib	# adjacent recovered PATCH fragments; final nop is alignment
+func_80057074	_patch_card	libcard.lib	# recovered LIBCARD 4.1/4.3/4.4/4.6 PATCH assembly
+func_80057108	_patch_card2	libcard.lib	# recovered LIBCARD 4.1/4.3/4.4/4.6 PATCH assembly
+func_80057178	_copy_memcard_patch	libcard.lib	# recovered LIBCARD 4.1/4.3/4.4/4.6 PATCH assembly
+func_800574CC	ResetGraph	libgpu.lib
+func_80057640	SetGraphDebug	libgpu.lib
+func_80057E3C	DrawOTag	libgpu.lib
+func_80058078	PutDispEnv	libgpu.lib
+func_8005A248	MoveImage2	libgpu.lib
+func_8005A4DC	GPU_cw	libapi.lib
+func_8005A4EC	printf	libc2.lib
+func_8005A52C	prnt	libc2.lib
+func_8005ABCC	_putchar	libc2.lib
+func_8005ACC8	_putchar_flash	libc2.lib
+func_8005AD04	putchar	libc2.lib
+func_8005B21C	SquareRoot0	libgte.lib
+func_8005B2AC	SquareRoot12	libgte.lib
+func_8005B34C	MulMatrix0	libgte.lib
+func_8005B45C	CompMatrix	libgte.lib
+func_8005B5BC	ApplyMatrixLV	libgte.lib
+func_8005B86C	MulMatrix	libgte.lib
+func_8005B97C	ApplyMatrix	libgte.lib
+func_8005B9CC	ApplyMatrixSV	libgte.lib
+func_8005BA2C	ScaleMatrix	libgte.lib
+func_8005BB6C	SetRotMatrix	libgte.lib
+func_8005BB9C	SetLightMatrix	libgte.lib
+func_8005BBCC	SetColorMatrix	libgte.lib
+func_8005BBFC	SetTransMatrix	libgte.lib
+func_8005BC1C	ReadGeomOffset	libgte.lib
+func_8005BC3C	SetBackColor	libgte.lib
+func_8005BC5C	SetGeomOffset	libgte.lib
+func_8005BC7C	SetGeomScreen	libgte.lib
+func_8005BC8C	LocalLight	libgte.lib
+func_8005BCB0	DpqColor	libgte.lib
+func_8005BCCC	NormalColor	libgte.lib
+func_8005BCE8	NormalColor3	libgte.lib
+func_8005BD24	NormalColorDpq	libgte.lib
+func_8005BD48	NormalColorDpq3	libgte.lib
+func_8005BD90	NormalColorCol	libgte.lib
+func_8005BDB0	NormalColorCol3	libgte.lib
+func_8005BDF4	ColorDpq	libgte.lib
+func_8005BE1C	ColorCol	libgte.lib
+func_8005BE40	AverageSZ3	libgte.lib
+func_8005BE50	AverageSZ4	libgte.lib
+func_8005BE6C	LightColor	libgte.lib
+func_8005BE94	DpqColorLight	libgte.lib
+func_8005BEBC	DpqColor3	libgte.lib
+func_8005BEF8	Intpl	libgte.lib
+func_8005BF1C	Square12	libgte.lib
+func_8005BF44	Square0	libgte.lib
+func_8005BF6C	AverageZ3	libgte.lib
+func_8005BF8C	AverageZ4	libgte.lib
+func_8005BFB0	OuterProduct12	libgte.lib
+func_8005C008	OuterProduct0	libgte.lib
+func_8005C060	Lzc	libgte.lib
+func_8005C07C	RotTransSV	libgte.lib
+func_8005C0AC	SquareSS12	libgte.lib
+func_8005C0E4	SquareSS0	libgte.lib
+func_8005C11C	SquareSL12	libgte.lib
+func_8005C14C	SquareSL0	libgte.lib
+func_8005C17C	RotTransPers	libgte.lib
+func_8005C1AC	RotTransPers3	libgte.lib
+func_8005C23C	RotTransPers4	libgte.lib
+func_8005C2BC	RotNclip3	libgte.lib
+func_8005C34C	RotNclip4	libgte.lib
+func_8005C3FC	TransposeMatrix	libgte.lib
+func_8005D15C	DeliverEvent	libapi.lib
+func_8005D16C	CdStatus	libcd.lib	# AMBIGUOUS accessor `return (u8)D_80086508`; disambiguated to libcd by the global (prior GetGraphDebug/libgpu was glob-order noise) — see psyq_inventory.txt
+func_8005D318	CdControl	libcd.lib
+func_8005D454	CdControlF	libcd.lib
+func_8005DE58	CD_sync	libcd.lib
+func_8005E0D8	CD_ready	libcd.lib
+func_8005E3A0	CD_cw	libcd.lib
+func_8005E9F8	CD_initintr	libcd.lib
+func_8005EA44	CD_init	libcd.lib
+func_8005EC24	CD_datasync	libcd.lib
+func_8005FA7C	ChangeClearRCnt	libapi.lib
+func_8006016C	ReturnFromException	libapi.lib
+func_8006017C	ResetEntryInt	libapi.lib
+func_8006018C	HookEntryInt	libapi.lib
+func_8006078C	OpenEvent	libapi.lib
+func_8006079C	EnableEvent	libapi.lib
+func_80060BEC	_spu_FiDMA	libspu.lib
+func_80060CA8	_spu_Fr_	libspu.lib
+func_80060D50	_spu_t	libspu.lib
+func_800610FC	_spu_FsetRXXa	libspu.lib
+func_80061284	_spu_Fw1ts	libspu.lib
+func_8006131C	SpuQuit	libspu.lib
+func_800613BC	SpuSetKey	libspu.lib
+func_8006157C	SpuSetKeyOnWithAttr	libspu.lib
+func_800615AC	SpuWrite	libspu.lib
+func_8006166C	SpuSetTransferMode	libspu.lib
+func_8006169C	SpuIsTransferCompleted	libspu.lib
+func_8006174C	TestEvent	libapi.lib
+func_8006175C	SpuRGetAllKeysStatus	libspu.lib
+func_80061830	SpuGetAllKeysStatus	libspu.lib
+func_800618BC	SpuSetVoiceVolume	libspu.lib
+func_8006193C	SpuSetVoicePitch	libspu.lib
+func_800619AC	SpuSetVoiceAttr	libspu.lib
+func_8006249C	InitHeap	libapi.lib
+func_80063C84	AddDrv	libapi.lib
+# Exact PsyQ 4.4 PADMAIN function subranges; see docs/pad_sdk_object_reuse.csv.
+func_80064164	PadEnableCom	libpad.lib
+func_8006427C	_padSetVsyncParam	libpad.lib
+func_800642A8	PADMAIN.text+0x144	libpad.lib
+func_80064310	_padIntPad	libpad.lib
+func_800644A0	_padChkVsync	libpad.lib
+func_800644B4	PadStartCom	libpad.lib
+func_80064580	_padStopCom	libpad.lib
+func_800649E8	_padSioRW	libpad.lib
+func_80064BF8	_padSioRW2	libpad.lib
+func_80064E70	_padClrIntSio0	libpad.lib
+func_80064F00	_padWaitRXready	libpad.lib
+
+# PsyQ 4.4 archive matches after resolving all relocations over the TM3 range.
+# Offsets on local routines are relative to the named member's text start.
+func_8005B194	InitGeom	libgte.lib
+func_8005B71C	PushMatrix	libgte.lib
+func_8005B7C0	PopMatrix	libgte.lib
+func_8005CE0C	CdGetToc	libcd.lib
+func_8005CE30	CdGetToc2	libcd.lib
+func_8005D234	CdSetDebug	libcd.lib
+func_8005D2F0	CdSyncCallback	libcd.lib
+func_8005D304	CdReadyCallback	libcd.lib
+func_8005D588	CdControlB	libcd.lib
+func_8005C43C	RotMatrix	libgte.lib
+func_8005C6CC	RotMatrixX	libgte.lib
+func_8005C86C	RotMatrixY	libgte.lib
+func_8005CA0C	RotMatrixZ	libgte.lib
+func_8005CBAC	ratan2	libgte.lib
+func_8005CD2C	_patch_gte	libgte.lib
+func_80060010	ResetCallback+0x584	libetc.lib
+func_800600B0	ResetCallback+0x624	libetc.lib
+func_800623C4	__main	libsn.lib
+func_80062434	__do_global_dtors	libsn.lib
+
+# Complete relocation-free archive text sections compared with retail.
+func_80056E2C	InitPAD2	libapi.lib
+func_80056E5C	PAD_init2	libapi.lib
+func_8006019C	setjmp	libc2.lib
+func_800601D8	longjmp	libc2.lib
+func_8006139C	CloseEvent	libapi.lib
+func_800613AC	DisableEvent	libapi.lib
+func_8005C20C	RotTrans	libgte.lib
+func_80063C94	DelDrv	libapi.lib
+
+# Full self-contained text members linked at retail addresses with PSYLINK 2.60.
+func_8005659C	bzero	libc2.lib
+func_800566DC	memcpy	libc2.lib
+func_8005678C	memset	libc2.lib
+func_8005686C	strcmp	libc2.lib
+func_800568DC	strcpy	libc2.lib
+func_8005696C	strncmp	libc2.lib
+func_8005AE2C	GetTPage	libgpu.lib
+func_8005AE6C	GetClut	libgpu.lib
+func_8005AE8C	SetSemiTrans	libgpu.lib
+func_8005AEBC	SetShadeTex	libgpu.lib
+func_8005AEEC	SetPolyF3	libgpu.lib
+func_8005AF0C	SetPolyF4	libgpu.lib
+func_8005AF2C	SetPolyFT4	libgpu.lib
+func_8005AF4C	SetPolyG4	libgpu.lib
+func_8005AF6C	SetPolyGT4	libgpu.lib
+func_8005AF8C	SetSprt	libgpu.lib
+func_8005AFAC	SetTile	libgpu.lib
+func_8005AFCC	SetLineG2	libgpu.lib
+func_8005AFEC	SetDrawTPage	libgpu.lib
+# Stock PSYLINK reproduces the complete members with their imports resolved.
+func_800567BC	strcat	libc2.lib
+func_800612EC	_SpuDataCallback	libspu.lib
+# Runtime Library 4.1, LIBSPU member S_N2P. Stock PSYLINK 2.60 matched
+# all 752 bytes at 0x80061FAC, including two relocations and four padding bytes.
+func_80061FAC	_spu_2pitch	libspu.lib
+func_80062038	_spu_note2pitch	libspu.lib
+func_80062170	_spu_pitch2note	libspu.lib
+
+# Runtime Library 4.1, complete PSYLINK-relocated member text. See docs/BUILD.md.
+func_8005668C	bcmp	libc.lib
+func_8005722C	LoadTPage	libgpu.lib
+func_80057314	LoadClut	libgpu.lib
+func_80057378	LoadClut2	libgpu.lib
+func_800573DC	SetDefDrawEnv	libgpu.lib
+func_80057490	SetDefDispEnv	libgpu.lib
+func_8005B01C	rsin	libgte.lib
+func_8005B058	sin_1	libgte.lib
+func_8005B0EC	rcos	libgte.lib
+func_8006229C	SpuSetCommonMasterVolume	libspu.lib
+func_800622BC	SpuSetCommonCDVolume	libspu.lib
+func_800622DC	SpuSetCommonCDMix	libspu.lib
+
+# Complete member text verified using tools/verify_sdk_text.py. Section origins and imports
+# are recorded in docs/BUILD.md.
+# Runtime Library 4.1
+func_800565CC	toupper	libc2.lib
+func_80056600	tolower	libc2.lib
+func_8005F05C	puts	libc2.lib
+func_800605DC	SetVideoMode	libetc.lib
+func_800605F0	GetVideoMode	libetc.lib
+# Runtime Library 4.4
+func_80067454	setRC2wait	libpad.lib
+func_80067474	chkRC2wait	libpad.lib
+
+# Runtime Library 4.1, complete CDREAD text; offsets identify unexported routines.
+func_8005F0BC	CDREAD.text+0x0	libcd.lib
+func_8005F31C	CDREAD.text+0x260	libcd.lib
+func_8005F3E8	CDREAD.text+0x32c	libcd.lib
+func_8005F5D8	CdReadBreak	libcd.lib
+func_8005F66C	CdRead	libcd.lib
+func_8005F76C	CdReadSync	libcd.lib
+func_8005F834	CdReadCallback	libcd.lib
+func_8005F848	CdReadMode	libcd.lib
+
+# Runtime Library 4.4, complete PADCMD text; offsets identify unexported routines.
+func_80064F34	_padSetAct	libpad.lib
+func_80064F40	_padSetCmd	libpad.lib
+func_80064F50	_padSendAtLoadInfo	libpad.lib
+func_80064FD4	_padRecvAtLoadInfo	libpad.lib
+func_80065244	_padGetActSize	libpad.lib
+func_8006527C	_padLoadActInfo	libpad.lib
+func_80065350	sendAtLoadAct	libpad.lib
+func_800653F8	recvAtLoadAct	libpad.lib
+func_800657F0	_padSetActAlign	libpad.lib
+func_80065858	PADCMD.text+0x924	libpad.lib
+func_80065874	PADCMD.text+0x940	libpad.lib
+func_8006593C	_padSetMainMode	libpad.lib
+func_800659D4	sendAtMainMode	libpad.lib
+func_80065A28	recvAtMainMode	libpad.lib
+func_80065A88	_padCmdParaMode	libpad.lib
+func_80065AA8	PADCMD.text+0xb74	libpad.lib
+func_80065ABC	PADCMD.text+0xb88	libpad.lib
+func_80065ADC	PADCMD.text+0xba8	libpad.lib
+func_80065AFC	PADCMD.text+0xbc8	libpad.lib
+func_80065B1C	PADCMD.text+0xbe8	libpad.lib
+
+# Runtime Library 4.1 LIBSPU/SPU full-member PSYLINK match at 0x800607AC.
+func_800607AC	_spu_init	libspu.lib
+func_80060A2C	SPU.text+0x280	libspu.lib
+func_80060FD0	_spu_Fw	libspu.lib
+func_80061054	_spu_Fr	libspu.lib
+func_800610B8	_spu_FsetRXX	libspu.lib
+func_800611A0	_spu_FgetRXXa	libspu.lib
+func_800611DC	_spu_FsetPCR	libspu.lib
+func_80061234	SPU.text+0xa88	libspu.lib
+func_8006125C	SPU.text+0xab0	libspu.lib
+
+# Complete Sony LIBSPU members linked in docs/spu_sdk_members.csv.
+func_8006060C	SpuInit	libspu.lib
+func_8006062C	_SpuInit	libspu.lib
+func_80060714	SpuStart	libspu.lib
+func_8006160C	SpuSetTransferStartAddr	libspu.lib
+
+# Runtime Library 4.4 LIBPAD full-member matches in docs/pad_sdk_members.csv.
+func_80063CA4	PadChkVsync	libpad.lib
+func_80063CC4	PadStartCom	libpad.lib
+func_80063CE4	PadStopCom	libpad.lib
+func_80063D04	PadChkMtap	libpad.lib
+func_80063D50	PadGetState	libpad.lib
+func_80063E1C	PadInfoMode	libpad.lib
+func_80063F14	PadInfoAct	libpad.lib
+func_80063FE8	PadInfoComb	libpad.lib
+func_80064090	PadSetActAlign	libpad.lib
+func_800640C8	PadSetMainMode	libpad.lib
+func_80064110	PadSetAct	libpad.lib
+func_80066144	PadInitMtap	libpad.lib
+func_8006637C	PADPORTM.text+0x238	libpad.lib
+func_800663F0	PADPORTM.text+0x2ac	libpad.lib
+func_80066508	PADPORTM.text+0x3c4	libpad.lib
+func_8006654C	PADPORTM.text+0x408	libpad.lib
+func_8006665C	PADPORTM.text+0x518	libpad.lib
+func_800668D8	PADPORTM.text+0x794	libpad.lib
+func_80066954	PADPORTM.text+0x810	libpad.lib
+func_800669C4	_padInitMtapSeq	libpad.lib
+func_800669F8	PADSEQM.text+0x34	libpad.lib
+func_80066C68	PADSEQM.text+0x2a4	libpad.lib
+func_80067050	_mtapFailAuto	libpad.lib
+func_8006739C	PADSEQM.text+0x9d8	libpad.lib
+
+# Complete Sony LIBETC members linked in docs/etc_sdk_members.csv.
+func_8005F86C	VSync	libetc.lib
+func_8005F9E4	VSYNC.text+0x178	libetc.lib
+func_8005FA8C	ResetCallback	libetc.lib
+func_8005FABC	InterruptCallback	libetc.lib
+func_8005FAEC	DMACallback	libetc.lib
+func_8005FB1C	VSyncCallback	libetc.lib
+func_8005FB50	VSyncCallbacks	libetc.lib
+func_8005FB80	StopCallback	libetc.lib
+func_8005FBB0	RestartCallback	libetc.lib
+func_8005FBE0	CheckCallback	libetc.lib
+func_8005FBF0	GetIntrMask	libetc.lib
+func_8005FC08	SetIntrMask	libetc.lib
+func_8005FC20	INTR.text+0x194	libetc.lib
+func_8005FCF8	INTR.text+0x26c	libetc.lib
+func_8005FEC8	INTR.text+0x43c	libetc.lib
+func_80060128	INTR.text+0x69c	libetc.lib
+func_8006021C	startIntrVSync	libetc.lib
+func_80060274	INTR_VB.text+0x58	libetc.lib
+func_800602E0	INTR_VB.text+0xc4	libetc.lib
+func_8006030C	INTR_VB.text+0xf0	libetc.lib
+func_8006033C	startIntrDMA	libetc.lib
+func_80060388	INTR_DMA.text+0x4c	libetc.lib
+func_80060508	INTR_DMA.text+0x1cc	libetc.lib
+func_800605B4	INTR_DMA.text+0x278	libetc.lib

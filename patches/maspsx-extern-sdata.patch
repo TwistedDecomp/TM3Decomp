@@ -1,0 +1,714 @@
+diff --git a/maspsx.py b/maspsx.py
+index 121d7d1..1d173cb 100644
+--- a/maspsx.py
++++ b/maspsx.py
+@@ -59,6 +59,14 @@ def main() -> None:
+     parser.add_argument("--force-stdin", action="store_true")
+     parser.add_argument("--use-comm-section", action="store_true")
+     parser.add_argument("--use-comm-for-lcomm", action="store_true")
++    # Local patch (TM3 decomp): scope sdata classification to symbols whose
++    # actual address falls in a given range.
++    parser.add_argument("--sdata-range", default=None,
++                        help="HEX_START..HEX_END (e.g. 0x80087C7C..0x800AF800)")
++    parser.add_argument("--syms-file", default=None,
++                        help="path to a 'NAME = HEX_ADDR;' symbols file")
++    parser.add_argument("--log-sdata-filter", action="store_true",
++                        help="log symbols filtered out by sdata range to stderr")
+     # decomp.me debugging
+     parser.add_argument("--print-output", action="store_true")
+     parser.add_argument("--print-input", action="store_true")
+@@ -145,6 +153,26 @@ def main() -> None:
+         use_comm_section=args.use_comm_section,
+         use_comm_for_lcomm=args.use_comm_for_lcomm,
+     )
++
++    sdata_range = None
++    if args.sdata_range:
++        a, b = args.sdata_range.split("..")
++        sdata_range = (int(a, 0), int(b, 0))
++
++    sym_addrs = {}
++    if args.syms_file:
++        import re as _re
++        pat = _re.compile(r"^\s*(\w+)\s*=\s*(0x[0-9A-Fa-f]+|\d+)\s*;")
++        with open(args.syms_file, "r", encoding="utf") as f:
++            for line in f:
++                m = pat.match(line)
++                if m:
++                    sym_addrs[m.group(1)] = int(m.group(2), 0)
++
++    maspsx_processor.sdata_range = sdata_range
++    maspsx_processor.sym_addrs = sym_addrs
++    maspsx_processor._log_sdata_filter = args.log_sdata_filter
++
+     try:
+         out_lines = maspsx_processor.process_lines()
+     except Exception as err:
+diff --git a/maspsx/__init__.py b/maspsx/__init__.py
+index 6ff7f7f..a383fb9 100644
+--- a/maspsx/__init__.py
++++ b/maspsx/__init__.py
+@@ -466,6 +466,49 @@ class MaspsxProcessor:
+ 
+             if line.startswith(".extern"):
+                 in_sdata = False
++                # cc1 emits `.extern SYM, size` for known-size externs. When
++                # size <= sdata_limit, GAS will treat the symbol as small-data
++                # and emit `lw rt, %gp_rel(SYM)($gp)` (1 instruction). Without
++                # tracking these as sdata_entries, the load-delay nop check
++                # in _handle_nop_before_next_instruction wrongly assumes a
++                # 2-insn lui+lw expansion and skips the nop — producing one
++                # fewer instruction than the original Psy-Q toolchain.
++                # Local patch (TM3 decomp): add small externs to sdata_entries
++                # — but when --sdata-range/--syms-file is supplied, only if
++                # the symbol's actual address falls in the configured sdata
++                # range. aspsx-2.5x classified by section, not just size;
++                # symbols smaller than G but living in .data/.bss were emitted
++                # as `lui+lw %lo`, not gp-relative. Symbols that fail the
++                # filter get added to `_no_sdata_syms` so the second pass
++                # (process_lines) can rewrite `.extern X, size` → `.extern X`,
++                # which prevents GAS from applying its own size heuristic.
++                if self.sdata_limit > 0:
++                    parts = line[len(".extern"):].strip().split(",")
++                    if len(parts) == 2:
++                        try:
++                            sym = parts[0].strip()
++                            size = int(parts[1].strip())
++                            if 0 < size <= self.sdata_limit:
++                                in_range = True
++                                rng = getattr(self, "sdata_range", None)
++                                addrs = getattr(self, "sym_addrs", None)
++                                if rng is not None and addrs is not None:
++                                    addr = addrs.get(sym)
++                                    if addr is None or not (rng[0] <= addr < rng[1]):
++                                        in_range = False
++                                        if not hasattr(self, "_no_sdata_syms"):
++                                            self._no_sdata_syms = set()
++                                        self._no_sdata_syms.add(sym)
++                                        if getattr(self, "_log_sdata_filter", False):
++                                            import sys as _sys
++                                            astr = "?" if addr is None else f"0x{addr:08X}"
++                                            _sys.stderr.write(
++                                                f"MASPSX: skip-sdata {sym}={astr}\n"
++                                            )
++                                if in_range:
++                                    self.sdata_entries[sym] = size
++                        except ValueError:
++                            pass
+                 continue
+ 
+             if line.startswith(".comm") or line.startswith(".lcomm"):
+@@ -588,8 +631,501 @@ class MaspsxProcessor:
+                     ]
+                 )
+ 
++        # TM3-decomp local: schedule simple insns into jr $ra delay slots,
++        # mimicking Psy-Q aspsx. Specifically rewrites:
++        #   la $rt, SYM      ->  lui $rt, %hi(SYM)
++        #   j $31                j $31
++        #   nop  # DEBUG          addiu $rt, $rt, %lo(SYM)
++        # and similar patterns where the instruction before `j $31` doesn't
++        # read $31 / isn't a control-flow instruction.
++        res = self._schedule_jr_delay_slots(res)
++        res = self._schedule_jal_delay_slots(res)
++        res = self._expand_remaining_la(res)
++        res = self._hoist_arg_setup_before_sw_ra(res)
++        res = self._chain_consecutive_zero_args(res)
++
+         return res
+ 
++    def _schedule_jal_delay_slots(self, res):
++        """
++        ASPSX 2.5x splits `la $aN, SYM` preceding a `jal F` into
++        `lui $aN, %hi(SYM)` (kept before jal) + `addiu $aN, $aN, %lo(SYM)`
++        (placed in the jal delay slot). Modern gcc-2.7.2-psx emits the
++        full la before the jal and a nop in the delay slot.
++        """
++        out = []
++        i = 0
++        n = len(res)
++        while i < n:
++            line = res[i]
++            if (i + 1 < n and out
++                and re.match(r'\s*jal\s+\S+', strip_comments(line))
++                and res[i+1].startswith('nop  # DEBUG: branch/jump')):
++                prev_idx = len(out) - 1
++                while prev_idx >= 0 and not is_instruction(
++                    out[prev_idx], ignore_nop=True, ignore_set=True, ignore_label=True
++                ):
++                    prev_idx -= 1
++                if prev_idx < 0:
++                    out.append(line)
++                    i += 1
++                    continue
++                prev = out[prev_idx]
++                stripped = strip_comments(prev)
++                m = re.match(r'la\s+(\$[a-z0-9]+),\s*(\S.*)$', stripped)
++                if m:
++                    rt, sym = m.group(1), m.group(2).strip()
++                    out[prev_idx] = f"lui\t{rt},%hi({sym})"
++                    out.append(line)  # jal F
++                    out.append(f"addiu\t{rt},{rt},%lo({sym})")
++                    i += 2  # skip the maspsx-injected nop
++                    continue
++            out.append(line)
++            i += 1
++        return out
++
++    def _expand_remaining_la(self, res):
++        """
++        Any `la $rt, SYM` that wasn't consumed by `_schedule_jr_delay_slots`
++        Pattern 1 (jr-delay-slot fold) gets expanded here to
++        `lui $rt, %hi(SYM); addiu $rt, $rt, %lo(SYM)`.
++
++        ASPSX 2.5x with gp_allow_la=False (versions <2.80) always uses the
++        explicit lui+addiu form for la, even when SYM is sdata. Without
++        this expansion, GAS would see the bare `la` and pick gp_rel for
++        sdata symbols (one-insn `addiu $rt, $gp, %gp_rel(SYM)`), which
++        doesn't match the original toolchain.
++        """
++        if self.gp_allow_la:
++            return res
++        out = []
++        la_pat = re.compile(r'\s*la\s+(\$[a-z0-9]+),\s*(\S.*)$')
++        for line in res:
++            s = strip_comments(line)
++            m = la_pat.match(s)
++            if m:
++                rt, sym = m.group(1), m.group(2).strip()
++                out.append(f"lui\t{rt},%hi({sym})")
++                out.append(f"addiu\t{rt},{rt},%lo({sym})")
++            else:
++                out.append(line)
++        return out
++
++    def _chain_consecutive_zero_args(self, res):
++        """
++        ASPSX 2.5x rewrites duplicate-value arg loads (zero or constant)
++        to chain from a previously-loaded arg register. Same numerical
++        effect, different encoding.
++
++        Example (gcc emits parallel zero loads):
++            addu $a0, $zero, $zero
++            addu $a1, $zero, $zero
++            sw $ra, K($sp)
++            jal func
++            addu $a2, $zero, $zero      (delay slot)
++
++        ASPSX form (chained from first $a0):
++            addu $a0, $zero, $zero
++            addu $a1, $a0,   $zero
++            sw $ra, K($sp)
++            jal func
++            addu $a2, $a0,   $zero      (delay slot)
++
++        The chain holds across sw/jal/control-flow as long as the chain
++        source register isn't overwritten.
++        """
++        arg_regs = {"$4", "$5", "$6", "$7", "$a0", "$a1", "$a2", "$a3"}
++        zero_regs = {"$zero", "$0"}
++        zero_pat = re.compile(
++            r'\s*addu\s+(\$[a-z0-9]+),\s*(\$[a-z0-9]+),\s*(\$[a-z0-9]+)\s*$'
++        )
++        addiu_pat = re.compile(
++            r'\s*addiu\s+(\$[a-z0-9]+),\s*(\$[a-z0-9]+),\s*(-?(?:0x)?[0-9A-Fa-f]+)\s*$'
++        )
++        li_pat = re.compile(
++            r'\s*li\s+(\$[a-z0-9]+),\s*(-?(?:0x)?[0-9A-Fa-f]+)\s*$'
++        )
++        # Pattern that writes to a register (extracts dest, first operand
++        # if it's a single-dest insn). Used to detect chain_src clobber.
++        write_pat = re.compile(r'\s*[a-z]+\s+(\$[a-z0-9]+)')
++        out = []
++        # Map arg-reg -> integer value last loaded (for const-chain).
++        # `chain_src` is the canonical zero-source register (first arg
++        # zero-loaded), used for chaining further zero loads.
++        arg_value = {}
++        chain_src = None
++
++        def parse_int(s):
++            try:
++                return int(s, 0)
++            except ValueError:
++                return None
++
++        # Track non-arg regs ($v0/$v1/$t0..$t9) that hold integer constants —
++        # the chain peephole uses these as candidate sources when an arg reg
++        # is being loaded with the same value (e.g. `li v0,1; ... ; li a2,1`
++        # rewrites the second to `addu a2, v0, $zero`).
++        non_arg_value = {}
++        for line in res:
++            s = strip_comments(line)
++            # Zero load via addu: addu $aN, $0, $0
++            m = zero_pat.match(s)
++            if m:
++                d, s1, s2 = m.group(1), m.group(2), m.group(3)
++                if d in arg_regs and s1 in zero_regs and s2 in zero_regs:
++                    if chain_src is not None and chain_src != d:
++                        out.append(f"addu\t{d},{chain_src},$zero")
++                        arg_value[d] = 0
++                        continue
++                    chain_src = d
++                    arg_value[d] = 0
++                    out.append(line)
++                    continue
++            # Const load via addiu: addiu $aN, $zero, K
++            m = addiu_pat.match(s)
++            if m:
++                d, s1, k = m.group(1), m.group(2), m.group(3)
++                if s1 in zero_regs:
++                    val = parse_int(k)
++                    if val is not None:
++                        if d in arg_regs:
++                            # Look for same-value already in another reg.
++                            # Prefer non-arg sources ($v0/$v1) over arg-arg
++                            # chains — matches ASPSX 2.5x behaviour where
++                            # a non-arg materialised const is the canonical
++                            # chain source even when an arg reg also holds
++                            # the value (e.g. call5_80054f60 chains $a2
++                            # from $v0, not from $a0=$v0=1).
++                            same_reg = None
++                            for r, v in non_arg_value.items():
++                                if v == val and r != d:
++                                    same_reg = r
++                                    break
++                            if same_reg is None:
++                                for r, v in arg_value.items():
++                                    if v == val and r != d:
++                                        same_reg = r
++                                        break
++                            if same_reg is not None:
++                                out.append(f"addu\t{d},{same_reg},$zero")
++                                arg_value[d] = val
++                                continue
++                            arg_value[d] = val
++                            if val == 0 and chain_src is None:
++                                chain_src = d
++                            out.append(line)
++                            continue
++                        else:
++                            # Non-arg reg: track value so a later arg load
++                            # of the same const can chain from it.
++                            non_arg_value[d] = val
++                            out.append(line)
++                            continue
++            # Const load via li pseudo
++            m = li_pat.match(s)
++            if m:
++                d, k = m.group(1), m.group(2)
++                val = parse_int(k)
++                if val is not None:
++                    if d in arg_regs:
++                        # Prefer non-arg sources (see addiu branch).
++                        same_reg = None
++                        for r, v in non_arg_value.items():
++                            if v == val and r != d:
++                                same_reg = r
++                                break
++                        if same_reg is None:
++                            for r, v in arg_value.items():
++                                if v == val and r != d:
++                                    same_reg = r
++                                    break
++                        if same_reg is not None:
++                            out.append(f"addu\t{d},{same_reg},$zero")
++                            arg_value[d] = val
++                            continue
++                        arg_value[d] = val
++                        if val == 0 and chain_src is None:
++                            chain_src = d
++                        out.append(line)
++                        continue
++                    else:
++                        non_arg_value[d] = val
++                        out.append(line)
++                        continue
++            # Detect writes to tracked arg regs and invalidate.
++            wm = write_pat.match(s)
++            if wm:
++                wr = wm.group(1)
++                if wr in arg_value:
++                    del arg_value[wr]
++                if wr in non_arg_value:
++                    del non_arg_value[wr]
++                if chain_src == wr:
++                    chain_src = None
++            out.append(line)
++        return out
++
++    def _hoist_arg_setup_before_sw_ra(self, res):
++        """
++        ASPSX 2.5x emits arg-register setup that depends on non-arg sources
++        (constants, zero, in-place modifications) BEFORE the prologue store
++        `sw $ra, K($sp)`. Modern gcc-2.7.2-psx emits the prologue first.
++        This peephole reorders to match.
++
++        Triggers on `addiu $sp, $sp, -K` followed by `sw $ra, K($sp)`.
++        Hoists immediately-following arg-write instructions to before sw $ra
++        if eligible. Eligibility:
++          - addiu $aN, $zero, K           (load constant into arg)
++          - addu $aN, $zero, $zero        (zero into arg)
++          - addu $aN, $aN, $aM            (in-place arg modify)
++          - addu $aN, $aM, $aN            (in-place arg modify, swapped)
++          - addu $aN, $rs, $zero          where $rs was just hoisted (chain)
++        Does NOT hoist `addu $aN, $aM, $zero` for unmodified caller-arg $aM
++        — those stay after sw $ra (matching gcc default).
++        """
++        arg_regs = {"$4", "$5", "$6", "$7", "$a0", "$a1", "$a2", "$a3"}
++        zero_regs = {"$zero", "$0"}
++
++        def is_lui_la_split(idx, dest):
++            """A `lui $aN, %hi(SYM)` is part of an already-split la (addiu
++            in jal delay slot) only if the very next instruction is `jal`.
++            If the next insn is `addiu $aN, $aN, %lo(...)` then the la is
++            still a la-pair and hoisting just the lui would break it."""
++            j = idx + 1
++            while j < n and not is_instruction(
++                res[j], ignore_nop=True, ignore_set=True, ignore_label=True
++            ):
++                j += 1
++            if j >= n:
++                return False
++            return bool(re.match(r'\s*jal\s+\S+', strip_comments(res[j])))
++
++        def is_eligible(line, hoisted_dests, line_idx=None):
++            s = strip_comments(line)
++            # addiu $aN, $zero, K
++            m = re.match(r'addiu\s+(\$[a-z0-9]+),\s*(\$[a-z0-9]+),\s*-?(0x)?[0-9A-Fa-f]+\s*$', s)
++            if m and m.group(1) in arg_regs and m.group(2) in zero_regs:
++                return True, m.group(1)
++            # li $aN, K  (pseudo). Only hoist if K fits in signed 16 bits —
++            # GAS expands those to a single addiu insn matching the addiu
++            # form ASPSX hoists. Larger consts expand to lui+ori (2 insns)
++            # which ASPSX leaves AFTER sw $ra (e.g. wrap_8005d130).
++            m = re.match(r'li\s+(\$[a-z0-9]+),\s*(-?(?:0x)?[0-9A-Fa-f]+)\s*$', s)
++            if m and m.group(1) in arg_regs:
++                try:
++                    val = int(m.group(2), 0)
++                    if -0x8000 <= val <= 0xFFFF:
++                        return True, m.group(1)
++                except ValueError:
++                    pass
++            # ori $aN, $zero, K  (alternate li form for some aspsx versions)
++            m = re.match(r'ori\s+(\$[a-z0-9]+),\s*(\$[a-z0-9]+),\s*-?(0x)?[0-9A-Fa-f]+\s*$', s)
++            if m and m.group(1) in arg_regs and m.group(2) in zero_regs:
++                return True, m.group(1)
++            # lui $aN, %hi(SYM)  (high half of a la-split). Only eligible
++            # if its low half is in the jal delay slot — detected by the
++            # next instruction being `jal`. Otherwise it's an unsplit
++            # la-pair (lui+addiu both pre-jal) and hoisting just the lui
++            # would put the high half before sw $ra and the low half
++            # after, breaking byte-match for functions whose original
++            # kept the la-pair after sw $ra (e.g. call_8005a488).
++            m = re.match(r'lui\s+(\$[a-z0-9]+),\s*%hi\(\S+\)\s*$', s)
++            if m and m.group(1) in arg_regs and line_idx is not None:
++                if is_lui_la_split(line_idx, m.group(1)):
++                    return True, m.group(1)
++            # addu $rd, $rs, $rt
++            m = re.match(r'addu\s+(\$[a-z0-9]+),\s*(\$[a-z0-9]+),\s*(\$[a-z0-9]+)\s*$', s)
++            if m:
++                d, s1, s2 = m.group(1), m.group(2), m.group(3)
++                if d not in arg_regs:
++                    return False, None
++                # zero load: addu $aN, $zero, $zero
++                if s1 in zero_regs and s2 in zero_regs:
++                    return True, d
++                # in-place modify: dest == one source
++                if d == s1 or d == s2:
++                    return True, d
++                # chain: addu $aN, $rs, $zero with $rs already hoisted
++                if s1 in hoisted_dests and s2 in zero_regs:
++                    return True, d
++                if s2 in hoisted_dests and s1 in zero_regs:
++                    return True, d
++            return False, None
++
++        out = []
++        i = 0
++        n = len(res)
++        # Match both symbolic ($sp/$ra) and numeric ($29/$31) register forms.
++        # gcc-2.7.2 emits prologue as `subu $sp, $sp, K` (positive K), which
++        # GAS translates to the same machine word as `addiu $sp, $sp, -K`.
++        sp_re = re.compile(
++            r'\s*(addiu|subu)\s+\$(sp|29),\s*\$(sp|29),\s*-?(0x)?[0-9A-Fa-f]+\s*$'
++        )
++        sw_ra_re = re.compile(r'\s*sw\s+\$(ra|31),\s*[-0-9xX]+\(\$(sp|29)\)\s*$')
++        skip_until = -1
++        while i < n:
++            if i <= skip_until:
++                i += 1
++                continue
++            line = res[i]
++            stripped = strip_comments(line)
++            if sp_re.match(stripped):
++                # Find sw $ra (allowing intervening non-instr lines)
++                j = i + 1
++                while j < n and not is_instruction(
++                    res[j], ignore_nop=True, ignore_set=True, ignore_label=True
++                ):
++                    j += 1
++                if j < n and sw_ra_re.match(strip_comments(res[j])):
++                    # Look for hoistable arg setups after sw $ra
++                    hoisted = []  # list of indices into res
++                    hoisted_dests = set()
++                    k = j + 1
++                    while k < n:
++                        if not is_instruction(
++                            res[k], ignore_nop=True, ignore_set=True, ignore_label=True
++                        ):
++                            k += 1
++                            continue
++                        ok, dest = is_eligible(res[k], hoisted_dests, k)
++                        if ok:
++                            hoisted.append(k)
++                            hoisted_dests.add(dest)
++                            k += 1
++                        else:
++                            break
++                    if hoisted:
++                        # Emit reordered: addiu $sp; [non-instr]; [hoisted]; sw $ra
++                        out.append(line)
++                        for ii in range(i + 1, j):
++                            out.append(res[ii])
++                        for hi in hoisted:
++                            out.append(res[hi])
++                        out.append(res[j])
++                        # Skip the addiu_sp..sw_ra range; in main loop, also skip
++                        # the hoisted indices (they're emitted already).
++                        # Easiest: build a skip set of already-emitted indices.
++                        if not hasattr(self, "_hoist_skip_set"):
++                            self._hoist_skip_set = set()
++                        for ii in range(i, j + 1):
++                            self._hoist_skip_set.add(ii)
++                        for hi in hoisted:
++                            self._hoist_skip_set.add(hi)
++                        i = j + 1
++                        continue
++            # Default: emit unless skipped
++            if hasattr(self, "_hoist_skip_set") and i in self._hoist_skip_set:
++                i += 1
++                continue
++            out.append(line)
++            i += 1
++        if hasattr(self, "_hoist_skip_set"):
++            del self._hoist_skip_set
++        return out
++
++    def _schedule_jr_delay_slots(self, res):
++        out = []
++        i = 0
++        n = len(res)
++        while i < n:
++            line = res[i]
++            # Need: PREV_INSN line / j $31 / nop comment line
++            if (i + 1 < n and out
++                and re.match(r'\s*j\s+\$31\s*$', strip_comments(line))
++                and res[i+1].startswith('nop  # DEBUG: branch/jump')):
++                # i is `j $31`, i+1 is the maspsx-injected nop.
++                # Find the preceding actual instruction.
++                prev_idx = len(out) - 1
++                while prev_idx >= 0 and not is_instruction(out[prev_idx], ignore_nop=True, ignore_set=True, ignore_label=True):
++                    prev_idx -= 1
++                if prev_idx < 0:
++                    out.append(line)
++                    i += 1
++                    continue
++                prev = out[prev_idx]
++                stripped = strip_comments(prev)
++                # Pattern 1: la $rt, SYM  →  lui ...; j; addiu ...
++                m = re.match(r'la\s+(\$[a-z0-9]+),\s*(\S.*)$', stripped)
++                if m:
++                    rt, sym = m.group(1), m.group(2).strip()
++                    out[prev_idx] = f"lui\t{rt},%hi({sym})"
++                    out.append(line)  # j $31
++                    out.append(f"addiu\t{rt},{rt},%lo({sym})")
++                    i += 2  # skip the nop
++                    continue
++                # Pattern 3: indexed STORE with %lo(SYM)($at) form (the tail
++                # of an EXPAND_AT macro)  →  move into jr delay slot. Narrowly
++                # scoped to STORE ops via the $at scratch — ASPSX 2.5x folds
++                # macro-expanded tail-stores but leaves natively-emitted
++                # `sw $rt, %lo(SYM)($vN)` forms alone (e.g. set1_800435d4).
++                # Tail-loads also stay (the load defines the return reg).
++                # Skip past the EXPAND_AT trailing markers (.set at, comments).
++                p_idx = prev_idx
++                while p_idx >= 0 and strip_comments(out[p_idx]) in (
++                    "", ".set\tat", ".set\tnoat",
++                    ".set\treorder", ".set\tnoreorder",
++                ):
++                    p_idx -= 1
++                if p_idx >= 0:
++                    p_prev = out[p_idx]
++                    p_stripped = strip_comments(p_prev)
++                    m = re.match(
++                        r'(sb|sh|sw|swl|swr|swc2)\s+'
++                        r'\$[a-z0-9]+,\s*%lo\([^)]*\)\(\$at\)\s*$',
++                        p_stripped,
++                    )
++                    if m:
++                        del out[p_idx]
++                        out.append(line)  # j $31
++                        out.append(p_prev)
++                        i += 2  # skip the nop
++                        continue
++                # Pattern 2 (formerly: general "safe-to-move" insn → delay slot)
++                # was disabled — it folded `addiu $sp, $sp, K` from function
++                # epilogues into `jr $ra` delay slots. Many original Psy-Q
++                # functions left that delay slot empty, so the fold caused a
++                # 4-byte regression per function across the codebase. Pattern 1
++                # (la → lui+addiu split) is the only fold actually required.
++            out.append(line)
++            i += 1
++        return out
++
++    def _is_safe_for_jr_delay(self, line):
++        # Reject control flow, syscall/break, mfhi/mflo (would lose hazard window),
++        # and anything writing $31.
++        if not line:
++            return False
++        m = re.match(r'([A-z][A-z0-9.]*)\s*(.*)$', line)
++        if not m:
++            return False
++        op, rest = m.group(1), m.group(2)
++        if op in branch_mnemonics or op in jump_mnemonics:
++            return False
++        if op in ('jal', 'jalr', 'syscall', 'break', 'mfhi', 'mflo', 'mthi', 'mtlo'):
++            return False
++        if re.match(r'\$31\b|\$ra\b', rest):
++            return False
++        # Reject pseudo loads/stores that don't already have an explicit register
++        # base AND a numeric immediate offset. e.g. `sw $rt, SYMBOL`,
++        # `sw $rt, SYMBOL($rs)`, `sw $rt, %lo(SYM)($rs)` all expand into multiple
++        # real instructions via $at when GAS resolves the symbol; moving them
++        # into a single delay slot places only the first half there and leaves
++        # the rest *after* the jump — incorrect semantics.
++        if op in ('sw', 'sh', 'sb', 'swl', 'swr', 'swc2',
++                  'lw', 'lh', 'lhu', 'lb', 'lbu', 'lwl', 'lwr', 'lwc2'):
++            m2 = re.match(r'\$[a-z0-9]+\s*,\s*(-?(?:0x)?[0-9A-Fa-f]+)\s*\(\$[a-z0-9]+\)\s*$', rest)
++            if not m2:
++                return False
++        ALLOWED = {
++            'lui', 'addiu', 'addu', 'subu', 'and', 'andi', 'or', 'ori', 'xor', 'xori',
++            'sll', 'srl', 'sra', 'sllv', 'srlv', 'srav',
++            'sw', 'sh', 'sb', 'swl', 'swr', 'swc2',
++            'lw', 'lh', 'lhu', 'lb', 'lbu', 'lwl', 'lwr', 'lwc2',
++            'move', 'li',
++            'slt', 'slti', 'sltu', 'sltiu', 'nor', 'negu',
++        }
++        return op in ALLOWED
++
+     def get_next_instruction(
+         self, skip=0, ignore_nop=False, ignore_set=False, ignore_label=False
+     ):
+@@ -663,10 +1199,17 @@ class MaspsxProcessor:
+                 label = self.get_next_instruction(
+                     skip=0, ignore_nop=True, ignore_set=True
+                 )
++                # Local patch (TM3 decomp): when a load-delay nop precedes a
++                # branch-target label, ASPSX 2.5x places the nop BEFORE the
++                # label so the loop back-edge lands AT the loop body's first
++                # real instruction, not on the load-delay padding. spin_80064f00
++                # original asm shows this. Emit nop first, then label.
+                 if is_label(label):
++                    res.append(f"nop # DEBUG: Reuse of '{r_dest}'. {reason}")
+                     res.append(label)
+                     self.skip_instructions = 1
+-                res.append(f"nop # DEBUG: Reuse of '{r_dest}'. {reason}")
++                else:
++                    res.append(f"nop # DEBUG: Reuse of '{r_dest}'. {reason}")
+         else:
+             res.append(
+                 f"#nop # DEBUG: '{next_instruction}' does not load from {r_dest}"
+@@ -869,6 +1412,20 @@ class MaspsxProcessor:
+             elif line.startswith(".rdata"):
+                 res.append(".section .rodata")
+ 
++            elif line.startswith(".extern"):
++                # Local patch (TM3 decomp): for symbols filtered out by the
++                # sdata-range/syms-file check in preprocess_lines, drop the
++                # size from `.extern X, SIZE` so GAS won't apply its own
++                # size-based sdata heuristic to the `lw $rt, X` pseudo.
++                if hasattr(self, "_no_sdata_syms"):
++                    parts = line[len(".extern"):].strip().split(",")
++                    if len(parts) == 2:
++                        sym = parts[0].strip()
++                        if sym in self._no_sdata_syms:
++                            res.append(f".extern\t{sym}")
++                            return res
++                res.append(line)
++
+             else:
+                 res.append(line)
+ 
+@@ -935,7 +1492,21 @@ class MaspsxProcessor:
+ 
+             elif is_addend and r_source:
+                 # e.g. lw	$2,test_sym($4)
+-                if self.addiu_at:
++                # Local patch (TM3 decomp): for indexed loads `op $rt, SYM($rs)`
++                # where $rt != $rs, ASPSX 2.5x reuses $rt as scratch instead of
++                # $at — both safe (since $rt is the load destination, about to
++                # be overwritten) and avoids the .set noat dance. Detected from
++                # original `lui $v0, %hi; addu $v0, $v0, $a0; lbu $v0, %lo($v0)`
++                # shape in bytetable_800595cc.
++                if op in load_mnemonics and r_dest != r_source:
++                    res.extend(
++                        [
++                            f"lui\t{r_dest},%hi({operand})",
++                            f"addu\t{r_dest},{r_dest},{r_source}",
++                            f"{op}\t{r_dest},%lo({operand})({r_dest})",
++                        ]
++                    )
++                elif self.addiu_at:
+                     res.extend(
+                         [
+                             "# EXPAND_AT START",
+@@ -1016,6 +1587,22 @@ class MaspsxProcessor:
+                     symbol in self.sdata_entries or symbol in self.sbss_entries
+                 ):
+                     res.append(f"{op}\t{r_dest},{gp_rel}")
++                elif op != "la":
++                    # Local patch (TM3 decomp): expand the bare-symbol store
++                    # pseudo `op $rt, SYM` to explicit `lui $at; op $rt,
++                    # %lo(SYM)($at)`. Byte-identical to GAS macro expansion,
++                    # but the explicit form lets _schedule_jr_delay_slots
++                    # Pattern 3 fold the store into a `j $31` delay slot.
++                    res.extend(
++                        [
++                            "# EXPAND_AT START",
++                            ".set\tnoat",
++                            f"lui\t$at,%hi({operand})",
++                            f"{op}\t{r_dest},%lo({operand})($at)",
++                            ".set\tat",
++                            "# EXPAND_AT END",
++                        ]
++                    )
+                 else:
+                     res.append(line)
+             elif is_addend and r_source:
+@@ -1033,6 +1620,25 @@ class MaspsxProcessor:
+                             "# EXPAND_AT END",
+                         ]
+                     )
++                elif op != "la":
++                    # Local patch (TM3 decomp): expand the indexed-store
++                    # pseudo `op $rt, SYM($rs)` ourselves rather than letting
++                    # GAS do it. The output is byte-identical to GAS expansion,
++                    # but emitting the explicit `op $rt, %lo(SYM)($at)` lets
++                    # _schedule_jr_delay_slots Pattern 3 fold the final store
++                    # into a `j $31` delay slot when applicable. Required for
++                    # storeidx_800595a8.
++                    res.extend(
++                        [
++                            "# EXPAND_AT START",
++                            ".set\tnoat",
++                            f"lui\t$at,%hi({operand})",
++                            f"addu\t$at,$at,{r_source}",
++                            f"{op}\t{r_dest},%lo({operand})($at)",
++                            ".set\tat",
++                            "# EXPAND_AT END",
++                        ]
++                    )
+                 else:
+                     res.append(line)
+             elif r_source and (int(operand, 0) > 32767 or int(operand, 0) < -32768):

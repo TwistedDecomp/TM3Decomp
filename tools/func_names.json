@@ -1,0 +1,4536 @@
+{
+ "func_800115C4": {
+  "name": "subdivideGouraudMapQuad",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80011D5C": {
+  "name": "subdivideFlatMapQuad",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80012324": {
+  "name": "findMapTileAtWorldPosition",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80012E48": {
+  "name": "spawnMapEntities",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80012EB4": {
+  "name": "rebaseTileMap",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Re-bases loaded tile map pointers (spawn records, collision tables, texture packets, Gouraud primitives) and links 4-way tile neighbors."
+ },
+ "func_800133FC": {
+  "name": "findMapGroundHeight",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80013420": {
+  "name": "traceMapGroundHeight",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80013484": {
+  "name": "traceMapSegment",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Tests terrain faces between the endpoint cells and returns the nearest accepted hit or the map fallback."
+ },
+ "func_80013A90": {
+  "name": "vec_dot_sv_q12",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_80013B18": {
+  "name": "vec_dot_q12",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_80013C84": {
+  "name": "vec_len_q12",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_80013D08": {
+  "name": "vec_lensq_sqrt",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_800146A4": {
+  "name": "normalizeVec32To16",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Writes the three signed Q12 direction components and returns the integer vector length. Wheel friction stores that return value as tangent speed."
+ },
+ "func_80014710": {
+  "name": "normalizeVec32To16WithQ12Length",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Uses vec32LengthQ12 to round the squared sum before the square root. Writes the Q12 direction and returns that length."
+ },
+ "func_80014C9C": {
+  "name": "getVec32DirectionAndLength",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Writes the direction and stores the integer length through the third argument. The pivot rotation caller uses the two outputs as axis and angle."
+ },
+ "func_80014CC4": {
+  "name": "quaternionFromAxisAngle",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Scales the Q12 axis by the sine of the half angle and writes the cosine as the fourth component."
+ },
+ "func_80014EA8": {
+  "name": "buildAxisAngleRotation",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Builds the quaternion rotation matrix with zero translation."
+ },
+ "func_80014EDC": {
+  "name": "buildPivotRotation",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Builds the rotation and sets translation to pivot minus the rotated pivot."
+ },
+ "func_80015014": {
+  "name": "buildPivotRotationFromVector",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Uses the direction of the rotation vector as its axis and its integer length as the angle."
+ },
+ "func_80015298": {
+  "name": "orthonormalizeFromForwardAxis",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Normalizes matrix column 2 and uses column 0 to rebuild the other two columns."
+ },
+ "func_80015468": {
+  "name": "intersectSegmentsExcludingSecondEnd",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800154EC": {
+  "name": "projectVec32OntoAxis",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Takes the rounded Q12 dot product with the axis, scales the axis into three 32-bit components and returns the dot product."
+ },
+ "func_80015538": {
+  "name": "projectVec16OntoAxis",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Widens the three signed input components for the Q12 dot product, scales the axis into a 16-bit vector and returns the dot product."
+ },
+ "func_800155A4": {
+  "name": "removeVectorProjection32",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Subtracts the axis projection from a 32-bit vector. Suspension and vehicle collision both use it in place."
+ },
+ "func_8001560C": {
+  "name": "removeVectorProjection",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Subtracts the axis projection from a 16-bit vector. Wheel friction uses it in place on the longitudinal axis."
+ },
+ "func_80015684": {
+  "name": "multiplyShiftRounded32",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Returns the rounded 32-bit result from a signed 64-bit product using the two product halves."
+ },
+ "func_800156B8": {
+  "name": "multiplyShiftRounded64",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Adds a signed 32-bit rounding bias to the signed 64-bit product before the arithmetic right shift."
+ },
+ "func_80015724": {
+  "name": "approximateDistance2D",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80015764": {
+  "name": "approximateDistance3D",
+  "confidence": "named",
+  "source": "filename"
+ },
+ "func_80015904": {
+  "name": "roundExitNoop",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Empty call after stopAllSampleVoices at the end of the round loop in main."
+ },
+ "func_8001590C": {
+  "name": "loadNavigationMap",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Checks the AI DATA signature and relocates the region, node, binding and cell tables in terrain navigation data."
+ },
+ "func_80015FB8": {
+  "name": "intersectNavigationSlot",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Tests a navigation query segment against a navigation slot's bounding edges and records the intersection."
+ },
+ "func_800161A4": {
+  "name": "quadpt",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80016458": {
+  "name": "findNavigationSegmentHit",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Clips a segment against child cells in directional order and returns the first enabled navigation slot it intersects."
+ },
+ "func_8001682C": {
+  "name": "findTargetNavigationPath",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Breadth-first search over the arena navigation graph to compute a shortest waypoint path from start node to target node."
+ },
+ "func_80016EA8": {
+  "name": "findRoamingNavigationPath",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Breadth-first search over the arena navigation graph to build a roaming waypoint path of a requested length."
+ },
+ "func_800174C0": {
+  "name": "findPickupNavigationPath",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Breadth-first search over the arena navigation graph to locate the nearest active pickup node and build a path to it."
+ },
+ "func_80017BB0": {
+  "name": "distanceBetweenFlaggedPoints",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80018AB4": {
+  "name": "condset5",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80018BF8": {
+  "name": "listappend",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80018C38": {
+  "name": "extinguishVehicleBurnEffect",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80018CAC": {
+  "name": "destroyVehicleEntity",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80018D60": {
+  "name": "updateVehicleInput",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Reads player or AI controller inputs and translates them into vehicle steering, throttle, braking, turbo, and weapon firing."
+ },
+ "func_80019DC0": {
+  "name": "releaseActorControlResources",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80019E68": {
+  "name": "selectActorNavigationNode",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Selects the nearest node from the cell's node list and tests reachability, with the previous node as fallback."
+ },
+ "func_8001A390": {
+  "name": "updateActorControls",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Updates navigation on the actor's assigned frame phase and invokes its control callback."
+ },
+ "func_8001A3F8": {
+  "name": "applyFallbackDrivingInput",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8001A40C": {
+  "name": "updateActorState",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Runs an AI actor's per-frame target scan, combat action selection, state-machine transitions, and control smoothing."
+ },
+ "func_8001A580": {
+  "name": "reassignRemainingActorPhases",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8001A728": {
+  "name": "refreshActorPathAfterRelocation",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8001A7AC": {
+  "name": "scheduleActorTurbo",
+  "confidence": "named",
+  "source": "filename"
+ },
+ "func_8001A954": {
+  "name": "buildActorTargetList",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Builds the AI actor's distance-sorted list of visible vehicles and records the designated owner's bearing."
+ },
+ "func_8001AE3C": {
+  "name": "selectOffPathRecoveryState",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8001AE7C": {
+  "name": "selectStalledRecoveryState",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8001B010": {
+  "name": "tryTimedRoamingPath",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Resets an expired path countdown, requests a roaming path, and returns the path-following state on success."
+ },
+ "func_8001B100": {
+  "name": "selectVehicleCombatAction",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Weighted target angle and distance groups, weapon slots 5/8/15, and special action dispatch."
+ },
+ "func_8001B970": {
+  "name": "tickActorTurboDelay",
+  "confidence": "named",
+  "source": "filename"
+ },
+ "func_8001B9A4": {
+  "name": "handleActorNavigationTrigger",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Checks AI navigation-node arrival, starts turbo when facing a type-4 neighbor, and requests a jump at a type-5 node."
+ },
+ "func_8001BC78": {
+  "name": "hasNearbyActorInRegion",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8001C2E0": {
+  "name": "refreshPursuitNodePath",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8001C354": {
+  "name": "calculateActorPathSpeed",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Examines turns along the actor's navigation path and sets the speed scale and requested path speed."
+ },
+ "func_8001C91C": {
+  "name": "scaleThrottleToProbeHit",
+  "confidence": "named",
+  "source": "filename"
+ },
+ "func_8001C9EC": {
+  "name": "startActorReverse",
+  "confidence": "named",
+  "source": "filename"
+ },
+ "func_8001C9F8": {
+  "name": "resumeActorForwardGear",
+  "confidence": "named",
+  "source": "filename"
+ },
+ "func_8001CA04": {
+  "name": "steerActorAlongRoute",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8001D390": {
+  "name": "steerActorOffPath",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Steers around navigation obstacles until the actor has a node and can resume its saved state."
+ },
+ "func_8001D888": {
+  "name": "pursueActorOwner",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Steers toward the designated owner, mirrors its turbo when aligned and can switch to evasion at close range."
+ },
+ "func_8001DDD8": {
+  "name": "evadeActorOwner",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Steers away from the designated owner while checking the side probes and switches back to pursuit when separated."
+ },
+ "func_8001E2BC": {
+  "name": "stepActorRecoverySequence",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Steps a stuck AI vehicle through an 8-phase reverse/forward/turn/turbo recovery maneuver before returning to its saved state."
+ },
+ "func_8001ED60": {
+  "name": "setupVehicleContacts",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Computes vehicle bounding-box contact faces, wheel contact points, and projection limits."
+ },
+ "func_8001FBA4": {
+  "name": "applyVehicleContactSprings",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Applies spring and damping forces to both endpoints of each vehicle contact pair."
+ },
+ "func_8001FEE8": {
+  "name": "updateVehicleDrive",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Updates vehicle engine drive force, steering response, contact spring forces, and per-wheel friction."
+ },
+ "func_800206C0": {
+  "name": "wheelSlipFraction",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80020724": {
+  "name": "lateralWheelSlipFraction",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80020748": {
+  "name": "longitudinalWheelSlipFraction",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800207C4": {
+  "name": "applyWheelContactFriction",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Projects wheel contact velocity and acceleration onto the contact plane and updates wheel torque and contact acceleration."
+ },
+ "func_800211D4": {
+  "name": "updateVehicleWheels",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Updates vehicle wheels, ground contact points, orientation, suspension, skid trails, and wheel surface effects."
+ },
+ "func_80021F60": {
+  "name": "intersectVehicleBoxFace",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Intersects a ray against an axis-aligned vehicle bounding box and returns the struck face index and hit point."
+ },
+ "func_8002262C": {
+  "name": "resolveVehicleCollision",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Resolves contact between two vehicle boxes, assigns contact impulses, and reports new impacts for damage, controller feedback and collision sound."
+ },
+ "func_80023D18": {
+  "name": "resolveVehicleContactCollisions",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Resolves each of eight vehicle contacts and applies fall damage on material kind 7."
+ },
+ "func_80023F70": {
+  "name": "rightOverturnedVehicle",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Rotates the vehicle by a half turn about its forward axis through the pivot, then rebuilds and resolves its contacts."
+ },
+ "func_80023FDC": {
+  "name": "resetVehicleTransformAndMotion",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Installs the supplied transform, resets contact position history, and clears contact velocity, gear speed and wheel spin."
+ },
+ "func_800240B0": {
+  "name": "drawVehicleParts",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and submits GTE polygon packets for a vehicle's primary articulated body parts and wheels."
+ },
+ "func_80024764": {
+  "name": "drawVehicleIceShell",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and submits GTE packets for the translucent ice-shell overlay around a frozen vehicle."
+ },
+ "func_80024F0C": {
+  "name": "drawVehicleOverlay",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and submits GTE polygon packets for vehicle damage/shield/effect overlay geometry."
+ },
+ "func_800255BC": {
+  "name": "drawVehicle",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Top-level vehicle render callback: sets up GTE view/lighting matrices and dispatches body, overlay, ice-shell, and shadow renderers."
+ },
+ "func_80025BDC": {
+  "name": "drawVehicleShadow",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Projects and submits the ground shadow quad under a vehicle using the GTE."
+ },
+ "func_80026028": {
+  "name": "setVehicleGeometry",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80026030": {
+  "name": "updateVehicleDamageAppearance",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800260B4": {
+  "name": "findVehicleModelPart",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80026124": {
+  "name": "measureVehicleWheelPart",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800263EC": {
+  "name": "computePartModelBounds",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Computes the axis-aligned minimum and maximum vertex bounds across all parts of a PartModel."
+ },
+ "func_80026598": {
+  "name": "augerPartMatrix",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80026604": {
+  "name": "axelPartMatrix",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80026670": {
+  "name": "firestarterPartMatrix",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800266DC": {
+  "name": "grimmPartMatrix",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80026748": {
+  "name": "minionPartMatrix",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800267D0": {
+  "name": "outlawPartMatrix",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800267F4": {
+  "name": "sweetToothPartMatrix",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002687C": {
+  "name": "darksidePartMatrix",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80026904": {
+  "name": "vehicleDestructionNoop",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Empty call in destroyVehicleEntity. The caller passes its vehicle payload in a0."
+ },
+ "func_80026CA4": {
+  "name": "getVehicleWeaponMountPosition",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Rotates the selected point from the high-detail car model and adds vehicle translation."
+ },
+ "func_80027080": {
+  "name": "initializeBulletFlightArgs",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80027404": {
+  "name": "updateBulletFlight",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800277C8": {
+  "name": "spawnBurstParticle",
+  "confidence": "named",
+  "source": "filename"
+ },
+ "func_8002780C": {
+  "name": "spawnGridDestructionBurst",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80027B6C": {
+  "name": "destroyBurstParticle",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80027C1C": {
+  "name": "drawBurstParticle",
+  "confidence": "named",
+  "source": "filename"
+ },
+ "func_80027C90": {
+  "name": "initializeParticleTriangles",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800280FC": {
+  "name": "initializeMovingRing",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800285E4": {
+  "name": "destroyMovingRing",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80028988": {
+  "name": "unpack",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80028B58": {
+  "name": "releaseCollisionCorners",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80028BA4": {
+  "name": "listins",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80028C28": {
+  "name": "clearAreaContactHistory",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80028C7C": {
+  "name": "spawnScatteredRisingParticle",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80028E9C": {
+  "name": "updateSpriteEffect",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80028FA0": {
+  "name": "drawSpriteEffect",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800293F0": {
+  "name": "drawAnimatedEffect",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800294D0": {
+  "name": "destroyAnimatedEffect",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800294D8": {
+  "name": "initializeFlameEmitter",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80029544": {
+  "name": "updateFlameEmitter",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800295CC": {
+  "name": "destroyFlameEmitter",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002977C": {
+  "name": "drawEffectModelTextured",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and submits textured quad and triangle GTE packets for an animated effect model using per-face intensity."
+ },
+ "func_80029BCC": {
+  "name": "drawEffectModelTinted",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and submits textured quad and triangle GTE packets for an animated effect model using a caller-supplied RGB tint."
+ },
+ "func_80029FF4": {
+  "name": "drawGouraudModel",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and submits Gouraud-shaded GTE packets for a terrain/pickup model."
+ },
+ "func_8002A598": {
+  "name": "drawBillboardQuadInBucket",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002ACAC": {
+  "name": "drawFlatBillboardQuad",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002B128": {
+  "name": "drawTexturedModelPart",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and submits textured GTE packets for a single part of a PartModel."
+ },
+ "func_8002B490": {
+  "name": "drawGouraudMapPrimitives",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and submits Gouraud-shaded map primitive quads and triangles via the GTE."
+ },
+ "func_8002B788": {
+  "name": "drawFlatMapPrimitives",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and submits flat-shaded map primitive quads and triangles via the GTE."
+ },
+ "func_8002BA30": {
+  "name": "initializePickup",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002BE00": {
+  "name": "clearLinkedPickupList",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002BEA0": {
+  "name": "updatePickupRespawn",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002BF0C": {
+  "name": "drawPickup",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C030": {
+  "name": "collectHealthPickup",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Handles both health pickup slots. Schedules their difficulty-scaled respawn and applies the health gain."
+ },
+ "func_8002C214": {
+  "name": "collectFireAmmo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C234": {
+  "name": "collectPowerAmmo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C254": {
+  "name": "collectHomingAmmo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C274": {
+  "name": "collectRicochetAmmo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C294": {
+  "name": "declinePickup",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C29C": {
+  "name": "collectNapalmAmmo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C2BC": {
+  "name": "collectRemoteAmmo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C2DC": {
+  "name": "refillPickupTurbo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C2F0": {
+  "name": "collectSpeedAmmo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C310": {
+  "name": "collectRainAmmo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C330": {
+  "name": "collectMortarAmmo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C350": {
+  "name": "collectRadarAmmo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C370": {
+  "name": "collectEyeAmmo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C390": {
+  "name": "collectSpaceshipAmmo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C3B0": {
+  "name": "collectLightningAmmo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C448": {
+  "name": "updateVehicleTransformTrigger",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002C450": {
+  "name": "initializeWeaponTables",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Initializes all weapon projectile tables, colors, timings, damage values, and per-weapon effect descriptors."
+ },
+ "func_8002D4D0": {
+  "name": "selectVehicleAimTarget",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Scores eligible vehicles by horizontal alignment and distance. The later vehicle wins a tie."
+ },
+ "func_8002D740": {
+  "name": "initProjectile",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Initializes a newly spawned weapon projectile entity from its weapon table entry, owner vehicle, and launch transform."
+ },
+ "func_8002DF50": {
+  "name": "destroyProjectileFromDefinition",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002DFC0": {
+  "name": "resolveProjectileImpact",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Dispatches the selected vehicle or surface contact and starts ribbon expiry or requests removal."
+ },
+ "func_8002E67C": {
+  "name": "applyMissileVehicleImpact",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Spawns the impact burst and applies forward and vertical impulse to the selected vehicle."
+ },
+ "func_8002E738": {
+  "name": "spawnMissileSurfaceBurst",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Spawns the variant-sized burst at the projectile position using the surface kind."
+ },
+ "func_8002E784": {
+  "name": "updateProjectileFromDefinition",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002E7B4": {
+  "name": "drawProjectileFromDefinition",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002EA80": {
+  "name": "prepareWeaponAimTarget",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Prepares a weapon's launch transform matrix (reversing right/forward axes in rear-fire mode) and selects its aim target."
+ },
+ "func_8002F2DC": {
+  "name": "drawMissileModel",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002F3C4": {
+  "name": "spawnBurstAndTriangleEffects",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002F6A0": {
+  "name": "initializeGroundEffect",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002F76C": {
+  "name": "destroyGroundEffect",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002F890": {
+  "name": "updateGroundEffect",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002F8CC": {
+  "name": "drawGroundEffect",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002F99C": {
+  "name": "toggleRemoteBomb",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Creates the remote bomb at the midpoint of vehicle contacts 5 and 4 or requests removal of the active bomb."
+ },
+ "func_8002FA54": {
+  "name": "destroyGroundVortex",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002FB14": {
+  "name": "initializeGroundVortex",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8002FEB8": {
+  "name": "drawGroundVortex",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800303E0": {
+  "name": "destroyTravelingQuad",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800303E8": {
+  "name": "clampcall",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80030464": {
+  "name": "counter",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80030674": {
+  "name": "destroyTravelingQuadEmitter",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003067C": {
+  "name": "updateRicochetProjectile",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Advances the projectile, tests vehicle and terrain hits, reflects its velocity and updates the draw transform."
+ },
+ "func_80030AF0": {
+  "name": "drawRicochetModel",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80030B90": {
+  "name": "updateAnimatedLateralProjectile",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80030C18": {
+  "name": "drawCrossQuadProjectile",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Draws a projectile with optional trail, glow billboard, two crossed textured quads, and ground shadow."
+ },
+ "func_80030F50": {
+  "name": "applyNapalmVehicleContact",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80030F9C": {
+  "name": "spawnNapalmSurfaceEffects",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80030FBC": {
+  "name": "freezeProjectileVictim",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80031010": {
+  "name": "spawnFreezeSurfaceBurst",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80031048": {
+  "name": "drawRedCrossQuadProjectile",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Draws a red-tinted crossed-quad projectile with optional trail, glow billboard, and ground shadow."
+ },
+ "func_80031220": {
+  "name": "drawMortarModel",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003130C": {
+  "name": "spawnMortarVehicleBurst",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80031758": {
+  "name": "drawMovingEffect",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80031890": {
+  "name": "destroyMovingEffect",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80031898": {
+  "name": "toggleRainMissile",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Fires the selected projectile or triggers the active rain missile in slot 8."
+ },
+ "func_80031CAC": {
+  "name": "rotateDirectionXZ",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80031D4C": {
+  "name": "spawn",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80031DF8": {
+  "name": "drawFlowerPowerModel",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80031FC4": {
+  "name": "drawTumblingProjectileModel",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80032214": {
+  "name": "spawnRoadkillVehicleEffects",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800322E8": {
+  "name": "updateGhostMissile",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800325EC": {
+  "name": "drawRingProjectile",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800327E8": {
+  "name": "twocall",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8003283C": {
+  "name": "fireQuadVolleySpecial",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Fires a four-projectile special weapon volley from the vehicle's three weapon mounts plus an offset center mount."
+ },
+ "func_80032A10": {
+  "name": "fireTripleSpreadSpecial",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Fires a three-projectile spread special weapon volley from the vehicle's three weapon mounts."
+ },
+ "func_80032BC0": {
+  "name": "drawHeavyProjectileModel",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80032C90": {
+  "name": "spawn2",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80032D3C": {
+  "name": "vecpush",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80032D80": {
+  "name": "computeVehicleForwardEffectStep",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80032F68": {
+  "name": "twocall",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80032FBC": {
+  "name": "spawn",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8003307C": {
+  "name": "fireMapLightning",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Scans the map for type-3 spawn points and returns the last effect requested by the LIGHTNING weapon."
+ },
+ "func_80033148": {
+  "name": "fireSpaceshipWeapon",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Scans the map for type-5 spawn points and returns the last effect requested by the SPACESHIP weapon."
+ },
+ "func_80033214": {
+  "name": "sizecall",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8003326C": {
+  "name": "toggleEyeMarker",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Places an EYE marker or launches the map strip toward the existing marker and requests its removal."
+ },
+ "func_800334B8": {
+  "name": "fireRadarBeam",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Uses the active grid orientation to launch a strip from the first type-2 map spawn."
+ },
+ "func_80033650": {
+  "name": "fireTriColorSpecial",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Fires a three-missile special weapon volley tinted grey, red, and blue from mounts 2, 0, and 1."
+ },
+ "func_800337D0": {
+  "name": "updatePatriotMissile",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80033840": {
+  "name": "stub",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80033848": {
+  "name": "fireSelectedProjectile",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Forwards the selected weapon slot and firing mode to the projectile spawner and returns its entity pointer."
+ },
+ "func_80033870": {
+  "name": "spawnWeaponProjectile",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Spawns entity kind 8 with the selected weapon slot, projectile variant, target, muzzle position, aim transform and firing mode."
+ },
+ "func_80033B2C": {
+  "name": "findslot",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80033B68": {
+  "name": "wrapclamp",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80033B9C": {
+  "name": "saverestore",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80033DD0": {
+  "name": "typechk",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80033FB0": {
+  "name": "clear",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8003402C": {
+  "name": "stub",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80034438": {
+  "name": "initializeTexturedRibbon",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800344A4": {
+  "name": "updateTexturedRibbon",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003467C": {
+  "name": "initializeRotatingQuad",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Initializes the type-25 rotating quad and its first link. An owned quad attaches the first sample from its car sound bank."
+ },
+ "func_8003486C": {
+  "name": "destroyRotatingQuad",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80034914": {
+  "name": "findReusableRibbonSlot",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80034960": {
+  "name": "findRibbonForVehicle",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80034E10": {
+  "name": "initializeMapTransition",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800354EC": {
+  "name": "drawMapTransition",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800355CC": {
+  "name": "getRadarGridEntity",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Returns the mode-1 grid entity used for the RADAR firing direction."
+ },
+ "func_800355D8": {
+  "name": "initializeGridEntity",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80035708": {
+  "name": "randfill",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80035768": {
+  "name": "updateGridEntity",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Updates a type-23 entity. Mode 1 aims and mode 2 moves inside its configured bounds."
+ },
+ "func_80035C84": {
+  "name": "drawGridEntity",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003607C": {
+  "name": "drawTexturedQuadEffect",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80036268": {
+  "name": "initializeDelayedCallback",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800362C4": {
+  "name": "updateDelayedCallback",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Counts down a DelayedCallback timer, invokes its 0-to-8-argument callback when expired, and frees the entity."
+ },
+ "func_80036490": {
+  "name": "initModelDebris",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Initializes a 3D model debris entity with launch velocity, angular velocity, gravity motion, and lifetime."
+ },
+ "func_80036928": {
+  "name": "drawModelDebris",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and submits GTE packets for a flying 3D model debris chunk."
+ },
+ "func_80036CD8": {
+  "name": "initPolygonDebris",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Initializes an exploded vehicle's polygon debris cluster with randomized velocities, spin axes, and lifetime."
+ },
+ "func_800376C8": {
+  "name": "drawPolygonDebris",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and submits GTE packets for tumbling flat/textured polygon debris pieces."
+ },
+ "func_80037CD8": {
+  "name": "restoreMapStripTint",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800384B4": {
+  "name": "setWheelTrailEdge",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80038560": {
+  "name": "setWheelTrailStartEdge",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003859C": {
+  "name": "setWheelTrailEndEdge",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800386A8": {
+  "name": "drawMapQuad",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and submits a single textured world-space map quad via the GTE."
+ },
+ "func_80038B2C": {
+  "name": "releaseTrackedSoundVoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80038C04": {
+  "name": "setTrackedSoundVolume",
+  "confidence": "named",
+  "source": "filename"
+ },
+ "func_80038C18": {
+  "name": "setTrackedSoundPitch",
+  "confidence": "named",
+  "source": "filename"
+ },
+ "func_80038C2C": {
+  "name": "setMapSpriteFrame",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80038D1C": {
+  "name": "initializeMapSprite",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Entity type 26 reads its material sequence, starts on a random frame and saves the spawn position."
+ },
+ "func_80039040": {
+  "name": "drawMapSprite",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80039270": {
+  "name": "setMovingMapSpriteFrame",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Selects the material sequence frame for entity type 27 and copies its texture coordinates and palette."
+ },
+ "func_800393E4": {
+  "name": "initializeMovingMapSprite",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Entity type 27 reads its material sequence, starts on a random frame and saves the spawn position."
+ },
+ "func_80039750": {
+  "name": "drawMovingMapSprite",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Projects and submits a camera-facing moving map sprite quad via the GTE."
+ },
+ "func_80039958": {
+  "name": "setFallingMapSpriteFrame",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80039A48": {
+  "name": "initializeFallingMapSprite",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Entity type 28 reads its material sequence, starts on a random frame and saves the spawn position."
+ },
+ "func_80039DE8": {
+  "name": "drawFallingMapSprite",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Projects and submits a camera-facing falling map sprite quad via the GTE."
+ },
+ "func_80039FDC": {
+  "name": "runBattlePauseMenu",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003A0A0": {
+  "name": "vecrgb",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8003A0E4": {
+  "name": "getBattleFrameNumber",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003A0F0": {
+  "name": "nextGameRandom",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003A118": {
+  "name": "setGameRandomState",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003A124": {
+  "name": "getGameRandomState",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003A130": {
+  "name": "setIntroTrackMixVolume",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003A164": {
+  "name": "restoreMusicMixVolume",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003B398": {
+  "name": "runPauseMenu",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Runs the in-game pause menu loop, overlay packets, option navigation, audio/video sliders, and linked pause synchronization."
+ },
+ "func_8003CE84": {
+  "name": "configureViewportBuffers",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Configures GPU display and draw environments for single-player, split-screen, and 4-player viewports across both frame buffers."
+ },
+ "func_8003D1A0": {
+  "name": "initializeHudFrame",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Initializes per-frame HUD GPU packets, radar tiles, health/turbo gauges, weapon icons, and menu frame packets."
+ },
+ "func_8003DB00": {
+  "name": "initializeFrameBuffers",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Initializes ordering table budgets, dynamic render distance limits, viewport buffers, and both HUD frame buffers."
+ },
+ "func_8003DC78": {
+  "name": "advanceFrameBuffers",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003DD88": {
+  "name": "getActiveDrawFrame",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003DD94": {
+  "name": "getActiveDisplayFrame",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003DDA0": {
+  "name": "isViewportInActivePair",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003DDC4": {
+  "name": "drawActivePlayerViews",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Renders up to two active player viewports into the current ordering table, linking terrain, skybox, entities, and HUD."
+ },
+ "func_8003E084": {
+  "name": "presentAndSyncFrame",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Waits for vblank pacing ticks, updates the display environment, adapts dynamic render distance on frame drops, and calls DrawOTag."
+ },
+ "func_8003E1F4": {
+  "name": "bindTerrainBackground",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003E288": {
+  "name": "getTerrainBackgroundColor",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003E314": {
+  "name": "drawTerrainBackground",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003E758": {
+  "name": "initializeControllerPorts",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003E790": {
+  "name": "startControllerCommunication",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003E7B0": {
+  "name": "stopControllerCommunication",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003E7D0": {
+  "name": "resetControllerInputSlots",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003E820": {
+  "name": "setPlayerRumbleEnabled",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003E870": {
+  "name": "initializeControllerMotors",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003E8CC": {
+  "name": "resetControllerMotors",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003E920": {
+  "name": "pulseSmallControllerMotor",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003E980": {
+  "name": "rampLargeControllerMotor",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8003EA5C": {
+  "name": "recapply",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8003EB30": {
+  "name": "decodeControllerPacket",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Decodes a raw PlayStation digital/analog/multitap controller packet into normalized button and stick inputs."
+ },
+ "func_8003F098": {
+  "name": "aimPlayerViewAt",
+  "confidence": "named",
+  "source": "filename"
+ },
+ "func_8003F190": {
+  "name": "updateVehicleCameraBasis",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Extracts the camera basis from the vehicle transform (flipping X/Z for rear view), offsets behind the vehicle, and clamps above ground."
+ },
+ "func_8003F344": {
+  "name": "updatePlayerCamera",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Updates player camera tracking, rear-view toggle, spring smoothing, terrain clearance, and view matrix."
+ },
+ "func_80040120": {
+  "name": "initializeDiscDrive",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Initializes the CD drive at startup and waits four vertical blanks on each side of the sync call."
+ },
+ "func_80040180": {
+  "name": "recoverDiscRead",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Reinitializes the CD drive, waits twenty vertical blanks between sync calls and returns to the retrying caller."
+ },
+ "func_800401D0": {
+  "name": "setDiscDoubleSpeed",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Retries the double-speed mode command after drive recovery until the command is accepted."
+ },
+ "func_80040218": {
+  "name": "startDiscFileRead",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Seeks and starts a double-speed read, retrying failed submissions and resetting the poll counter."
+ },
+ "func_800402B4": {
+  "name": "pollDiscFileRead",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Reports completion, or recovers and restarts the same read after an error or more than 480 polls."
+ },
+ "func_80040480": {
+  "name": "idx_lh",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8004049C": {
+  "name": "sampleRestartsOnVoiceEnd",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Reads the restart flag set from the VAB sample tail."
+ },
+ "func_800404B8": {
+  "name": "idx_lw",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800405C4": {
+  "name": "call6",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80040600": {
+  "name": "call5",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8004079C": {
+  "name": "fwd7",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800407E8": {
+  "name": "setSampleVoicePitch",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80040808": {
+  "name": "setSampleVoiceVolume",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004085C": {
+  "name": "setSampleVoicePitchAndVolume",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800408A8": {
+  "name": "stopAllSampleVoices",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800408FC": {
+  "name": "stopSampleVoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80040968": {
+  "name": "shutDownSampleVoices",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80040990": {
+  "name": "setSampleVolumeScale",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004099C": {
+  "name": "setCdMixVolume",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80040BD0": {
+  "name": "copy_sdata",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80040BE4": {
+  "name": "incsdata",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80040CFC": {
+  "name": "calculateSpatialVolume",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80040EA0": {
+  "name": "wrap",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80041014": {
+  "name": "updateSoundVoices",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Selects up to 24 tracked sounds, updates existing hardware voices, starts selected sounds and keys off unused voices."
+ },
+ "func_8004157C": {
+  "name": "silenceSampleVoices",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80041610": {
+  "name": "setSampleVoicesToMinimumVolume",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80041894": {
+  "name": "queueHudMessage",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80041C84": {
+  "name": "resetHudMessageQueues",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004209C": {
+  "name": "drawTerrainGouraudModel",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and submits Gouraud-shaded GTE packets for a HUD/terrain mesh with ordering-table insertion."
+ },
+ "func_80042348": {
+  "name": "drawVehicleRadarContacts",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Projects roster vehicles onto the HUD radar and draws their markers using the radar RGB bytes in each car\u2019s drive settings."
+ },
+ "func_80042CC4": {
+  "name": "drawVehicleHud",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Draws the active player's vehicle HUD: radar, health/turbo bars, weapon icon, ammo count, target name, and status text."
+ },
+ "func_8004359C": {
+  "name": "stub",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800435A4": {
+  "name": "countFrameVBlank",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800435D4": {
+  "name": "markFrameDrawComplete",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800435E8": {
+  "name": "initializeFrameSyncCallbacks",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80043624": {
+  "name": "clearFrameSyncCallbacks",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004364C": {
+  "name": "installFrameSyncCallbacks",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004367C": {
+  "name": "loadCdTrackTable",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800436E8": {
+  "name": "getCdAudioTrackCount",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80043950": {
+  "name": "retryCdAudioCommand",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800439AC": {
+  "name": "resumeCdAudio",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800439CC": {
+  "name": "pauseCdAudio",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800439EC": {
+  "name": "playCdAudioFromSector",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80043A6C": {
+  "name": "handleCdAudioInterrupt",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "CD-DA report interrupt callback that tracks playback sector bounds and advances or restarts the active music playlist."
+ },
+ "func_80043C6C": {
+  "name": "startCdAudioRange",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80044110": {
+  "name": "initializeBattleSettings",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Installs battle defaults and restores settings for four players from the first matching memory-card file."
+ },
+ "func_800444C8": {
+  "name": "setter",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80044898": {
+  "name": "shouldReloadRoundAssets",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800448CC": {
+  "name": "prepareCampaignRoster",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Initializes or advances the campaign level, selects unique regular opponents and assigns the final opponent slot."
+ },
+ "func_80044C54": {
+  "name": "resetBattleRoundState",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Resets round scores, player lives, level progression, and randomly selects unique CPU campaign opponents."
+ },
+ "func_800452A8": {
+  "name": "spawnCampaignRoster",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80045344": {
+  "name": "spawnEliminationRoster",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800453BC": {
+  "name": "spawnInitialBattleRoster",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004540C": {
+  "name": "setDelayedWord",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80045AB0": {
+  "name": "updateBattleRoundOutcome",
+  "confidence": "named",
+  "source": "filename"
+ },
+ "func_80045C7C": {
+  "name": "drawCenteredTextBlock",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Draws a vertically and horizontally centered block of text lines at x=160 using the active map's text color."
+ },
+ "func_80045DC8": {
+  "name": "drawBattleCenteredText",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800461C0": {
+  "name": "drawRoundSummaryHud",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Draws the end-of-round battle summary overlay with win/loss columns, round status, and confirm prompt."
+ },
+ "func_80046744": {
+  "name": "scheduleLinkErrorExit",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004678C": {
+  "name": "link_three_prims",
+  "confidence": "draft",
+  "source": "manual",
+  "desc": "guarded: copies two vec3 params, calls func_80045DC8, splices 3 GPU packet tags (24-bit addrs) at obj+0x20BD0/BE0/BF0 into chain at obj+0x58; else dispatch on D_800D2D54"
+ },
+ "func_80046994": {
+  "name": "count_units_excluding",
+  "confidence": "draft",
+  "source": "manual",
+  "desc": "counts entries in D_800D2CB0 table (+0x584 count, +0x590 ptrs) whose +0xF54 field != arg"
+ },
+ "func_800469EC": {
+  "name": "switchret",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800471D4": {
+  "name": "listhas",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80047220": {
+  "name": "sendCampaignRulesFromHost",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004740C": {
+  "name": "exchangeLinkRulesForBattleMode",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004745C": {
+  "name": "ltcall",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8004748C": {
+  "name": "linkWaitWithinTimeout",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800474B4": {
+  "name": "configureLinkWait",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80047578": {
+  "name": "linkCableDetected",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800475A4": {
+  "name": "getLinkRole",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800475B4": {
+  "name": "setLinkRole",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800475C8": {
+  "name": "closeLinkPort",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004762C": {
+  "name": "openLinkPort",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80047728": {
+  "name": "transferLinkBlock",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Exchanges checksummed data blocks with retry/acknowledge loops over the PlayStation link cable."
+ },
+ "func_80047D3C": {
+  "name": "performLinkHandshake",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Performs link-cable peer discovery, role negotiation, command exchange, and synchronized display blanking."
+ },
+ "func_80048088": {
+  "name": "equalPasswordButtonSequences",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800480F0": {
+  "name": "matchesEncodedCheat",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Compare the five controller words after swapping adjacent bits and require both terminators."
+ },
+ "func_80048170": {
+  "name": "isCheatEnabled",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Read the enabled word of one of the thirty password records."
+ },
+ "func_8004818C": {
+  "name": "clearCheat",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Clear the enabled word for a password record."
+ },
+ "func_800481A4": {
+  "name": "enableCheat",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Set a password flag during link synchronization and return one."
+ },
+ "func_800481C0": {
+  "name": "activatePasswordCheat",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Enable the matching cheat and return its index, or minus one on a miss."
+ },
+ "func_80048238": {
+  "name": "isReservedCheatPassword",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Identify a cheat sequence so campaign password generation can skip it."
+ },
+ "func_800482A0": {
+  "name": "copyLoadingImageToDisplay",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800483FC": {
+  "name": "bufcopy",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80048454": {
+  "name": "uploadMaskedVramImage",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80048504": {
+  "name": "condstore",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80048608": {
+  "name": "prepareSoundBankAsset",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Initializes the base sound bank and returns zero retained bytes."
+ },
+ "func_80048628": {
+  "name": "relptr",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80048B38": {
+  "name": "uploadAndCopyMenuTim",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80048CA4": {
+  "name": "loadBattleAssets",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Queues and loads sound banks, roster vehicle models, world textures, terrain, and level preview assets from disc with a loading bar."
+ },
+ "func_800490E8": {
+  "name": "setProportionalGlyphSprite",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800491B4": {
+  "name": "setFixedGlyphSprite",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80049228": {
+  "name": "measureGameText",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800492F0": {
+  "name": "rightAlignGameText",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80049330": {
+  "name": "centerGameText",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004937C": {
+  "name": "drawGameText",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Renders a formatted string with optional alignment, RGB tint, and drop shadow into the frame's text sprite packet buffer."
+ },
+ "func_800497D8": {
+  "name": "formatGameText",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80049808": {
+  "name": "formatGameString",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Formats a printf-style string with flags, width, precision, and integer/string/pointer conversions into a destination buffer."
+ },
+ "func_80049FE0": {
+  "name": "getAlignedAssetLoadBase",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Aligns the persistent asset load base to four bytes and returns it."
+ },
+ "func_8004A010": {
+  "name": "getGameHeapStart",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Returns the saved game heap start."
+ },
+ "func_8004A01C": {
+  "name": "setGameHeapStart",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Stores the new game heap start and aligns it to four bytes."
+ },
+ "func_8004A048": {
+  "name": "alignAddressToWord",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Advances the supplied address in place to a four-byte boundary."
+ },
+ "func_8004A078": {
+  "name": "initializeHeapFreeList",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Aligns the start to eight bytes and creates a single free block of the supplied size in eight-byte units."
+ },
+ "func_8004A0BC": {
+  "name": "resetGameHeap",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Rebuilds the free list between the saved game heap start and 0x801FF800."
+ },
+ "func_8004A0F8": {
+  "name": "heap_alloc",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "first-fit free-list malloc over D_800896B8 (INCLUDE_ASM stub, see seed notes)"
+ },
+ "func_8004A1B4": {
+  "name": "linkOrMergeFreeBlock",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Links the successor, merging its units and bypassing its header when the blocks are adjacent."
+ },
+ "func_8004A1F0": {
+  "name": "heap_free",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "free(ptr): address-ordered free-list insert with coalescing via heap_merge_block; hdr at ptr-8"
+ },
+ "func_8004A2C4": {
+  "name": "prependEntityHeader",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004A2E4": {
+  "name": "unlinkEntityHeader",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004A340": {
+  "name": "lookupEntityCollisionHandler",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004A38C": {
+  "name": "spawnEntity",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Allocates and initializes a new game entity of a given kind from the entity type table and links it into the active or attached list."
+ },
+ "func_8004A508": {
+  "name": "destroyEntityHeader",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004A5DC": {
+  "name": "entityListContainsHeader",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004A60C": {
+  "name": "isEntityPayloadRegistered",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004A668": {
+  "name": "requestEntityRemoval",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004A698": {
+  "name": "listclear",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8004A6D0": {
+  "name": "destroyEntityList",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004A764": {
+  "name": "clearAllEntities",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004A7A4": {
+  "name": "pairdispatch",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8004A82C": {
+  "name": "collcheck",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8004A9EC": {
+  "name": "isEntityOutsideMapTiles",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004AAA8": {
+  "name": "listwalk",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8004AB6C": {
+  "name": "stepEntityListsAndCollisions",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004B020": {
+  "name": "recordProjectileVehicleContact",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004B264": {
+  "name": "handleGroundEffectVehicleContact",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004B560": {
+  "name": "handleVehiclePickupContact",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004B6D4": {
+  "name": "applyAnimatedEffectContact",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004B730": {
+  "name": "applyTravelingQuadContact",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004B7D8": {
+  "name": "applyMapStripContact",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004B828": {
+  "name": "applyRibbonContactDamage",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004B854": {
+  "name": "applyVehicleTransformTrigger",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004B954": {
+  "name": "rewardDestroyedGridEntity",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004BBB8": {
+  "name": "initializeMenuPackets",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Sets up the render buffer's menu packets, logo texture and preview lighting."
+ },
+ "func_8004C718": {
+  "name": "setMenuBackEnabled",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004C724": {
+  "name": "findSettingsSaveSlot",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004C7B8": {
+  "name": "classifyParticipantMenu",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004C834": {
+  "name": "updateFrontEndMenu",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Processes a frame of menu input, handles the settings save prompt, and updates the character preview or menu camera."
+ },
+ "func_8004D2A0": {
+  "name": "buildOffsetBlackTriangle",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004D358": {
+  "name": "buildMenuQuadShadow",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004D930": {
+  "name": "drawActiveMenu",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Links menu packets into the frame and draws the active menu's title, entries and controller legend."
+ },
+ "func_8004E570": {
+  "name": "isSelectedMenuDrawCallback",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004E5B0": {
+  "name": "drawMenuOptionPanel",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Measures option labels and draws the focused menu panel, border, shadow and pulsing selection."
+ },
+ "func_8004EC08": {
+  "name": "adjustMenuChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004EF40": {
+  "name": "canEditLocalGameRules",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004F4BC": {
+  "name": "restorePlayerSettingsOnBack",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004F54C": {
+  "name": "acceptPlayerSettings",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004F5DC": {
+  "name": "updateControllerBindingMenu",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Moves the selection among twelve controller actions, clears or captures a binding, and applies the controller presets."
+ },
+ "func_8004F7D8": {
+  "name": "findControllerButtonEntry",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004F884": {
+  "name": "getControllerButtonLabel",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004F8BC": {
+  "name": "getControllerButtonGlyph",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004F8F4": {
+  "name": "drawControllerBindings",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Draws twelve action labels and cycles through the assigned buttons for the active controller profile."
+ },
+ "func_8004FC44": {
+  "name": "updateVibrationChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004FCAC": {
+  "name": "drawVibrationChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004FD14": {
+  "name": "updateAbbreviatedDisplayChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004FD7C": {
+  "name": "drawAbbreviatedDisplayChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004FDE4": {
+  "name": "resetCardBlockSelection",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004FDF0": {
+  "name": "canSelectCardSave",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8004FEE8": {
+  "name": "drawCardSaveWarnings",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80050164": {
+  "name": "getCardTitleGlyphBitmap",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80050190": {
+  "name": "uploadCardTitleGlyphs",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Unpacks 1-bit Shift-JIS memory card title glyphs into a 4-bit texture buffer and uploads four 16-row strips to VRAM."
+ },
+ "func_80050630": {
+  "name": "drawCardSlotStatus",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Draws the status message or save-file title for a memory card slot (unformatted, empty, damaged, or valid)."
+ },
+ "func_800507C0": {
+  "name": "drawCardBlockMenu",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800508EC": {
+  "name": "recflag",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80050958": {
+  "name": "drawOverwriteBlockPreview",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800509D0": {
+  "name": "pollCardSettingsReadComplete",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800509F4": {
+  "name": "updateCardSettingsSave",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Writes the settings file header, player settings and directory entry over successive card updates."
+ },
+ "func_80050FE0": {
+  "name": "recguard",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80051074": {
+  "name": "drawUnformattedCardWarning",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005115C": {
+  "name": "stepCardFormat",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800513B4": {
+  "name": "generateCampaignPassword",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800518C8": {
+  "name": "resetMainMenuLinkState",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800518F0": {
+  "name": "chooseNewGameTarget",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80051970": {
+  "name": "pollJoinMenuHandshake",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80051CFC": {
+  "name": "clampLocalPlayerSettings",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80051DFC": {
+  "name": "updateNewGameMenu",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "NEW GAME menu update callback at 0x80080048. Exchanges rules and input on linked consoles and connects the selected game mode and player menus."
+ },
+ "func_80052378": {
+  "name": "updateGameTypeChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800523B4": {
+  "name": "drawGameTypeChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80052404": {
+  "name": "getLocalPlayerChoiceLimit",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80052480": {
+  "name": "updatePlayerCountChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800525B0": {
+  "name": "updateDifficultyChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800525EC": {
+  "name": "drawDifficultyChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80052638": {
+  "name": "updateMenuLinkChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005268C": {
+  "name": "drawMenuLinkChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005296C": {
+  "name": "canChooseCpuAlly",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800529C4": {
+  "name": "updateCpuAllyChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80052A00": {
+  "name": "drawCpuAllyChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80052A70": {
+  "name": "canPoolTournamentLives",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80052A98": {
+  "name": "updatePoolLivesChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80052AD4": {
+  "name": "drawPoolLivesChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80052B44": {
+  "name": "updateDeathmatchWorldChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80052B80": {
+  "name": "drawLevelPreviewMesh",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Transforms and renders the rotating 3D arena preview mesh shown on the level selection menu."
+ },
+ "func_800535D8": {
+  "name": "updateDeathmatchWorldRule",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053614": {
+  "name": "drawDeathmatchWorldRule",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053664": {
+  "name": "updateMatchEndLimit",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053804": {
+  "name": "updateMatchEndMode",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005386C": {
+  "name": "drawMatchEndMode",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800538BC": {
+  "name": "updateCpuCarCountChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053A7C": {
+  "name": "hasConfiguredCpuCars",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053A8C": {
+  "name": "updateCpuSelectionRule",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053AC8": {
+  "name": "drawCpuSelectionRule",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053B34": {
+  "name": "skipUnavailableMenuVehicle",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053C14": {
+  "name": "updateOpponentVehicleChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053CF0": {
+  "name": "updateAllyVehicleChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053EB0": {
+  "name": "drawOpponentVehicleChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053EEC": {
+  "name": "drawAllyVehicleChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053F0C": {
+  "name": "updatePlayerVehicleChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053F88": {
+  "name": "drawPlayerVehicleChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80053FAC": {
+  "name": "copyLowerImageToMenuPage",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005421C": {
+  "name": "linkOpponentSubmenus",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005429C": {
+  "name": "linkOpponent1Submenus",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800542BC": {
+  "name": "linkOpponent2Submenus",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800542DC": {
+  "name": "linkOpponent3Submenus",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800542FC": {
+  "name": "linkOpponent4Submenus",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005431C": {
+  "name": "linkOpponent5Submenus",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005433C": {
+  "name": "linkOpponent6Submenus",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005435C": {
+  "name": "linkOpponent7Submenus",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005440C": {
+  "name": "linkPlayer1Submenus",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005442C": {
+  "name": "linkPlayer2Submenus",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005444C": {
+  "name": "linkPlayer3Submenus",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005446C": {
+  "name": "linkPlayer4Submenus",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005448C": {
+  "name": "setMenuDisplayPosition",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800544C4": {
+  "name": "applyMenuSampleVolume",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800544E4": {
+  "name": "applyMenuCdVolume",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054504": {
+  "name": "previewMenuDithering",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054574": {
+  "name": "updateSettingsMenu",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054698": {
+  "name": "acceptMenuSettings",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005471C": {
+  "name": "adjustMenuScreenPosition",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054898": {
+  "name": "updateSoundVolumeChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054A40": {
+  "name": "drawSoundVolumeBar",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054A8C": {
+  "name": "updateMusicVolumeChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054B14": {
+  "name": "drawMusicVolumeBar",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054B60": {
+  "name": "updateDitherChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054BB4": {
+  "name": "drawDitherChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054C04": {
+  "name": "updateInGameMenuChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054C40": {
+  "name": "drawInGameMenuChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054C90": {
+  "name": "updateSkipFramesChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054CCC": {
+  "name": "drawSkipFramesChoice",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054D1C": {
+  "name": "resetCardTransferState",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054F2C": {
+  "name": "pollCardHeaderRead",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054F60": {
+  "name": "writeCardHeaderSector",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80054F94": {
+  "name": "call5",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80054FCC": {
+  "name": "call5",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80055004": {
+  "name": "call5",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80055040": {
+  "name": "call5",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8005507C": {
+  "name": "call5",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800550B8": {
+  "name": "call5",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800550F4": {
+  "name": "writeAllocatedCardDirectoryEntry",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80055138": {
+  "name": "writeFreeCardDirectoryEntry",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005517C": {
+  "name": "pollFormatCardHeader",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800551C4": {
+  "name": "pollFormatCardBackupHeader",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005520C": {
+  "name": "writeInvalidCardSignature",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005524C": {
+  "name": "fillCardWithErasedSectors",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80055298": {
+  "name": "getCardFormatState",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800555DC": {
+  "name": "cardSlotTitle",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80055634": {
+  "name": "cardSlotFilename",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800559FC": {
+  "name": "drawCardSlotGrid",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Draws the memory card save-slot icon grid with selection highlight and slot icons."
+ },
+ "func_800561A8": {
+  "name": "looksLikeNarrowCardTitle",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80056290": {
+  "name": "decodeCardTitleString",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005632C": {
+  "name": "encodeCardTitleString",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800563B8": {
+  "name": "loadAndPlayMovieOverlay",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "Loads MOVIE_R.MOD at the asset base, relocates it, starts the heap at the relocation table, and calls the entry point."
+ },
+ "func_8005654C": {
+  "name": "open",
+  "confidence": "exact",
+  "source": "bios:B0(0x32)"
+ },
+ "func_8005655C": {
+  "name": "read",
+  "confidence": "exact",
+  "source": "bios:B0(0x34)"
+ },
+ "func_8005656C": {
+  "name": "write",
+  "confidence": "exact",
+  "source": "bios:B0(0x35)"
+ },
+ "func_8005657C": {
+  "name": "close",
+  "confidence": "exact",
+  "source": "bios:B0(0x36)"
+ },
+ "func_8005658C": {
+  "name": "Krom2RawAdd",
+  "confidence": "exact",
+  "source": "bios:B0(0x51)"
+ },
+ "func_8005659C": {
+  "name": "PsyqBzero",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800565CC": {
+  "name": "toupper",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80056600": {
+  "name": "tolower",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8005663C": {
+  "name": "memchr",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8005668C": {
+  "name": "PsyqBcmp",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800566DC": {
+  "name": "PsyqMemcpy",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005671C": {
+  "name": "memmove",
+  "confidence": "exact",
+  "source": "psyq:libc2.lib"
+ },
+ "func_8005678C": {
+  "name": "memset",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800567BC": {
+  "name": "PsyqStrcat",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800568DC": {
+  "name": "PsyqStrcpy",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005692C": {
+  "name": "PsyqStrlen",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005696C": {
+  "name": "PsyqStrncmp",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800569EC": {
+  "name": "_card_write",
+  "confidence": "exact",
+  "source": "bios:B0(0x4e)"
+ },
+ "func_800569FC": {
+  "name": "_card_read",
+  "confidence": "exact",
+  "source": "bios:B0(0x4f)"
+ },
+ "func_80056A0C": {
+  "name": "_new_card",
+  "confidence": "exact",
+  "source": "bios:B0(0x50)"
+ },
+ "func_80056A1C": {
+  "name": "_card_status",
+  "confidence": "exact",
+  "source": "bios:B0(0x5c)"
+ },
+ "func_80056A2C": {
+  "name": "InitCARD",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80056A98": {
+  "name": "StartCARD",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80056AD0": {
+  "name": "StopCARD",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80056AFC": {
+  "name": "EnterCriticalSection",
+  "confidence": "exact",
+  "source": "bios:syscall(1)"
+ },
+ "func_80056B0C": {
+  "name": "ExitCriticalSection",
+  "confidence": "exact",
+  "source": "bios:syscall(2)"
+ },
+ "func_80056B1C": {
+  "name": "ChangeClearPAD",
+  "confidence": "exact",
+  "source": "bios:B0(0x5b)"
+ },
+ "func_80056B38": {
+  "name": "getter",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80056B48": {
+  "name": "init",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80056BD8": {
+  "name": "init",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80056C68": {
+  "name": "wrap3ret1",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80056C98": {
+  "name": "multicall",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80056D48": {
+  "name": "init",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80056D80": {
+  "name": "wait",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80056DE8": {
+  "name": "andpred",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80056E2C": {
+  "name": "InitPAD",
+  "confidence": "exact",
+  "source": "bios:B0(0x12)"
+ },
+ "func_80056E3C": {
+  "name": "StartPAD",
+  "confidence": "exact",
+  "source": "bios:B0(0x13)"
+ },
+ "func_80056E4C": {
+  "name": "StopPAD",
+  "confidence": "exact",
+  "source": "bios:B0(0x14)"
+ },
+ "func_80056E5C": {
+  "name": "PAD_init",
+  "confidence": "exact",
+  "source": "bios:B0(0x15)"
+ },
+ "func_80056E6C": {
+  "name": "SysEnqIntRP",
+  "confidence": "exact",
+  "source": "bios:C0(0x02)"
+ },
+ "func_80056E7C": {
+  "name": "SysDeqIntRP",
+  "confidence": "exact",
+  "source": "bios:C0(0x03)"
+ },
+ "func_80056EB4": {
+  "name": "_patch_pad",
+  "confidence": "named",
+  "source": "manual",
+  "desc": "libapi kernel patch: GetB0Table via B(0x57), rewrites entry 0x5B*4=ChangeClearPAD"
+ },
+ "func_80056F2C": {
+  "name": "FlushCache",
+  "confidence": "exact",
+  "source": "bios:A0(0x44)"
+ },
+ "func_80056F3C": {
+  "name": "kernel_patch_b0",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_80056FAC": {
+  "name": "InitCARD",
+  "confidence": "exact",
+  "source": "bios:B0(0x4a)"
+ },
+ "func_80056FBC": {
+  "name": "StartCARD",
+  "confidence": "exact",
+  "source": "bios:B0(0x4b)"
+ },
+ "func_80056FCC": {
+  "name": "StopCARD",
+  "confidence": "exact",
+  "source": "bios:B0(0x4c)",
+  "desc": "stub + extra hand-asm tail after the jr (merged symbol)"
+ },
+ "func_80057008": {
+  "name": "pad_irq_hook_body",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_8005704C": {
+  "name": "kernel_ram_thunk",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_80057074": {
+  "name": "kernel_patch_c0",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_80057108": {
+  "name": "kernel_patch_b0_2",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_80057178": {
+  "name": "callcopy",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800571AC": {
+  "name": "kernel_patch_c0_2",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_8005722C": {
+  "name": "dispatch",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80057314": {
+  "name": "wrap",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80057378": {
+  "name": "wrap",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800573DC": {
+  "name": "SetDefDrawEnv",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80057490": {
+  "name": "SetDefDispEnv",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800574CC": {
+  "name": "ResetGraph",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80057740": {
+  "name": "byte_getter",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80057848": {
+  "name": "condvtcall",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80057AF4": {
+  "name": "vtdispatch",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80057B54": {
+  "name": "vtdispatch",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80057BB4": {
+  "name": "MoveImage",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80057DE0": {
+  "name": "DrawPrim",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80057EAC": {
+  "name": "init",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80058044": {
+  "name": "GetDrawEnv",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80058078": {
+  "name": "PutDispEnv",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80058570": {
+  "name": "GetDispEnv",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800585A4": {
+  "name": "GetODE",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800585D4": {
+  "name": "SetTexWindow",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005860C": {
+  "name": "SetDrawArea",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005868C": {
+  "name": "SetDrawOffset",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800586CC": {
+  "name": "SetPriority",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800586F4": {
+  "name": "SetDrawStp",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005871C": {
+  "name": "SetDrawMode",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80058BD8": {
+  "name": "get_mode",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80058BF8": {
+  "name": "get_cs",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80058C90": {
+  "name": "get_ce",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80058D28": {
+  "name": "get_ofs",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80058D44": {
+  "name": "get_tw",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80058DC4": {
+  "name": "_status",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80058DDC": {
+  "name": "_otc",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80058EBC": {
+  "name": "_clr",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800595A8": {
+  "name": "storeidx",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800595CC": {
+  "name": "bytetable",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800595E0": {
+  "name": "_cwb",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80059620": {
+  "name": "_cwc",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80059668": {
+  "name": "_param",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80059698": {
+  "name": "_addque",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800596BC": {
+  "name": "_addque2",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005996C": {
+  "name": "_exeque",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80059BCC": {
+  "name": "_reset",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80059E58": {
+  "name": "set_alarm",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80059E8C": {
+  "name": "get_alarm",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80059FD0": {
+  "name": "_version",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005A248": {
+  "name": "MoveImage2",
+  "confidence": "exact",
+  "source": "psyq:libgpu.lib"
+ },
+ "func_8005A38C": {
+  "name": "DrawOTag2",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005A488": {
+  "name": "GPU_dummy",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005A4B0": {
+  "name": "gpuMemset",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005A4DC": {
+  "name": "GPU_cw",
+  "confidence": "exact",
+  "source": "bios:A0(0x49)"
+ },
+ "func_8005A4EC": {
+  "name": "PsyqPrintf",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005A52C": {
+  "name": "prnt",
+  "confidence": "exact",
+  "source": "psyq:libc2.lib"
+ },
+ "func_8005ABCC": {
+  "name": "_putchar",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005ACC8": {
+  "name": "_putchar_flash",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005AD04": {
+  "name": "putchar",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005AE2C": {
+  "name": "bitpack",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8005AE6C": {
+  "name": "bitshuffle",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8005AE8C": {
+  "name": "SetSemiTrans",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005AEBC": {
+  "name": "SetShadeTex",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005AEEC": {
+  "name": "SetPolyF3",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005AF0C": {
+  "name": "SetPolyF4",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005AF2C": {
+  "name": "SetPolyFT4",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005AF4C": {
+  "name": "SetPolyG4",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005AF6C": {
+  "name": "SetPolyGT4",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005AF8C": {
+  "name": "SetSprt",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005AFAC": {
+  "name": "SetTile",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005AFCC": {
+  "name": "SetLineG2",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005AFEC": {
+  "name": "gpupkt2",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8005B01C": {
+  "name": "rsin",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005B058": {
+  "name": "sin_1",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005B0EC": {
+  "name": "rcos",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005B34C": {
+  "name": "MulMatrix0",
+  "confidence": "exact",
+  "source": "psyq:libgte.lib:MTX_000",
+  "desc": "Multiplies the 3-by-3 rotations and writes the result to the third matrix."
+ },
+ "func_8005B45C": {
+  "name": "CompMatrix",
+  "confidence": "exact",
+  "source": "psyq:libgte.lib:MTX_003",
+  "desc": "Composes the rotations and translations and writes the transform to the third matrix."
+ },
+ "func_8005BA2C": {
+  "name": "matrix_scale_q12",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_8005C43C": {
+  "name": "rot_matrix",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_8005C6CC": {
+  "name": "rot_matrix_x",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_8005C86C": {
+  "name": "rot_matrix_y",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_8005CA0C": {
+  "name": "rot_matrix_z",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_8005CBAC": {
+  "name": "ratan2",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_8005CE0C": {
+  "name": "CdGetToc",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005CE30": {
+  "name": "cd_lib_dispatch",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_8005D0E0": {
+  "name": "deliverCdSyncEvent",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D108": {
+  "name": "deliverCdReadyEvent",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D130": {
+  "name": "deliverCdReadEvent",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D15C": {
+  "name": "DeliverEvent",
+  "confidence": "exact",
+  "source": "psyq:libapi.lib"
+ },
+ "func_8005D16C": {
+  "name": "CdStatus",
+  "confidence": "exact",
+  "source": "psyq:libcd.lib"
+ },
+ "func_8005D17C": {
+  "name": "CdMode",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D18C": {
+  "name": "CdLastCom",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D19C": {
+  "name": "CdLastPos",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D1A8": {
+  "name": "CdReset",
+  "confidence": "named",
+  "source": "PsyQ LIBCD archive"
+ },
+ "func_8005D214": {
+  "name": "CdFlush",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D234": {
+  "name": "CdSetDebug",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D248": {
+  "name": "CdComstr",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D27C": {
+  "name": "CdIntstr",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D2B0": {
+  "name": "CdSync",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D2D0": {
+  "name": "CdReady",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D2F0": {
+  "name": "CdSyncCallback",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D304": {
+  "name": "CdReadyCallback",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D318": {
+  "name": "CdControl",
+  "confidence": "exact",
+  "source": "psyq:libcd.lib"
+ },
+ "func_8005D454": {
+  "name": "CdControlF",
+  "confidence": "exact",
+  "source": "psyq:libcd.lib"
+ },
+ "func_8005D6D4": {
+  "name": "CdMix",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D6F4": {
+  "name": "negcall",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8005D714": {
+  "name": "negcall",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8005D734": {
+  "name": "CdDataCallback",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D758": {
+  "name": "CdDataSync",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005D778": {
+  "name": "CdIntToPos",
+  "confidence": "named",
+  "source": "manual-idiom",
+  "desc": "libcd by idiom: +150 lead-in, magic /75 /60, BCD %10 split"
+ },
+ "func_8005D87C": {
+  "name": "msf2lba",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8005D8FC": {
+  "name": "pollCdInterrupt",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005DE58": {
+  "name": "CD_sync",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005E0D8": {
+  "name": "CD_ready",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005E3A0": {
+  "name": "CD_cw",
+  "confidence": "exact",
+  "source": "psyq:libcd.lib"
+ },
+ "func_8005E7AC": {
+  "name": "CD_vol",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005E834": {
+  "name": "CD_flush",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005E908": {
+  "name": "CD_initvol",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005E9F8": {
+  "name": "CD_initintr",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005EA44": {
+  "name": "CD_init",
+  "confidence": "exact",
+  "source": "psyq:libcd.lib"
+ },
+ "func_8005EC24": {
+  "name": "CD_datasync",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005ED8C": {
+  "name": "hwinit",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8005EE8C": {
+  "name": "gpusend",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8005EF78": {
+  "name": "CD_set_test_parmnum",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005EF84": {
+  "name": "dispatchCdInterruptCallbacks",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005F05C": {
+  "name": "puts",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005F0BC": {
+  "name": "handleCdReadReady",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005F31C": {
+  "name": "advanceCdReadSector",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005F76C": {
+  "name": "poll",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8005F834": {
+  "name": "getset",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8005F86C": {
+  "name": "VSync",
+  "confidence": "exact",
+  "source": "psyq:LIBETC VSYNC, verified linked member"
+ },
+ "func_8005F9E4": {
+  "name": "waitForTargetVBlank",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8005FA7C": {
+  "name": "ChangeClearRCnt",
+  "confidence": "exact",
+  "source": "bios:C0(0x0a)"
+ },
+ "func_8005FA8C": {
+  "name": "ResetCallback",
+  "confidence": "exact",
+  "source": "psyq:LIBETC INTR, verified linked member"
+ },
+ "func_8005FABC": {
+  "name": "InterruptCallback",
+  "confidence": "exact",
+  "source": "psyq:LIBETC INTR, verified linked member"
+ },
+ "func_8005FAEC": {
+  "name": "DMACallback",
+  "confidence": "exact",
+  "source": "psyq:LIBETC INTR, verified linked member"
+ },
+ "func_8005FB1C": {
+  "name": "VSyncCallback",
+  "confidence": "exact",
+  "source": "psyq:LIBETC INTR, verified linked member"
+ },
+ "func_8005FB50": {
+  "name": "VSyncCallbacks",
+  "confidence": "exact",
+  "source": "psyq:LIBETC INTR, verified linked member"
+ },
+ "func_8005FB80": {
+  "name": "StopCallback",
+  "confidence": "exact",
+  "source": "psyq:LIBETC INTR, verified linked member"
+ },
+ "func_8005FBB0": {
+  "name": "RestartCallback",
+  "confidence": "exact",
+  "source": "psyq:LIBETC INTR, verified linked member"
+ },
+ "func_8005FBE0": {
+  "name": "CheckCallback",
+  "confidence": "exact",
+  "source": "psyq:LIBETC INTR, verified linked member"
+ },
+ "func_8005FBF0": {
+  "name": "GetIntrMask",
+  "confidence": "exact",
+  "source": "psyq:LIBETC INTR, verified linked member"
+ },
+ "func_8005FC08": {
+  "name": "SetIntrMask",
+  "confidence": "exact",
+  "source": "psyq:LIBETC INTR, verified linked member"
+ },
+ "func_8005FC20": {
+  "name": "startIntr",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80060010": {
+  "name": "stopIntr",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800600B0": {
+  "name": "restoreInterruptState",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80060128": {
+  "name": "clearInterruptStateWords",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80060154": {
+  "name": "_96_remove",
+  "confidence": "exact",
+  "source": "bios:A0(0x72)"
+ },
+ "func_8006016C": {
+  "name": "ReturnFromException",
+  "confidence": "exact",
+  "source": "bios:B0(0x17)"
+ },
+ "func_8006017C": {
+  "name": "ResetEntryInt",
+  "confidence": "exact",
+  "source": "bios:B0(0x18)"
+ },
+ "func_8006018C": {
+  "name": "HookEntryInt",
+  "confidence": "exact",
+  "source": "bios:B0(0x19)"
+ },
+ "func_8006021C": {
+  "name": "startIntrVSync",
+  "confidence": "exact",
+  "source": "psyq:LIBETC INTR_VB, verified linked member"
+ },
+ "func_80060274": {
+  "name": "fpcall",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800602E0": {
+  "name": "setifne",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8006030C": {
+  "name": "clearVBlankHandlers",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8006033C": {
+  "name": "startIntrDMA",
+  "confidence": "exact",
+  "source": "psyq:LIBETC INTR_DMA, verified linked member"
+ },
+ "func_80060508": {
+  "name": "setDmaChannelHandler",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800605B4": {
+  "name": "clearDmaHandlers",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800605DC": {
+  "name": "SetVideoMode",
+  "confidence": "exact",
+  "source": "psyq:LIBETC VMODE, verified linked member"
+ },
+ "func_800605F0": {
+  "name": "GetVideoMode",
+  "confidence": "exact",
+  "source": "psyq:LIBETC VMODE, verified linked member"
+ },
+ "func_8006060C": {
+  "name": "wrap0",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8006062C": {
+  "name": "reset",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80060714": {
+  "name": "init",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8006078C": {
+  "name": "OpenEvent",
+  "confidence": "exact",
+  "source": "bios:B0(0x08)"
+ },
+ "func_8006079C": {
+  "name": "EnableEvent",
+  "confidence": "exact",
+  "source": "bios:B0(0x0c)"
+ },
+ "func_80060A2C": {
+  "name": "writeSpuTransferFifo",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80060BEC": {
+  "name": "_spu_FiDMA",
+  "confidence": "exact",
+  "source": "psyq:libspu.lib"
+ },
+ "func_80060CA8": {
+  "name": "_spu_Fr_",
+  "confidence": "exact",
+  "source": "psyq:libspu.lib"
+ },
+ "func_80060D50": {
+  "name": "_spu_t",
+  "confidence": "exact",
+  "source": "psyq:libspu.lib"
+ },
+ "func_80060FD0": {
+  "name": "dispatch",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80061054": {
+  "name": "threecall",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800610B8": {
+  "name": "setshift",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800610FC": {
+  "name": "_spu_FsetRXXa",
+  "confidence": "exact",
+  "source": "psyq:libspu.lib"
+ },
+ "func_800611A0": {
+  "name": "lookupshift",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800611DC": {
+  "name": "condbits",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80061234": {
+  "name": "selectSpuDmaWriteTiming",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8006125C": {
+  "name": "selectSpuDmaReadTiming",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80061284": {
+  "name": "_spu_Fw1ts",
+  "confidence": "exact",
+  "source": "psyq:libspu.lib"
+ },
+ "func_800612EC": {
+  "name": "wrap",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8006139C": {
+  "name": "CloseEvent",
+  "confidence": "exact",
+  "source": "bios:B0(0x09)"
+ },
+ "func_800613AC": {
+  "name": "DisableEvent",
+  "confidence": "exact",
+  "source": "bios:B0(0x0d)"
+ },
+ "func_8006157C": {
+  "name": "call2",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800615AC": {
+  "name": "clampcall",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8006160C": {
+  "name": "shiftcfg",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8006166C": {
+  "name": "setbool",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8006174C": {
+  "name": "TestEvent",
+  "confidence": "exact",
+  "source": "bios:B0(0x0b)",
+  "desc": "stub + extra hand-asm tail after the jr (merged symbol)"
+ },
+ "func_800619AC": {
+  "name": "SpuSetVoiceAttr",
+  "confidence": "exact",
+  "source": "psyq:libspu.lib"
+ },
+ "func_80061FAC": {
+  "name": "lerp",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8006229C": {
+  "name": "twoshorts",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800622BC": {
+  "name": "twoshorts",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800622DC": {
+  "name": "bitset",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8006231C": {
+  "name": "boot_reinit",
+  "confidence": "draft",
+  "source": "manual-idiom"
+ },
+ "func_8006249C": {
+  "name": "InitHeap",
+  "confidence": "exact",
+  "source": "bios:A0(0x39)",
+  "desc": "kernel InitHeap A(0x39) \u2014 distinct from game-side heap_init @8004A078"
+ },
+ "func_800624AC": {
+  "name": "__divdi3",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80062544": {
+  "name": "__udivmoddi4",
+  "confidence": "exact",
+  "source": "libgcc:libgcc.a"
+ },
+ "func_80062B54": {
+  "name": "callcond",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80062B98": {
+  "name": "callcond",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80062BE4": {
+  "name": "stub",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80062BEC": {
+  "name": "reqlock",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80062C44": {
+  "name": "SioSyncroRead",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80062E98": {
+  "name": "stateinit",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8006369C": {
+  "name": "HandleSio",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80063AEC": {
+  "name": "r_sioopen",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80063AF4": {
+  "name": "r_sioclose",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80063C74": {
+  "name": "__nulldev",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80063C84": {
+  "name": "AddDrv",
+  "confidence": "exact",
+  "source": "bios:B0(0x47)"
+ },
+ "func_80063CC4": {
+  "name": "wrap",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80063CE4": {
+  "name": "PadStopCom",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80063D04": {
+  "name": "PadChkMtap",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80063D50": {
+  "name": "PadGetState",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80063E1C": {
+  "name": "PadInfoMode",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80063F14": {
+  "name": "PadInfoAct",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80063FE8": {
+  "name": "PadInfoComb",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80064090": {
+  "name": "PadSetActAlign",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800640C8": {
+  "name": "PadSetMainMode",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80064110": {
+  "name": "PadSetAct",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8006427C": {
+  "name": "_padSetVsyncParam",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800642A8": {
+  "name": "pollPadVSyncCallback",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80064310": {
+  "name": "_padIntPad",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800644A0": {
+  "name": "_padChkVsync",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80064580": {
+  "name": "_padStopCom",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800645C4": {
+  "name": "_padInitSioMode",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800648F8": {
+  "name": "stepPadSerialTransfer",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800649E8": {
+  "name": "_padSioRW",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80064BF8": {
+  "name": "_padSioRW2",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80064E70": {
+  "name": "_padClrIntSio0",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80064F00": {
+  "name": "_padWaitRXready",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80064F34": {
+  "name": "setter",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80064F40": {
+  "name": "setfields3",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80064F50": {
+  "name": "switch3",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80065244": {
+  "name": "sizecalc",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80065350": {
+  "name": "dispatch",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800657F0": {
+  "name": "init",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80065858": {
+  "name": "setfields_M",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_8006593C": {
+  "name": "initcb",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_800659D4": {
+  "name": "switch",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80065A28": {
+  "name": "flagcall",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80065A88": {
+  "name": "setfields_C",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80065AA8": {
+  "name": "preparePadModelQuery",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80065ABC": {
+  "name": "preparePadModeQuery",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80065ADC": {
+  "name": "preparePadActuatorQuery",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80065AFC": {
+  "name": "preparePadCombinationQuery",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80065B1C": {
+  "name": "preparePadCommand4B",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80065B34": {
+  "name": "beginPadSerialExchange",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80065B7C": {
+  "name": "sendPadCommandByte",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80065C54": {
+  "name": "readPadResponseLength",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80065D8C": {
+  "name": "transferPadResponseBytes",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8006637C": {
+  "name": "clearflags",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80066508": {
+  "name": "shiftPadCommandHistory",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_8006654C": {
+  "name": "getPadOutgoingByte",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800668D8": {
+  "name": "findPadPortIdentifier",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80066954": {
+  "name": "resolvePadPort",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_800669C4": {
+  "name": "setvtable",
+  "confidence": "draft",
+  "source": "filename"
+ },
+ "func_80067454": {
+  "name": "setRC2wait",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80067474": {
+  "name": "chkRC2wait",
+  "confidence": "named",
+  "source": "manual"
+ },
+ "func_80046FC4": {
+  "name": "announcePlayerMatchLoss",
+  "confidence": "named"
+ },
+ "func_80027B74": {
+  "name": "updateBurstParticle",
+  "confidence": "named"
+ },
+ "func_800163A0": {
+  "name": "traceNavigationSegment",
+  "confidence": "named"
+ },
+ "func_8001746C": {
+  "name": "hasAvailableNavigationHealthPickup",
+  "confidence": "named"
+ },
+ "func_8003F000": {
+  "name": "setPlayerViewDirection",
+  "confidence": "named"
+ },
+ "func_8003F0E8": {
+  "name": "buildPlayerViewMatrix",
+  "confidence": "named"
+ },
+ "func_8002A2AC": {
+  "name": "drawBillboardQuad",
+  "confidence": "named"
+ },
+ "func_80012A20": {
+  "name": "setMapFramePacketsEnabled",
+  "confidence": "named"
+ },
+ "func_80012AC8": {
+  "name": "setCurrentMapFacesEnabled",
+  "confidence": "named"
+ },
+ "func_80012B64": {
+  "name": "resetMapEntryStates",
+  "confidence": "named"
+ },
+ "func_80010000": {
+  "name": "drawVehiclePrototype40ByteBudget",
+  "confidence": "named"
+ },
+ "func_800103A4": {
+  "name": "drawVehiclePrototype76ByteBudget",
+  "confidence": "named"
+ },
+ "func_80010764": {
+  "name": "drawVehiclePrototype36ByteBudget",
+  "confidence": "named"
+ },
+ "func_80010B1C": {
+  "name": "drawVisibleTerrainTiles",
+  "confidence": "named"
+ },
+ "func_80013D94": {
+  "name": "gteVecLengthQ12",
+  "confidence": "named"
+ },
+ "func_80013DEC": {
+  "name": "gteRotateVec16To16",
+  "confidence": "named"
+ },
+ "func_80013F20": {
+  "name": "gteCrossVec16",
+  "confidence": "named"
+ },
+ "func_80014038": {
+  "name": "gteAddScaledVec16To32",
+  "confidence": "named"
+ },
+ "func_80014144": {
+  "name": "buildThreeAngleRotation",
+  "confidence": "named"
+ },
+ "func_80014500": {
+  "name": "sumT3T4T5",
+  "confidence": "named"
+ },
+ "func_8001E47C": {
+  "name": "normalizeAndStoreVec16",
+  "confidence": "named"
+ },
+ "func_8001E49C": {
+  "name": "normalizeGteRegisterVector",
+  "confidence": "named"
+ }
+}
