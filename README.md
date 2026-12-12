@@ -25,14 +25,12 @@ make -j8 check
 
 `make extract` verifies the disc revision and imports the executable and 74 files used by the build and tests. To leave the image where it is, use `make extract DISC="/path/to/game.cue"` instead.
 
-A successful build prints `MATCH` and writes the 655,360-byte executable to `build/scus_942.49`.
+`make -j8 check` builds the game executable at `build/scus_942.49` and prints `MATCH` if all 655,360 bytes match the original.
 
 ## Playing in an emulator
 
-1. Once the build prints `MATCH`, run `make disc` with your CUE and BIN files in `disc/`. If they're elsewhere, run `make disc DISC="/path/to/game.cue"`.
-2. Open the **.cue file** in `build/disc/` with a PlayStation emulator such as DuckStation.
-
-This creates a playable copy with the rebuilt executable and leaves your original disc image untouched.
+1. **Create a playable disc image.** Run `make disc` to put the rebuilt executable into a copy of your disc image. Your original files stay untouched. If your CUE and BIN files are outside `disc/`, use `make disc DISC="/path/to/game.cue"`.
+2. **Start the game.** Open the new `.cue` file in `build/disc/` with a PlayStation emulator such as DuckStation.
 
 [Other input formats](docs/BUILD.md#choose-your-input) · [Other releases and movie player](docs/BUILD.md#other-builds) · [Tests and verification](docs/BUILD.md#verification)
 
