@@ -136,6 +136,16 @@ dashboard:
 
 all: check
 
+# Pass paths through the environment so spaces in disc names survive the shell.
+.PHONY: extract disc check-assets
+export DISC
+extract disc:
+	python3 tools/import_disc.py $@ "$$DISC"
+disc: check
+
+check-assets:
+	python3 tools/check_assets.py
+
 # Run after make split. The separate reference audit needs its own assembler checkout.
 .PHONY: verify
 verify: check-us10

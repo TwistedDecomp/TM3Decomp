@@ -1,6 +1,30 @@
-# Building and verifying TM3Decomp
+# Build guide
 
-Use an x86-64 Linux host with i386 executable support. The native GCC 2.7.2 tools require a kernel that can run 32-bit ELF files. Use a checkout path without spaces. Run commands from the repository root.
+Start with the **US Rev 1** disc (v1.1). The original US release uses the same executable filename but different bytes. You need Rev 1 for the initial split even if you plan to build the earlier release.
+
+Use x86-64 Linux with i386 executable support for the native 32-bit GCC tools. Keep the repository path free of spaces. Disc filenames can contain spaces. Run all commands from the repository root.
+
+## Choose your input
+
+You can import the disc with GNU Make and Python 3 before installing the PlayStation toolchain. Use only files you have permission to use.
+
+| What you have | What to do |
+| --- | --- |
+| CUE and one or more BINs | Keep the filenames from the CUE. Put them together in `disc/` and run `make extract`, or point directly to the CUE as shown below. |
+| Track 01 BIN only | Run `make extract DISC="/path/to/Track 01.bin"`. The data track must use MODE2/2352 with its first sector at offset zero. |
+| ISO with 2,048-byte sectors | Run `make extract DISC="/path/to/game.iso"`. The original sector layout must be intact. A data-only image lacks the CD audio tracks. |
+| Extracted executable | Place `SCUS_942.49` in the repository root and skip `make extract`. The executable is enough for the retail builds. Disc-dependent tests also need the [listed assets](campaign_assets.csv) at their original paths. |
+| CHD or compressed archive | Convert to BIN/CUE or unpack the archive first. |
+
+### Import from another directory
+
+```sh
+make extract DISC="/path/to/Twisted Metal III (v1.1).cue"
+```
+
+The importer checks the executable and all 74 [asset digests](campaign_assets.csv) before writing files. It places the executable, movie module, images and sound banks in the repository root, plus the files under `CARS/`, `MENU/` and `WORLDS/`. The full-motion videos and music remain on the original disc image. Matching files are reused. If any file differs, the import stops without replacing it.
+
+If you have multiple dumps in `disc/`, specify the CUE explicitly. Keep the original image outside `build/`, which `make clean` removes.
 
 ## Install the tools
 
@@ -16,13 +40,12 @@ bash tools/build_gas_281.sh
 
 The last step builds GNU assembler 2.8.1 under `tools/gas-2.8.1/`. The script accepts a local GNU binutils 2.8.1 tarball as its first argument and verifies the archive digest.
 
-## Supply local inputs
+## Supply the compilers and SDK
 
-Use only materials you have permission to use. Check the [input manifest](rev1_build_inputs.sha256) for exact paths, capitalization and SHA-256 digests.
+Use the [input manifest](rev1_build_inputs.sha256) for exact filenames, capitalization and SHA-256 digests.
 
 | Path | Required input |
 | --- | --- |
-| `SCUS_942.49` | The executable extracted from a US Rev 1 disc. |
 | `tools/old-gcc/` | Linux [decompals GCC 2.7.2-psx](https://github.com/decompals/old-gcc/releases) preprocessor as `cpp` and stock compiler as `cc1.original`. |
 | `tools/psyq_real/` | Executable [wibo](https://github.com/decompals/wibo), stock PsyQ 4.1, 4.3, 4.4 and 4.6 compilers, and the 4.3 ASPSX.EXE assembler. |
 | `tools/psyq_lib/` | The manifest's SDK archives at the root and under 4.1, 4.2, 4.3.1, 4.4 and 4.5. |
@@ -43,6 +66,30 @@ Run `make split` separately before the build so Make can discover generated sour
 
 The complete file comparison should print `MATCH`. The verified host reports warnings about call-clobbered registers for code with fixed register bindings and a section attribute warning for `src/format_defaults.c`. Investigate any new compiler or relocation warnings.
 
+## Create a local disc copy
+
+After a matching Rev 1 build, provide the complete CUE and BIN set. Both a single combined BIN and separate track files work. The CUE must reference BIN filenames in the same directory and describe one data track followed by 36 audio tracks.
+
+```sh
+make disc DISC="/path/to/Twisted Metal III (v1.1).cue"
+```
+
+With one CUE in `disc/`, just run `make disc`. Allow about 620 MiB of free space for the copy. Open the resulting **CUE** under `build/disc/` in a PlayStation emulator. Move that output directory aside before repeating the command.
+
+This target verifies the executable against the data track, writes it at the original sector addresses in a copy, and copies the remaining tracks. It preserves the original movie sectors, music and timing. It only accepts a byte-matching executable. It cannot create missing audio tracks, produce a single data-only ISO with CD audio, or package a modified executable.
+
+## Other builds
+
+Run these after building Rev 1. The original US and demo outputs are checked against their known digests. For direct comparisons, also set `US10_ORIGINAL` or `OPM17_ORIGINAL` to the corresponding file from your disc.
+
+| Target | Command |
+| --- | --- |
+| Original US executable | `make check-us10` |
+| OPM 17 demo executable | `make check-opm17 MOVIE_SDK_DIR=/path/to/rtl42src/LIB` |
+| Retail movie player | `make check-movie-overlay MOVIE_SDK_DIR=/path/to/rtl42src/LIB` |
+
+For the movie and demo, point `MOVIE_SDK_DIR` at the PsyQ 4.2 library directory. The movie needs LIBCD, LIBDS and LIBPRESS archives and a local Rev 1 `MOVIE_R.MOD` for comparison. The demo also needs LIBGTE, LIBAPI and `42PATCH/J421PD.ZIP`.
+
 | Build | SHA-256 |
 | --- | --- |
 | US Rev 1 · `build/scus_942.49` | `c3318fde2878ff86f91030f99a2c89119f35c538c90e2e0694460380fd04a29f` |
@@ -50,13 +97,15 @@ The complete file comparison should print `MATCH`. The verified host reports war
 | OPM 17 · `build/opm17/SAMP.USA` | `85eed4afbc87bbddbfc27a93fa4b942f52a40199c1bcc4f3abe46c65e7abd8e6` |
 | Movie module · `MOVIE_R.MOD` | `d18f8fc163973e24993c7a7f687e5f17dabe6568baf08dda77284eac16940aff` |
 
-The [additional Make targets](../README.md#build-us-rev-1) use the same Rev 1 setup. For the movie and demo, point `MOVIE_SDK_DIR` at the PsyQ 4.2 library directory. The movie needs LIBCD, LIBDS and LIBPRESS archives and a local Rev 1 `MOVIE_R.MOD` for comparison. The demo also needs LIBGTE, LIBAPI and `42PATCH/J421PD.ZIP`. Keep this directory outside `build/` so it survives `make clean`.
-
 ## Verification
 
-After splitting, run `make -j8 verify`. The tests and declaration audits require Python's `clang.cindex` bindings and a matching libclang installation available to `python3`. The target checks both US builds, SDK object hashes, source classifications, data ranges, relocations and the mixed-source audit. It also runs the tests under `tools/`. Tests that need optional assets or builds can skip.
+Run `make -j8 verify` after splitting. Install Python's `clang.cindex` bindings and a compatible libclang for `python3` first. This checks both US builds, SDK object hashes, source categories, data ranges, relocations and mixed functions, then runs the test suite. To include the disc and demo tests, first run `make extract` and build the demo. Tests can skip when optional inputs are missing. One assembler comparison also needs the optional checkout below.
 
-To exercise the disc-dependent checks, place the Rev 1 disc folders and files listed in [campaign_assets.csv](campaign_assets.csv) at their original paths below the repository root. Build the demo before running the three-version tests. Run `python3 tools/compare_campaign_replay.py` for a short comparison or add `--campaign` for Warthog's eight stages. The [controller inputs](../tools/fixtures/warthog-campaign.pad.csv) contain button masks and sample counts.
+For a short menu-to-battle comparison, run `python3 tools/compare_campaign_replay.py`. Add `--campaign` to replay Warthog's eight stages using the [controller inputs](../tools/fixtures/warthog-campaign.pad.csv).
+
+**Before pushing**, stage only your source changes and run `make check-assets`. It checks Git's index for ignored paths, binary files and known input hashes, including files added with `git add -f`. Review `git diff --cached` as well. The check cannot identify every form of encoded game data.
+
+### Independent compiler comparisons
 
 Use the pinned secondary assembler checkout below to reproduce the independent compiler ledger. This optional patch is separate from the normal build.
 

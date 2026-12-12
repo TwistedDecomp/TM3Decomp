@@ -7,6 +7,7 @@ from pathlib import Path
 
 from audit_reference import (
     GAME_END_VRAM,
+    MASPSX,
     _gte_asm_status,
     _strip_allowed_cop2_asm,
     _verify_compiled_asm_blocks,
@@ -379,14 +380,14 @@ class ReferenceRelocations(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'restricted to PsyQ library code'):
                 assemble_gas_mips1_library(asm, 'leaf', GAME_END_VRAM - 4, {'leaf': GAME_END_VRAM - 4}, work)
             # PsyQ library address (>= GAME_END_VRAM) succeeds and checks exact symbol boundary.
-            text = assemble_maspsx_library(asm, 'leaf', GAME_END_VRAM, {'leaf': GAME_END_VRAM}, work)
-            self.assertEqual(len(text), 8)
-            text_gas = assemble_gas_mips1_library(asm, 'leaf', GAME_END_VRAM, {'leaf': GAME_END_VRAM}, work)
-            self.assertEqual(len(text_gas), 8)
-            with self.assertRaisesRegex(ValueError, 'reference symbol boundary'):
-                assemble_maspsx_library(asm, 'wrong_name', GAME_END_VRAM, {'leaf': GAME_END_VRAM}, work)
-            with self.assertRaisesRegex(ValueError, 'reference symbol boundary'):
-                assemble_gas_mips1_library(asm, 'wrong_name', GAME_END_VRAM, {'leaf': GAME_END_VRAM}, work)
+            for assemble in (assemble_gas_mips1_library, assemble_maspsx_library):
+                with self.subTest(assembler=assemble.__name__):
+                    if assemble is assemble_maspsx_library and not MASPSX.is_file():
+                        self.skipTest("optional secondary assembler tools/maspsx-sdata is absent")
+                    text = assemble(asm, 'leaf', GAME_END_VRAM, {'leaf': GAME_END_VRAM}, work)
+                    self.assertEqual(len(text), 8)
+                    with self.assertRaisesRegex(ValueError, 'reference symbol boundary'):
+                        assemble(asm, 'wrong_name', GAME_END_VRAM, {'leaf': GAME_END_VRAM}, work)
 
     def test_unexported_sdata_literal_anchors_from_linked_sdata(self):
         # An unexported .sdata literal (e.g. local aggregate initializer $LC0)
