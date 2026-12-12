@@ -1,6 +1,6 @@
 # Twisted Metal III decompilation
 
-TM3Decomp rebuilds *Twisted Metal III* for the original PlayStation. Both US retail executables, the Official U.S. PlayStation Magazine Disc 17 demo executable and the retail movie player match the originals byte for byte.
+TM3Decomp is a decompilation of *Twisted Metal III* for the original PlayStation. You can study the reconstructed C and assembly source and rebuild either US release. The resulting executable matches the one on the corresponding game disc byte for byte.
 
 ## Progress
 
