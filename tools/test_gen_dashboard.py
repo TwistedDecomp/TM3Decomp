@@ -1,4 +1,4 @@
-"""Regression tests for tools/gen_dashboard.py ledger-computed game C/C+GTE metrics."""
+"""Regression tests for tools/gen_dashboard.py game coverage and byte-match metrics."""
 
 import csv
 import subprocess
@@ -67,10 +67,21 @@ class GenDashboardTests(unittest.TestCase):
         self.assertEqual((game_plain, game_gte, game_matched, game_total), (711, 23, 734, 804))
         self.assertEqual((game_asm, game_mixed, game_held, game_disasm), (0, 65, 5, 0))
 
-        # Primary game-code heading & breakdown
-        self.assertIn(f"Game functions matched in C or C+GTE: {game_matched:,}/{game_total:,}", html_text)
-        self.assertIn(f"{game_plain} game functions", html_text)
-        self.assertIn(f"and {game_gte} (", html_text)
+        game_covered = game_matched + game_mixed + game_held
+        self.assertEqual(game_covered, game_total)
+        self.assertIn(f"<strong>100%</strong> &middot; {game_covered} of {game_total} functions", html_text)
+        self.assertIn(
+            f'aria-label="Game functions with C source" value="{game_covered}" max="{game_total}"',
+            html_text,
+        )
+        file_size = (ROOT / "SCUS_942.49").stat().st_size
+        self.assertIn(f"100% byte match.</strong> All {file_size:,} bytes", html_text)
+        readme = (ROOT / "README.md").read_text()
+        self.assertIn(f"**100%** | {game_covered} of {game_total} functions", readme)
+        self.assertIn(f"**100%** | {file_size:,} of {file_size:,} bytes", readme)
+
+        self.assertIn(f"{game_matched} of {game_total} game functions ({game_matched/game_total:.1%}", html_text)
+        self.assertIn(f"{game_plain} compile from plain C and {game_gte} use", html_text)
 
         # Separate measures kept explicitly distinct
         self.assertIn("1,231 / 1,231 build without generated function disassembly.", html_text)

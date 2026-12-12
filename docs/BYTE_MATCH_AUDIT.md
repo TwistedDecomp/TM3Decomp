@@ -1,6 +1,20 @@
 # Reading the Rev 1 results
 
-The full file comparison, the compiler comparison and source classification answer separate questions.
+All 804 game functions in the US Rev 1 executable have C source. All 655,360 bytes of the rebuilt executable match the original, including the data supplied by your disc and SDK.
+
+| Game function category | Count |
+| --- | ---: |
+| Plain C | 711 |
+| C with Geometry Transformation Engine (GTE) intrinsics | 23 |
+| Mixed C and assembly | 65 |
+| Byte-exact C pending review of an unused variable or copy | 5 |
+| Assembly only | 0 |
+
+The stricter compiler count includes only plain C and C with GTE intrinsics. That covers 734 of 804 game functions (91.3%). The 427 SDK and compiler runtime functions in the executable and the seven game functions in the separate movie player are counted separately.
+
+Run `make dashboard` after building and open `docs/dashboard/index.html` for the local report.
+
+## Verification records
 
 - `make check` compares all 655,360 bytes with the supplied executable. This includes the header, data, alignment and trailing zeros.
 - The [reference ledger](reference_audit.csv) records whole-function comparisons against independent compiler output. Only plain C and the approved GTE intrinsics contribute to the strict game count.

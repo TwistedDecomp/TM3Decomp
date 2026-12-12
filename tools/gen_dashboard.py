@@ -300,9 +300,12 @@ def main():
             if address in game_addresses and row["result"] == "exact":
                 mixed_game[address] = int(row["bytes"])
     mixed_game_count = len(mixed_game)
-    if (matched_game_count + len(verified_game_asm) + mixed_game_count
-            + len(held_out_game) + disassembly["game"] != len(game_addresses)):
-        raise ValueError("Game function partition disagrees with 804-function game total")
+    covered_game = verified_game.keys() | game_gte.keys() | mixed_game.keys() | held_out_game.keys()
+    if len(covered_game) != matched_game_count + mixed_game_count + len(held_out_game):
+        raise ValueError("Overlapping game source categories")
+    if len(covered_game) + len(verified_game_asm) + disassembly["game"] != len(game_addresses):
+        raise ValueError("Game function partition disagrees with linked game total")
+    coverage = "100%" if covered_game == game_addresses else f"{len(covered_game) / len(game_addresses):.1%}"
     sdk_total = total_functions - len(game_addresses)
     if (len(verified_sdk) + len(verified_secondary) + len(held_out_sdk)
             + len(hasm_rows) + len(verified_sdkobj) + len(verified_sdkfunc)
@@ -331,21 +334,24 @@ def main():
 <h1>Twisted Metal 3 (SCUS-942.49) — decompilation progress</h1>
 <p class="sub">Updated {now}</p>
 <section class="progress-panel">
-<h2>Game functions matched in C or C+GTE: {matched_game_count:,}/{len(game_addresses):,}</h2>
-<strong>{matched_game_count:,} / {len(game_addresses):,}</strong> ({matched_game_count / len(game_addresses):.1%} &middot; {matched_game_bytes:,} B)
-<progress aria-label="Game functions matched in C or C+GTE" value="{matched_game_count}" max="{len(game_addresses)}"></progress>
-<p>{len(verified_game)} game functions ({sum(verified_game.values()):,} B) compile from plain C and {len(game_gte)} ({sum(game_gte.values()):,} B) from C using PlayStation geometry instructions (C+GTE). Each reproduces its original machine code exactly.</p>
-<p>The other {len(game_addresses) - matched_game_count} game functions include {len(verified_game_asm)} built from project-authored assembly ({sum(v["bytes"] for v in verified_game_asm.values()):,} B; {len(open_game_c_targets)} open compiler-origin C targets),
-{mixed_game_count} mixing C and assembly ({sum(mixed_game.values()):,} B), and {len(held_out_game)} held out of C credit ({sum(held_out_game.values()):,} B) pending source review.</p>
-<p>The mixed-source collision grid matches all 80 retail words. See the
-<a href="../mixed_source_audit.csv">{mixed_game_count} mixed functions</a> and the
-<a href="../held_out_credits.csv">held-out decisions</a>.</p>
+<h2>US Rev 1 game functions with C source</h2>
+<strong>{coverage}</strong> &middot; {len(covered_game):,} of {len(game_addresses):,} functions, including C with inline assembly
+<progress aria-label="Game functions with C source" value="{len(covered_game)}" max="{len(game_addresses)}"></progress>
 </section>
 <h2>Retail rebuild</h2>
-<p><strong>Byte-for-byte match.</strong> The executable contains {len(game_addresses):,} game functions
+<p><strong>100% byte match.</strong> All {data_byte_audit.EXPECTED_FILE_SIZE:,} bytes match US Rev 1. The executable contains {len(game_addresses):,} game functions
 and {sdk_total:,} SDK and runtime functions, for {total_functions:,} in total.
 {total_functions - sum(disassembly.values()):,} / {total_functions:,} build without generated function disassembly.</p>
 <details><summary>Build details, SDK libraries and data</summary>
+<h2>Game source breakdown</h2>
+<p>{matched_game_count:,} of {len(game_addresses):,} game functions ({matched_game_count / len(game_addresses):.1%} &middot; {matched_game_bytes:,} B) meet the strict C or C+GTE criteria.
+Of those, {len(verified_game)} compile from plain C and {len(game_gte)} use PlayStation geometry instructions.</p>
+<p>{mixed_game_count} mix C and assembly. Another {len(held_out_game)} match in C and await source review.
+{len(verified_game_asm)} use project-authored assembly alone ({len(open_game_c_targets)} open C targets)
+and {disassembly["game"]} use generated disassembly.</p>
+<p>The mixed-source collision grid matches all 80 retail words. See the
+<a href="../mixed_source_audit.csv">{mixed_game_count} mixed functions</a> and the
+<a href="../held_out_credits.csv">held-out decisions</a>.</p>
 <h2>Initialized data</h2>
 <p>{init_data["total"]:,} B in the executable &middot; {init_data["maintained_c"]:,} B defined in C &middot;
 {init_data["maintained_sdkobj"]:,} B from SDK archives &middot; {init_data["linker_fill"]:,} B linker fill &middot;

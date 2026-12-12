@@ -28,6 +28,8 @@ If you have multiple dumps in `disc/`, specify the CUE explicitly. Keep the orig
 
 ## Install the tools
 
+Keep the `tools/` directory from the checkout. Make uses its scripts to import the disc, compile source files, read SDK archives and check the linked executable. The external tools you install below go in Git-ignored subdirectories.
+
 Install Git, GNU Make, GNU awk as `awk`, Bash, curl, Python 3 with venv and pip, and the `mipsel-linux-gnu-` binutils. The verified host used binutils 2.45. Building the historical assembler also requires a native C build environment.
 
 ```sh
