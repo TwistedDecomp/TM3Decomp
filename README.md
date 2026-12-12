@@ -1,6 +1,8 @@
 # Twisted Metal III decompilation
 
-TM3Decomp is a decompilation of *Twisted Metal III* for the original PlayStation. You can study the reconstructed C and assembly source and rebuild either US release. The resulting executable matches the one on the corresponding game disc byte for byte.
+TM3Decomp is a matching decompilation of *Twisted Metal III* for PlayStation (`SCUS-94249`). The reconstructed C and assembly code rebuilds both US retail executables, the demo executable from *Official U.S. PlayStation Magazine* Disc 17, and the retail movie player (`MOVIE_R.MOD`). All four match the originals byte for byte.
+
+The repository contains no disc images, game executables, extracted assets, or SDK binaries. Supply the game files from a legally obtained copy of the US Rev 1 release (v1.1).
 
 ## Progress
 
@@ -13,9 +15,7 @@ The function count includes C with inline assembly. It excludes the SDK, compile
 
 ## Build US Rev 1
 
-**Bring your own US Rev 1 disc image** (also labeled v1.1). A complete BIN/CUE dump works best. The repository includes the source and verification tools. Game assets, disc images and SDK binaries stay on your machine.
-
-Follow the [Linux setup guide](docs/BUILD.md) to install the compilers and SDK. Put your CUE and its BIN files together in `disc/`, then run these commands from the repository root.
+Follow the [Linux setup guide](docs/BUILD.md) to install the compilers and SDK. For a complete BIN/CUE dump, put the CUE and its BIN files together in `disc/`, then run these commands from the repository root.
 
 ```sh
 make extract
